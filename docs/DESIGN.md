@@ -34,6 +34,16 @@ The screen itself is the button to begin with.
 
 Both times are settings, with these as the defaults.
 
+## Asked for by the first person to see the idea
+
+Someone who uses a single-switch remote every day showed us what hers gets wrong. Her first request:
+
+- **A prompt you can see and hear, alongside the press.** Each tile is spoken as it lights, and a press is
+  confirmed both on screen and out loud ("Volume up"), so there is never any doubt about what is lit or what
+  was just chosen.
+
+This is on by default. The voice, its volume and whether it speaks at all are settings.
+
 ## Scanning, in detail
 
 - **Pace.** Seconds per tile, set per person; slow is the default.
