@@ -23,6 +23,17 @@ one thing: volume up, next channel, open a favourite app. Everything else is det
 4. **The setup screen.** For the helper, not the user: find the TV, choose the tiles, set the
    pace. Protected so it cannot be opened by accident with the switch.
 
+## The first version: touch to start
+
+The screen itself is the button to begin with.
+
+- The scan is at rest until the screen is touched.
+- **Half a second** after that touch, the highlight starts stepping, with a soft click at each step.
+- It moves on every **1.5 seconds**.
+- The next touch chooses the tile that is lit, and the scan goes back to rest.
+
+Both times are settings, with these as the defaults.
+
 ## Scanning, in detail
 
 - **Pace.** Seconds per tile, set per person; slow is the default.
@@ -37,6 +48,16 @@ one thing: volume up, next channel, open a favourite app. Everything else is det
   click on selection.
 - **Rest.** After a while with no presses the scan stops and waits for a press to begin
   again, so it is not flashing all evening.
+
+## More than the telly
+
+A lamp, a plug, a fan or the heating is just another tile: "Lamp on", "Lamp off". Buttons reaches them the same
+way it reaches the TV, through a driver:
+
+- **A home hub (Home Assistant)** is the main route. One driver, and everything the hub already knows becomes
+  available as a tile.
+- **Smart plugs that answer on the home network** can be driven directly, for a home with no hub.
+- Tiles for things that matter (heating, a door) ask "Sure?" with a second press before acting.
 
 ## Order of work
 
