@@ -1,0 +1,46 @@
+# Buttons
+
+**One big button to run the telly, and then the rest of the room.**
+
+Buttons is a free remote control for people who use a single switch. A highlight steps
+round a few large tiles on a tablet (volume, channel, on/off, a favourite programme); press
+the button when the one you want is lit. That is the whole interface.
+
+Commercial switch-operated remotes do this well, and cost a great deal. Buttons aims to do
+the same job on an ordinary Android tablet with an ordinary assistive switch, for nothing.
+
+**Status: just started.** Nothing here works yet. The plan is in [docs/DESIGN.md](docs/DESIGN.md).
+
+## What it will do
+
+- **Scan and select.** One switch, a tap anywhere on the screen, or a key. The scan speed,
+  the number of tiles and their size are set per person.
+- **Drive the TV over the home network**, starting with Samsung smart TVs, with no extra
+  hardware. Other makes follow as drivers (see [docs/DRIVERS.md](docs/DRIVERS.md)).
+- **Drive anything with an infrared remote** through a small Wi-Fi infrared blaster, as the
+  fallback that works with every set.
+- **Then more than the TV:** lamps, plugs, a fan, through a home hub such as Home Assistant,
+  each one just another tile.
+
+## Who it is for
+
+Anyone who finds a normal remote hard or impossible to use, and the families, carers and
+occupational therapists who set things up for them. It is meant to be set up by someone
+without technical training, in a few minutes.
+
+## What it is not
+
+It is not a medical device, and it is not a replacement for equipment someone already
+relies on. A tablet needs charging and can be knocked over; a purpose-built switch remote
+cannot. Use Buttons as a second option or a spare until it has earned more than that.
+
+## Free, everywhere
+
+Buttons is free to use, copy, change and share, for any purpose, under the
+[MIT licence](LICENSE). No accounts, no subscription, no adverts, and nothing leaves the
+home network.
+
+## Part of the family
+
+Buttons is a [Visualised](https://visualised.io) app from Wallisoft, alongside Bob, Pat,
+Kato and the others. He is the pantomime pageboy: pillbox hat, always on hand.
