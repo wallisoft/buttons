@@ -38,11 +38,15 @@ Both times are settings, with these as the defaults.
 
 Someone who uses a single-switch remote every day showed us what hers gets wrong. Her first request:
 
-- **A prompt you can see and hear, alongside the press.** Each tile is spoken as it lights, and a press is
-  confirmed both on screen and out loud ("Volume up"), so there is never any doubt about what is lit or what
-  was just chosen.
+- **Other ways to "press", alongside the button.** A blink, seen by the tablet's camera, or a short sound such
+  as a grunt, heard by its microphone, should count as a press too. On a tired day or in an awkward position
+  one of these may be far easier than reaching the button.
+- **A balance between them.** More than one can be on at once, each with its own sensitivity, so the mix can be
+  tuned to the person: mostly the button with a sound as a back-up, say.
 
-This is on by default. The voice, its volume and whether it speaks at all are settings.
+What this needs: a blink that is deliberate (longer than an ordinary one) and a sound above the room's usual
+level, so the telly itself, a cough or a passing conversation does not press anything. Both are tested and set
+up with the person, and either can be switched off.
 
 ## Scanning, in detail
 
