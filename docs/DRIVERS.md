@@ -13,13 +13,13 @@ offers the same actions, so the scanner never needs to know what is on the other
 
 | Driver | Reaches | Needs | State |
 |---|---|---|---|
-| Samsung | Samsung smart TVs (Tizen, about 2016 onwards) | The TV on the same network; one "Allow" on the TV | First to be built |
+| Samsung | Samsung smart TVs (Tizen, about 2016 onwards) | The TV on the same network; one "Allow" on the TV | Next, once there is a set to test on |
 | Infrared | Anything with an infrared remote | A Wi-Fi infrared blaster near the device | Planned: the universal fallback |
 | Home hub | Lamps, plugs, fans, heating | Home Assistant on the network | Planned |
 | LG | LG smart TVs (webOS) | One "Allow" on the TV | Later |
 | Sony | Sony Bravia | IP control switched on in the TV's settings | Later |
 | Roku | Roku TVs and sticks | Nothing | Later |
-| Android TV | Android TV and Google TV | A pairing code, once | Later |
+| Android TV | Android TV and Google TV | A pairing code, once | Written (drivers/androidtv.py): finds a set and starts pairing; not yet paired or driven |
 
 ## Samsung: working notes (not yet tested against a set)
 
