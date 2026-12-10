@@ -19,7 +19,7 @@ offers the same actions, so the scanner never needs to know what is on the other
 | LG | LG smart TVs (webOS) | One "Allow" on the TV | Later |
 | Sony | Sony Bravia | IP control switched on in the TV's settings | Later |
 | Roku | Roku TVs and sticks | Nothing | Later |
-| Android TV | Android TV and Google TV | A pairing code, once | Written (drivers/androidtv.py): finds a set and starts pairing; not yet paired or driven |
+| Android TV | Android TV and Google TV | A pairing code, once | Written (drivers/androidtv.py). Tested on one set: finds it, pairs, reads its state (on, volume, what is showing). A key was sent and accepted; not yet confirmed by eye |
 
 ## Samsung: working notes (not yet tested against a set)
 
@@ -39,3 +39,12 @@ These are notes to check against a real television, not established fact.
 
 To be written once the first one exists: the aim is one short file per driver, and a test
 that can be run against a real device.
+
+## Android TV: what the first set taught us
+
+- The TV holds its pairing code open only briefly. Whatever asks for the code must take it straight away: a
+  setup screen with a box to type into, not a message passed along by someone else.
+- A pairing code appearing over a programme is startling for anyone watching. Setup belongs at a time the
+  person and whoever shares the room have agreed to, never sprung on them.
+- Once paired, the set reports whether it is on, its volume and mute, and which app is showing, so tiles can
+  show real state ("Volume 14") instead of guessing.
