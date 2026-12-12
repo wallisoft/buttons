@@ -1,10 +1,11 @@
 # ============================================================================
 # Buttons: one big button to run the telly.
 #
-#   The whole screen is the button. Touch it and, half a second later, a
-#   highlight starts stepping from tile to tile, saying each one. Touch again
-#   when the one you want is lit, and Buttons does it. Volume and channel
-#   tiles stay lit for a few seconds so another touch gives one more step.
+#   The whole screen is the button, and so is a sound: a touch anywhere, or a
+#   grunt or a call that stands out from the room. Half a second later a
+#   highlight starts stepping from tile to tile, saying each one. Touch (or
+#   call) again when the one you want is lit, and Buttons does it. Volume and
+#   channel tiles stay lit for a few seconds so another gives one more step.
 #   Left alone for two laps, it goes back to rest.
 #
 #   The bar along the top is the device: the TV to begin with, and after
@@ -24,7 +25,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.4
+Version=0.5
 Width=360
 Height=640
 OnOpened=Start
@@ -398,13 +399,17 @@ function Show(dev)
 end
 
 function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
-function Say(text) if Kept("voice", "on") ~= "off" then Vml("Speak", text) end end
+function Say(text)
+  if Kept("voice", "on") == "off" then return end
+  Vml("HushSound", tostring(200 + 55 * #text))        -- so its own voice isn't heard as a press
+  Vml("Speak", text)
+end
 function Clock(on) Vml("SetProperty", "tmr", "IsEnabled", on and "true" or "false") end
 
 function Rest()
   State, Lit, Left, At = "rest", 0, 0, 0
   for i = 1, PLACES do Paint(i, "plain") end
-  Status("Touch anywhere to start")
+  Status(Ears and "Touch, or make a sound, to start" or "Touch anywhere to start")
   Clock(false)
 end
 
@@ -461,6 +466,12 @@ for _, dev in ipairs(DEVICES) do
 end
 Show(first)
 Vml("KeepAwake", "true")
+
+-- A sound can be the button as well as a touch: one that stands out from the room (a grunt, a call). The setting
+-- "sound" is how readily: 1 (only a loud one) to 10 (a quiet one will do), or "off" for touch alone.
+SOUND = Kept("sound", "5")
+Ears = SOUND ~= "off"
+if Ears then Vml("WatchSound", "Heard", SOUND) end
 Rest()
 LUA
 
@@ -483,6 +494,19 @@ elseif State == "device" then
   Pick = Pick % #Queue + 1
   Left = AGAIN_MS
   Offer()
+end
+LUA
+
+@Script Heard
+Interpreter=lua
+<<LUA
+-- From WatchSound: a sound that stood out from the room counts as a touch. If the microphone can't be used
+-- (no permission, or not a phone), Buttons carries on with touch alone and says so only by not offering it.
+if args[1] == "sound" then
+  Vml("RunScript", "Press")
+elseif Ears then
+  Ears = false
+  if State == "rest" then Status("Touch anywhere to start") end
 end
 LUA
 
