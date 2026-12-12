@@ -1,0 +1,18 @@
+{
+  "id": "roku",
+  "make": "Roku",
+  "name": "Roku TV and Roku players (many JVC, TCL, Hisense, Sharp and Philips sets)",
+  "version": 1,
+  "kind": "http",
+  "about": "Roku sets take plain web requests on the home network. No pairing.",
+  "find": { "port": 8060 },
+  "send": { "method": "POST", "url": "http://{host}:8060/keypress/{key}" },
+  "keys": {
+    "power": "Power", "volume_up": "VolumeUp", "volume_down": "VolumeDown", "mute": "VolumeMute",
+    "channel_up": "ChannelUp", "channel_down": "ChannelDown",
+    "up": "Up", "down": "Down", "left": "Left", "right": "Right",
+    "ok": "Select", "back": "Back", "home": "Home"
+  },
+  "notes": "Channel numbers are not in this recipe yet. On some sets 'Control by mobile apps' has to be on in Settings > System > Advanced system settings.",
+  "tested": []
+}

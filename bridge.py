@@ -5,7 +5,8 @@ The app (on a phone, or on this computer) sends each choice here over the home n
 TV through a driver. It is a stand-in: the drivers are meant to move into the app itself, and then this goes.
 
     bridge.py                          drive the TV named in ~/.config/buttons/bridge.json
-    bridge.py --tv 192.168.1.44        drive this Android TV (and remember it)
+    bridge.py --tv 192.168.1.44        drive the TV at this address (and remember it)
+    bridge.py --recipe samsung         which make it is (and remember it): see recipes.py list. Default: androidtv
     bridge.py --dry                    drive nothing: just say what would have been sent (for trying the app)
 
 The app POSTs {"action": "volume_up"} to http://THIS-COMPUTER:8766/ . Actions: power volume_up volume_down mute
@@ -23,6 +24,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "drivers"))
 import androidtv  # noqa: E402
+import recipes  # noqa: E402
+from recipe import RecipeTelly  # noqa: E402
 
 PORT = 8766
 CONFIG = Path.home() / ".config" / "buttons" / "bridge.json"
@@ -91,7 +94,7 @@ def say(text):
     print(f"[buttons {time.strftime('%H:%M:%S')}] {text}", flush=True)
 
 
-def serve(telly):
+def serve(telly, port=PORT):
     class Handler(BaseHTTPRequestHandler):
         def answer(self, out):
             body = (json.dumps(out, default=str) + "\n").encode()
@@ -116,8 +119,8 @@ def serve(telly):
         def log_message(self, *a):
             pass
 
-    say(f"listening on port {PORT}" + (" (dry: nothing is sent to a TV)" if telly.dry else f", driving {telly.host}"))
-    ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+    say(f"listening on port {port}" + (" (dry: nothing is sent to a TV)" if telly.dry else f", driving {telly.host}"))
+    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 
 def main(argv):
@@ -126,15 +129,25 @@ def main(argv):
         return 0
     dry = "--dry" in argv
     conf = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
-    if "--tv" in argv:
-        conf["tv"] = argv[argv.index("--tv") + 1]
-        CONFIG.parent.mkdir(parents=True, exist_ok=True)
-        CONFIG.write_text(json.dumps(conf) + "\n")
+    for flag in ("tv", "recipe"):
+        if "--" + flag in argv:
+            conf[flag] = argv[argv.index("--" + flag) + 1]
+            CONFIG.parent.mkdir(parents=True, exist_ok=True)
+            CONFIG.write_text(json.dumps(conf) + "\n")
+    recipes.load()                                             # (the folder beside this file is the newest there is)
+    recipe = recipes.get(conf.get("recipe", "androidtv"))
+    if recipe is None:
+        print(f"No recipe called {conf.get('recipe')!r}: recipes.py list")
+        return 2
     if not dry and not conf.get("tv"):
         print("Which TV? bridge.py --tv ADDRESS   (drivers/androidtv.py find lists the sets on this network)")
         return 2
     try:
-        serve(Telly(conf.get("tv", ""), dry))
+        if recipe["kind"] == "code":
+            telly = Telly(conf.get("tv", ""), dry)
+        else:
+            telly = RecipeTelly(recipe, conf.get("tv", ""), dry, say)
+        serve(telly, int(argv[argv.index("--port") + 1]) if "--port" in argv else PORT)
     except KeyboardInterrupt:
         pass
     return 0

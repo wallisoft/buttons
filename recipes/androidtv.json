@@ -1,0 +1,11 @@
+{
+  "id": "androidtv",
+  "make": "Android TV",
+  "name": "Android TV and Google TV sets (many Sony, Philips, TCL, Hisense, JVC and supermarket brands)",
+  "version": 1,
+  "kind": "code",
+  "driver": "androidtv",
+  "about": "The protocol of the Google TV phone remote. It needs more than a recipe can describe (a certificate, and a code typed in once), so it is a driver of its own: drivers/androidtv.py.",
+  "find": { "port": 6466 },
+  "tested": ["MTC 'UK 4K Android TV': found, paired, state read; a key was accepted (not yet confirmed by eye)"]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "samsung",
+  "make": "Samsung",
+  "name": "Samsung smart TV (Tizen, about 2016 onwards)",
+  "version": 1,
+  "kind": "websocket",
+  "about": "The same connection Samsung's own phone remote uses. The first time, the TV asks whether to allow Buttons; it then hands over a token, which is kept and sent every time after.",
+  "find": { "port": 8001 },
+  "connect": {
+    "urls": [
+      "wss://{host}:8002/api/v2/channels/samsung.remote.control?name={name_b64}{token_query}",
+      "ws://{host}:8001/api/v2/channels/samsung.remote.control?name={name_b64}{token_query}"
+    ],
+    "ready": "ms.channel.connect",
+    "refused": "ms.channel.unauthorized",
+    "token": "data.token",
+    "allow_seconds": 40
+  },
+  "send": {
+    "method": "ms.remote.control",
+    "params": { "Cmd": "Click", "DataOfCmd": "{key}", "Option": "false", "TypeOfRemote": "SendRemoteKey" }
+  },
+  "keys": {
+    "power": "KEY_POWER", "volume_up": "KEY_VOLUP", "volume_down": "KEY_VOLDOWN", "mute": "KEY_MUTE",
+    "channel_up": "KEY_CHUP", "channel_down": "KEY_CHDOWN",
+    "up": "KEY_UP", "down": "KEY_DOWN", "left": "KEY_LEFT", "right": "KEY_RIGHT",
+    "ok": "KEY_ENTER", "back": "KEY_RETURN", "home": "KEY_HOME", "digit": "KEY_{digit}"
+  },
+  "notes": "A set that is off usually drops off the network, so 'power' can switch it off but not on.",
+  "tested": []
+}

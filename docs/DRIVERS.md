@@ -48,3 +48,19 @@ that can be run against a real device.
   person and whoever shares the room have agreed to, never sprung on them.
 - Once paired, the set reports whether it is on, its volume and mute, and which app is showing, so tiles can
   show real state ("Volume 14") instead of guessing.
+
+## Recipes
+
+Most makes can be described as data, so they are: one small JSON file each in `recipes/`, here on GitHub where
+anyone can add or correct one, and copied into a database on the device (`recipes.py load`, or `sync` to fetch the
+latest). A recipe says how to find the set, how to connect, and which key each action means. Makes that need more
+than that (Android TV: a certificate and a typed code) are a driver of their own in `drivers/`.
+
+Every recipe carries a `tested` list of the real sets it has driven. **An empty list means it was written from
+the maker's documented behaviour and has not met a television yet.** As of now:
+
+| Recipe | Kind | Tested on |
+|---|---|---|
+| androidtv | driver | one real set (found, paired, state read) |
+| samsung | websocket | no real set. Passes against `tools/fake_samsung.py`, a pretend TV: Allow prompt, token kept and reused, a wrong token refused, keys and channel numbers sent |
+| roku | http | nothing at all yet |
