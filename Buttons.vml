@@ -24,10 +24,12 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.2
+Version=0.3
 Width=360
 Height=640
 OnOpened=Start
+AndroidPackage=io.visualised.made.buttons.k7b1ce6cd
+AndroidKey=7b1ce6cd
 
 @Canvas c
 Parent=Buttons
@@ -302,8 +304,15 @@ DEVICES = {
       { name = "ITV", ask = "digits:3" } } },
   { id = "frame", name = "Photo frame", tiles = { { name = "Frame on / off", ask = "" } } },
   { id = "fan",   name = "Fan",         tiles = { { name = "Fan on / off", ask = "" } } },
-  { id = "radio", name = "Radio",       tiles = { { name = "Radio on / off", ask = "" },
-                                                  { name = "Volume up", ask = "" }, { name = "Volume down", ask = "" } } },
+  -- The radio is the telly's own radio channels (Freeview numbers: check them against the set).
+  { id = "radio", name = "Radio", tiles = {
+      { name = "BBC Radio 2", ask = "digits:702" },
+      { name = "BBC Radio 4", ask = "digits:704" },
+      { name = "Classic FM", ask = "digits:731" },
+      { name = "Volume up", ask = "volume_up", again = true },
+      { name = "Volume down", ask = "volume_down", again = true },
+      { name = "Channel up", ask = "channel_up", again = true },
+      { name = "Channel down", ask = "channel_down", again = true } } },
 }
 PLACES = 16                                            -- tiles on the screen: t1 (the device) to t16
 

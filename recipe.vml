@@ -1,0 +1,11 @@
+# Buttons: what Bob builds, and where (the recipe's shape is in tools/bob/recipe.py, in the Visualised repo).
+# In Bob: the project's name > "From a folder..." > this folder.
+
+@Recipe Buttons
+Version=Buttons.vml:Version
+
+# The phone app: a signed Android APK of the scanning screen.
+@Build Android
+Machine=here
+Kind=apk
+Form=Buttons.vml
