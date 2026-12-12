@@ -7,9 +7,13 @@
 #   tiles stay lit for a few seconds so another touch gives one more step.
 #   Left alone for two laps, it goes back to rest.
 #
-#   The tiles follow the panel the first user already knows: two columns of
-#   eight, read down the left and then down the right. Tiles for things
-#   Buttons can't reach yet are dimmed and stepped over.
+#   The first tile is the device: the TV to begin with, and after that
+#   whichever device has been used the most. Choose it and each touch offers
+#   the next device, most used first; wait, and the other fifteen tiles
+#   become that device's. The layout follows the panel the first user
+#   already knows: two columns of eight, read down the left and then down
+#   the right. Tiles for things Buttons can't reach yet are dimmed and
+#   stepped over.
 #
 #   For now the telly is driven by a helper program on a computer on the same
 #   network (bridge.py); each choice is sent to it with Fetch. Settings kept
@@ -20,7 +24,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.1
+Version=0.2
 Width=360
 Height=640
 OnOpened=Start
@@ -40,7 +44,7 @@ FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Get ready
+Content=Device: TV
 OnClick=Press
 
 @Button t2
@@ -279,26 +283,29 @@ OnTick=Tick
 @Script Start
 Interpreter=lua
 <<LUA
--- The tiles, in the order they are stepped through: name, what to ask the bridge for ("" = not yet), and whether
--- another touch straight after gives one more (volume, channel).
-TILES = {
-  { name = "Get ready", ask = "", again = false },
-  { name = "TV on / off", ask = "power", again = false },
-  { name = "Volume up", ask = "volume_up", again = true },
-  { name = "Volume down", ask = "volume_down", again = true },
-  { name = "Channel up", ask = "channel_up", again = true },
-  { name = "Channel down", ask = "channel_down", again = true },
-  { name = "BBC One", ask = "digits:1", again = false },
-  { name = "BBC Two", ask = "digits:2", again = false },
-  { name = "Photo frame", ask = "", again = false },
-  { name = "Fan", ask = "", again = false },
-  { name = "Radio", ask = "", again = false },
-  { name = "Mute", ask = "mute", again = false },
-  { name = "Film 4", ask = "digits:14", again = false },
-  { name = "Channel 5", ask = "digits:5", again = false },
-  { name = "Channel 4", ask = "digits:4", again = false },
-  { name = "ITV", ask = "digits:3", again = false }
+-- What Buttons can drive. The first tile chooses the device; the other fifteen belong to whichever device is showing.
+-- Each tile: its name, what to ask the bridge for ("" = Buttons can't reach it yet), and whether another touch
+-- straight after gives one more (volume, channel). An empty {} leaves that place on the screen blank.
+DEVICES = {
+  { id = "tv", name = "TV", tiles = {
+      { name = "TV on / off", ask = "power" },
+      { name = "Volume up", ask = "volume_up", again = true },
+      { name = "Volume down", ask = "volume_down", again = true },
+      { name = "Channel up", ask = "channel_up", again = true },
+      { name = "Channel down", ask = "channel_down", again = true },
+      { name = "BBC One", ask = "digits:1" },
+      { name = "BBC Two", ask = "digits:2" },
+      { name = "Mute", ask = "mute" }, {}, {}, {},
+      { name = "Film 4", ask = "digits:14" },
+      { name = "Channel 5", ask = "digits:5" },
+      { name = "Channel 4", ask = "digits:4" },
+      { name = "ITV", ask = "digits:3" } } },
+  { id = "frame", name = "Photo frame", tiles = { { name = "Frame on / off", ask = "" } } },
+  { id = "fan",   name = "Fan",         tiles = { { name = "Fan on / off", ask = "" } } },
+  { id = "radio", name = "Radio",       tiles = { { name = "Radio on / off", ask = "" },
+                                                  { name = "Volume up", ask = "" }, { name = "Volume down", ask = "" } } },
 }
+PLACES = 16                                            -- tiles on the screen: t1 (the device) to t16
 
 function Kept(key, otherwise)
   local v = Vml("GetSetting", key)
@@ -309,7 +316,7 @@ end
 BRIDGE   = Kept("bridge", "http://192.168.1.181:8766/")
 START_MS = tonumber(Kept("start", "500")) or 500      -- from the first touch to the first tile lighting
 STEP_MS  = tonumber(Kept("step", "1500")) or 1500     -- how long each tile stays lit
-AGAIN_MS = 3000                                        -- how long a volume or channel tile waits for another touch
+AGAIN_MS = 3000                                        -- how long a tile waits for another touch (volume, device)
 SHOW_MS  = 1200                                        -- how long a choice stays green
 HOLD_MS  = 600                                         -- after a touch, further touches are ignored this long
 LAPS     = 2                                           -- left alone for this many laps, it rests
@@ -322,11 +329,46 @@ LOOKS = {                                              -- background, writing
 }
 
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
+TILES, Current, Queue, Pick = {}, nil, {}, 1
+
+-- ---- learning which device is wanted: every use of a device is counted, and kept
+function Uses(dev) return tonumber(Kept("use_" .. dev.id, "0")) or 0 end
+function Used(dev) Vml("SetSetting", "use_" .. dev.id, tostring(Uses(dev) + 1)) end
+
+-- The devices in the order to offer them: the most used first (as listed, when level), the one showing now last.
+function Order()
+  local others = {}
+  for _, dev in ipairs(DEVICES) do
+    if dev ~= Current then
+      local at = #others + 1
+      while at > 1 and Uses(others[at - 1]) < Uses(dev) do at = at - 1 end
+      table.insert(others, at, dev)
+    end
+  end
+  others[#others + 1] = Current
+  return others
+end
 
 function Paint(i, look)
-  if look == "plain" and TILES[i].ask == "" then look = "absent" end
+  local tile = TILES[i]
+  if not tile.name then return end
+  if look == "plain" and tile.ask == "" then look = "absent" end
   Vml("SetProperty", "t" .. i, "Background", LOOKS[look][1])
   Vml("SetProperty", "t" .. i, "Foreground", LOOKS[look][2])
+end
+
+-- Put a device's tiles on the screen.
+function Show(dev)
+  Current = dev
+  TILES = { { name = "Device: " .. dev.name, ask = "device" } }
+  for i = 2, PLACES do
+    local tile = dev.tiles[i - 1] or {}
+    TILES[i] = tile
+    Vml("SetProperty", "t" .. i, "IsVisible", tile.name and "true" or "false")
+    if tile.name then Vml("SetProperty", "t" .. i, "Content", tile.name) end
+  end
+  Vml("SetProperty", "t1", "Content", TILES[1].name)
+  for i = 1, PLACES do Paint(i, "plain") end
 end
 
 function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
@@ -335,7 +377,7 @@ function Clock(on) Vml("SetProperty", "tmr", "IsEnabled", on and "true" or "fals
 
 function Rest()
   State, Lit, Left = "rest", 0, 0
-  for i = 1, #TILES do Paint(i, "plain") end
+  for i = 1, PLACES do Paint(i, "plain") end
   Status("Touch anywhere to start")
   Clock(false)
 end
@@ -344,33 +386,53 @@ end
 function Step()
   local wrapped = false
   if Lit > 0 then Paint(Lit, "plain") end
-  for _ = 1, #TILES do
+  for _ = 1, PLACES do
     Lit = Lit + 1
-    if Lit > #TILES then Lit, wrapped = 1, true end
-    if TILES[Lit].ask ~= "" then break end
+    if Lit > PLACES then Lit, wrapped = 1, true end
+    if TILES[Lit].name and TILES[Lit].ask ~= "" then break end
   end
   Paint(Lit, "lit")
-  Say(TILES[Lit].name)
+  Say(Lit == 1 and "Device" or TILES[Lit].name)
   Status(TILES[Lit].name)
   return wrapped
 end
 
-function Ask(tile) Vml("Fetch", BRIDGE, json.encode({ action = tile.ask }), "Sent") end
+function Ask(tile)
+  Used(Current)
+  Vml("Fetch", BRIDGE, json.encode({ action = tile.ask, device = Current.id }), "Sent")
+end
+
+-- While choosing a device: show the one that another moment's wait will settle on.
+function Offer()
+  local dev = Queue[Pick]
+  Vml("SetProperty", "t1", "Content", "Device: " .. dev.name)
+  Status(dev.name .. ": touch again for the next")
+  Say(dev.name)
+end
 
 function Choose()
   local tile = TILES[Lit]
   Paint(Lit, "chosen")
-  Ask(tile)
-  if tile.again then
+  if tile.ask == "device" then
+    State, Left, Queue, Pick = "device", AGAIN_MS, Order(), 1
+    Offer()
+  elseif tile.again then
+    Ask(tile)
     State, Left = "again", AGAIN_MS
     Status(tile.name .. ": touch again for more")
   else
+    Ask(tile)
     State, Left = "chosen", SHOW_MS
     Status(tile.name)
   end
 end
 
-for i = 1, #TILES do Paint(i, "plain") end
+-- A new install opens on the TV; after that, on whichever device has been used the most.
+local first = DEVICES[1]
+for _, dev in ipairs(DEVICES) do
+  if Uses(dev) > Uses(first) then first = dev end
+end
+Show(first)
 Vml("KeepAwake", "true")
 Rest()
 LUA
@@ -390,6 +452,10 @@ elseif State == "scan" then
 elseif State == "again" then
   Ask(TILES[Lit])
   Left = AGAIN_MS
+elseif State == "device" then
+  Pick = Pick % #Queue + 1
+  Left = AGAIN_MS
+  Offer()
 end
 LUA
 
@@ -407,6 +473,11 @@ elseif State == "scan" then
   if Step() then Laps = Laps + 1 end
   if Laps >= LAPS then return Rest() end
   Left = STEP_MS
+elseif State == "device" then
+  local dev = Queue[Pick]
+  if dev ~= Current then Used(dev) end
+  Show(dev)
+  Rest()
 elseif State == "chosen" or State == "again" then
   Rest()
 end
@@ -418,6 +489,6 @@ Interpreter=lua
 -- What the bridge said. Said plainly if it couldn't, and nothing is tried again.
 local d = json.decode(args[1] or "")
 if type(d) ~= "table" or d.error or (args[2] or "") ~= "" then
-  Status("Couldn't reach the telly")
+  Status("Couldn't reach the " .. Current.name)
 end
 LUA
