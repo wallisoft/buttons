@@ -7,13 +7,13 @@
 #   tiles stay lit for a few seconds so another touch gives one more step.
 #   Left alone for two laps, it goes back to rest.
 #
-#   The first tile is the device: the TV to begin with, and after that
-#   whichever device has been used the most. Choose it and each touch offers
-#   the next device, most used first; wait, and the other fifteen tiles
-#   become that device's. The layout follows the panel the first user
-#   already knows: two columns of eight, read down the left and then down
-#   the right. Tiles for things Buttons can't reach yet are dimmed and
-#   stepped over.
+#   The bar along the top is the device: the TV to begin with, and after
+#   that whichever device has been used the most. It lights last, after the
+#   tiles. Choose it and each touch offers the next device, most used
+#   first; wait, and the sixteen tiles become that device's. The tiles are
+#   two columns of eight, read down the left and then down the right, like
+#   the panel the first user already knows. Tiles for things Buttons can't
+#   reach yet are dimmed and stepped over.
 #
 #   For now the telly is driven by a helper program on a computer on the same
 #   network (bridge.py); each choice is sent to it with Fetch. Settings kept
@@ -24,7 +24,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.3
+Version=0.4
 Width=360
 Height=640
 OnOpened=Start
@@ -38,10 +38,10 @@ Background=#0B1220
 @Button t1
 Parent=c
 Canvas.Left=6
-Canvas.Top=8
-Width=172
-Height=68
-FontSize=19
+Canvas.Top=6
+Width=348
+Height=44
+FontSize=17
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
@@ -52,219 +52,233 @@ OnClick=Press
 @Button t2
 Parent=c
 Canvas.Left=6
-Canvas.Top=80
+Canvas.Top=56
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=TV on / off
+Content=
 OnClick=Press
 
 @Button t3
 Parent=c
 Canvas.Left=6
-Canvas.Top=152
+Canvas.Top=120
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Volume up
+Content=
 OnClick=Press
 
 @Button t4
 Parent=c
 Canvas.Left=6
-Canvas.Top=224
+Canvas.Top=184
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Volume down
+Content=
 OnClick=Press
 
 @Button t5
 Parent=c
 Canvas.Left=6
-Canvas.Top=296
+Canvas.Top=248
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Channel up
+Content=
 OnClick=Press
 
 @Button t6
 Parent=c
 Canvas.Left=6
-Canvas.Top=368
+Canvas.Top=312
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Channel down
+Content=
 OnClick=Press
 
 @Button t7
 Parent=c
 Canvas.Left=6
-Canvas.Top=440
+Canvas.Top=376
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=BBC One
+Content=
 OnClick=Press
 
 @Button t8
 Parent=c
 Canvas.Left=6
-Canvas.Top=512
+Canvas.Top=440
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=BBC Two
+Content=
 OnClick=Press
 
 @Button t9
 Parent=c
-Canvas.Left=182
-Canvas.Top=8
+Canvas.Left=6
+Canvas.Top=504
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Photo frame
+Content=
 OnClick=Press
 
 @Button t10
 Parent=c
 Canvas.Left=182
-Canvas.Top=80
+Canvas.Top=56
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Fan
+Content=
 OnClick=Press
 
 @Button t11
 Parent=c
 Canvas.Left=182
-Canvas.Top=152
+Canvas.Top=120
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Radio
+Content=
 OnClick=Press
 
 @Button t12
 Parent=c
 Canvas.Left=182
-Canvas.Top=224
+Canvas.Top=184
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Mute
+Content=
 OnClick=Press
 
 @Button t13
 Parent=c
 Canvas.Left=182
-Canvas.Top=296
+Canvas.Top=248
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Film 4
+Content=
 OnClick=Press
 
 @Button t14
 Parent=c
 Canvas.Left=182
-Canvas.Top=368
+Canvas.Top=312
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Channel 5
+Content=
 OnClick=Press
 
 @Button t15
 Parent=c
 Canvas.Left=182
-Canvas.Top=440
+Canvas.Top=376
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Channel 4
+Content=
 OnClick=Press
 
 @Button t16
 Parent=c
 Canvas.Left=182
-Canvas.Top=512
+Canvas.Top=440
 Width=172
-Height=68
-FontSize=19
+Height=60
+FontSize=18
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=ITV
+Content=
+OnClick=Press
+
+@Button t17
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
 OnClick=Press
 
 @Button btnStatus
 Parent=c
 Canvas.Left=6
-Canvas.Top=586
+Canvas.Top=570
 Width=348
-Height=48
+Height=64
 FontSize=16
 CornerRadius=10
 Background=#0B1220
@@ -297,7 +311,7 @@ DEVICES = {
       { name = "Channel down", ask = "channel_down", again = true },
       { name = "BBC One", ask = "digits:1" },
       { name = "BBC Two", ask = "digits:2" },
-      { name = "Mute", ask = "mute" }, {}, {}, {},
+      { name = "Mute", ask = "mute" }, {}, {}, {}, {},
       { name = "Film 4", ask = "digits:14" },
       { name = "Channel 5", ask = "digits:5" },
       { name = "Channel 4", ask = "digits:4" },
@@ -314,7 +328,7 @@ DEVICES = {
       { name = "Channel up", ask = "channel_up", again = true },
       { name = "Channel down", ask = "channel_down", again = true } } },
 }
-PLACES = 16                                            -- tiles on the screen: t1 (the device) to t16
+PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
 
 function Kept(key, otherwise)
   local v = Vml("GetSetting", key)
@@ -338,6 +352,9 @@ LOOKS = {                                              -- background, writing
 }
 
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
+ORDER, At = {}, 0                                      -- the order tiles light in: the sixteen, then the device last
+for i = 2, PLACES do ORDER[#ORDER + 1] = i end
+ORDER[#ORDER + 1] = 1
 TILES, Current, Queue, Pick = {}, nil, {}, 1
 
 -- ---- learning which device is wanted: every use of a device is counted, and kept
@@ -385,7 +402,7 @@ function Say(text) if Kept("voice", "on") ~= "off" then Vml("Speak", text) end e
 function Clock(on) Vml("SetProperty", "tmr", "IsEnabled", on and "true" or "false") end
 
 function Rest()
-  State, Lit, Left = "rest", 0, 0
+  State, Lit, Left, At = "rest", 0, 0, 0
   for i = 1, PLACES do Paint(i, "plain") end
   Status("Touch anywhere to start")
   Clock(false)
@@ -396,8 +413,9 @@ function Step()
   local wrapped = false
   if Lit > 0 then Paint(Lit, "plain") end
   for _ = 1, PLACES do
-    Lit = Lit + 1
-    if Lit > PLACES then Lit, wrapped = 1, true end
+    At = At + 1
+    if At > #ORDER then At, wrapped = 1, true end
+    Lit = ORDER[At]
     if TILES[Lit].name and TILES[Lit].ask ~= "" then break end
   end
   Paint(Lit, "lit")
@@ -453,7 +471,7 @@ Interpreter=lua
 if Hold > 0 then return end                 -- one touch counts once, however long or shaky it is
 Hold = HOLD_MS
 if State == "rest" then
-  State, Left, Laps, Lit = "wait", START_MS, 0, 0
+  State, Left, Laps, Lit, At = "wait", START_MS, 0, 0, 0
   Status("Starting...")
   Clock(true)
 elseif State == "scan" then
