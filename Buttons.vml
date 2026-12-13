@@ -25,7 +25,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.5
+Version=0.6
 Width=360
 Height=640
 OnOpened=Start
@@ -277,15 +277,27 @@ OnClick=Press
 @Button btnStatus
 Parent=c
 Canvas.Left=6
-Canvas.Top=570
+Canvas.Top=568
 Width=348
-Height=64
+Height=50
 FontSize=16
 CornerRadius=10
 Background=#0B1220
 Foreground=#9CA3AF
 Content=Touch anywhere to start
 OnClick=Press
+
+# the footer: which Buttons this is, so there's no doubt which build is on the phone
+@TextBlock lblFoot
+Parent=c
+Canvas.Left=6
+Canvas.Top=621
+Width=348
+Height=16
+FontSize=11
+TextAlignment=Center
+Foreground=#6B7280
+Text=Buttons
 
 @Timer tmr
 Parent=c
@@ -466,6 +478,9 @@ for _, dev in ipairs(DEVICES) do
 end
 Show(first)
 Vml("KeepAwake", "true")
+VERSION = Vml("GetProperty", "Buttons", "Version") or ""
+if VERSION == "" then VERSION = "0.6" end              -- (a phone page may not know its window's Version)
+Vml("SetProperty", "lblFoot", "Text", "Buttons " .. VERSION .. "  ·  made with Visualised")
 
 -- A sound can be the button as well as a touch: one that stands out from the room (a grunt, a call). The setting
 -- "sound" is how readily: 1 (only a loud one) to 10 (a quiet one will do), or "off" for touch alone.
