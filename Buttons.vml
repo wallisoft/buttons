@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.15
+Version=0.16
 Icon=buttons.png
 Width=360
 Height=640
@@ -1574,7 +1574,7 @@ function Rows()
     "Touch a tile to choose it: " .. OnOff(DIRECT),
     "A sound to press: " .. OnOff(SOUND),
     "Sound needed: " .. ({ ["3"] = "a loud one", ["5"] = "a clear one", ["7"] = "a quiet one", ["9"] = "barely any" })[LEVEL],
-    "Head pointer: " .. (HEAD == "off" and "off" or ("on, " .. HOWS[HEAD] .. " to choose")) .. "  (set up)",
+    "Head pointer: " .. OnOff(HEAD ~= "off"),
     "Say the names: " .. OnOff(VOICE),
     "Each tile stays lit: " .. (STEP_MS / 1000) .. " seconds",
     TV_HOST == "" and "Find the TV" or ("The TV: " .. (MAKES[TV_KIND] or TV_KIND):gsub("^an? ", "") .. " at " .. TV_HOST),
@@ -1699,7 +1699,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.15" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.16" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
