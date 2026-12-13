@@ -27,7 +27,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.8
+Version=0.8.1
 Width=360
 Height=640
 OnOpened=Start
@@ -532,6 +532,7 @@ DEVICES = {
       { name = "Channel up", ask = "channel_up", again = true },
       { name = "Channel down", ask = "channel_down", again = true } } },
 }
+json = require("dkjson")                               -- for reading what Find the TV found
 PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
 
 function Kept(key, otherwise)
@@ -761,7 +762,7 @@ end
 function Note(text) Vml("SetProperty", "lblNote", "Text", text) end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.8" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.8.1" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on the TV; after that, on whichever device has been used the most.
 Settings()
