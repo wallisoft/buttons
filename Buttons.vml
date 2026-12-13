@@ -32,7 +32,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.9
+Version=0.10
 Width=360
 Height=640
 OnOpened=Start
@@ -574,13 +574,25 @@ FontSize=18
 Text=
 IsVisible=false
 
+@TextBlock lblSteps
+Parent=c
+Canvas.Left=12
+Canvas.Top=122
+Width=336
+Height=50
+FontSize=13
+TextWrapping=Wrap
+Foreground=#FFFFFF
+Text=
+IsVisible=false
+
 @Button btnKind
 Parent=c
 Canvas.Left=6
-Canvas.Top=130
+Canvas.Top=176
 Width=348
-Height=50
-FontSize=16
+Height=44
+FontSize=14
 FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
@@ -592,7 +604,7 @@ OnClick=EditKind
 @TextBlock lblValue
 Parent=c
 Canvas.Left=12
-Canvas.Top=190
+Canvas.Top=224
 Width=336
 Height=18
 FontSize=12
@@ -603,19 +615,47 @@ IsVisible=false
 @TextBox txtValue
 Parent=c
 Canvas.Left=6
-Canvas.Top=210
+Canvas.Top=242
 Width=348
-Height=44
+Height=40
 FontSize=18
 Text=
 IsVisible=false
 
+@Button btnAdd
+Parent=c
+Canvas.Left=6
+Canvas.Top=288
+Width=170
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Add this step
+IsVisible=false
+OnClick=AddStep
+
+@Button btnUndo
+Parent=c
+Canvas.Left=182
+Canvas.Top=288
+Width=172
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Remove last step
+IsVisible=false
+OnClick=UndoStep
+
 @TextBlock lblEditNote
 Parent=c
 Canvas.Left=12
-Canvas.Top=260
+Canvas.Top=332
 Width=336
-Height=34
+Height=30
 FontSize=12
 TextWrapping=Wrap
 Foreground=#FACC15
@@ -625,9 +665,9 @@ IsVisible=false
 @Button btnSave
 Parent=c
 Canvas.Left=6
-Canvas.Top=300
+Canvas.Top=366
 Width=348
-Height=52
+Height=50
 FontSize=18
 FontWeight=Bold
 CornerRadius=10
@@ -640,9 +680,9 @@ OnClick=SaveTile
 @Button btnClear
 Parent=c
 Canvas.Left=6
-Canvas.Top=360
+Canvas.Top=422
 Width=348
-Height=44
+Height=40
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -654,9 +694,9 @@ OnClick=ClearTile
 @Button btnReset
 Parent=c
 Canvas.Left=6
-Canvas.Top=412
+Canvas.Top=468
 Width=348
-Height=44
+Height=40
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -696,7 +736,10 @@ Interpreter=lua
 -- What Buttons can drive, as it comes. The bar chooses the device; the sixteen tiles belong to whichever device is
 -- showing. Each tile: its name and what it does ("" = Buttons can't do it yet; {} = an empty place):
 --   tv:power, tv:volume_up...   a key on the TV          tv:digits:14   a TV channel, by number
---   say:I'm thirsty             said aloud
+--   tv:on, tv:off               on, or off, whichever it is now      tv:app:netflix   open an app on the TV
+--   say:I'm thirsty             said aloud               wait:3   wait that many seconds
+--   go:talk                     show another device's tiles
+-- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
 -- DEVICES:BEGIN (made from devices/*.json by tools/devices.py: change those, not this)
 PACKAGED = {
   { id = "tv", name = "TV", tiles = { { name = "TV on / off", ask = "tv:power" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "BBC One", ask = "tv:digits:1" }, { name = "BBC Two", ask = "tv:digits:2" }, { name = "Mute", ask = "tv:mute" }, {}, {}, {}, {}, { name = "Film 4", ask = "tv:digits:14" }, { name = "Channel 5", ask = "tv:digits:5" }, { name = "Channel 4", ask = "tv:digits:4" }, { name = "ITV", ask = "tv:digits:3" } } },
@@ -719,6 +762,11 @@ function Keep(key, value) Vml("SetSetting", key, tostring(value)) end
 -- ---- the devices as this phone has them: as they came, as fetched since, or as changed here
 TILES_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/devices/all.json"
 
+-- Whether another press straight after should give one more: a volume or channel key on its own.
+function More(ask)
+  return (not ask:find(";") and (ask:match("^tv:volume_") or ask:match("^tv:channel_"))) and true or false
+end
+
 -- A device in the shape the rest of Buttons uses: sixteen places, each a tile or empty. (A copy: what it was
 -- made from, the packaged one included, is left alone.) Volume and channel tiles take another press for more.
 function Tidy(dev)
@@ -727,7 +775,7 @@ function Tidy(dev)
     local t = (dev.tiles or {})[i] or {}
     local ask = t["do"] or t.ask or ""
     if t.name and t.name ~= "" then
-      out.tiles[i] = { name = t.name, ask = ask, again = (ask:match("^tv:volume_") or ask:match("^tv:channel_")) and true or false }
+      out.tiles[i] = { name = t.name, ask = ask, again = More(ask) }
     else
       out.tiles[i] = {}
     end
@@ -757,6 +805,14 @@ end
 function Device(id)
   for _, dev in ipairs(DEVICES) do if dev.id == id then return dev end end
   return DEVICES[1]
+end
+
+-- The device someone means by a word: its id or its name, in any case. Nil if there's none.
+function Named(word)
+  word = word:lower():gsub("^%s+", ""):gsub("%s+$", "")
+  for _, dev in ipairs(DEVICES) do
+    if dev.id:lower() == word or dev.name:lower() == word then return dev end
+  end
 end
 
 -- Keep a device as it now is on this phone, and mark it as changed here (so fetching leaves it alone).
@@ -799,8 +855,10 @@ LOOKS = {                                              -- background, writing
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
 TILES, Current, Queue, Pick = {}, nil, {}, 1
 Ears, FromSound, CogArmed, Trouble = false, false, false, ""
+Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
+EditSteps = {}                                         -- the steps of the tile being changed
 Editing, EditAt, Kind = false, 0, 1                     -- changing the tiles; which place; which kind of thing it does
-Asked, Again, Pairing = "", false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
+Again, Pairing = false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
 ORDER, At = {}, 0                                      -- the order tiles light in: the sixteen, then the device last
 for i = 2, PLACES do ORDER[#ORDER + 1] = i end
 ORDER[#ORDER + 1] = 1
@@ -809,7 +867,7 @@ ORDER[#ORDER + 1] = 1
 MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblCode", "txtCode", "btnSend", "btnDone" }
 for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
 for i = 1, 10 do SETTINGS[#SETTINGS + 1] = "s" .. i end
-EDIT = { "lblEdit", "lblName", "txtName", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
+EDIT = { "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
 function Page(name)
@@ -867,7 +925,10 @@ function Show(dev)
 end
 
 function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
-function Clock(on) Vml("SetProperty", "tmr", "IsEnabled", on and "true" or "false") end
+function Clock(on)                                     -- on while the highlight is moving, or a tile's steps are being done
+  Ticking = on
+  Vml("SetProperty", "tmr", "IsEnabled", (on or Routine ~= nil) and "true" or "false")
+end
 function Say(text)
   if not VOICE then return end
   Vml("HushSound", tostring(200 + 55 * #text))        -- so its own voice isn't heard as a press
@@ -918,37 +979,84 @@ KEYS = {
 }
 MAKES = { androidtv = "an Android TV", roku = "a Roku TV", samsung = "a Samsung TV" }
 
--- Send what a tile asks for to the TV: one key, or the digits of a channel one after another.
-function Send(ask)
-  local phrase = ask:match("^say:(.+)$")
+APPS = { netflix = "com.netflix.ninja", youtube = "com.google.android.youtube.tv", iplayer = "bbc.iplayer.android" }
+
+-- What a tile does, as its steps: "tv:on; wait:3; tv:digits:702" is three, "tv:volume_down x5" is five.
+function Steps(ask)
+  local out = {}
+  for part in (ask or ""):gmatch("[^;]+") do
+    local step, times = part:gsub("^%s+", ""):gsub("%s+$", ""), 1
+    local body, n = step:match("^(.-)%s+x(%d+)$")
+    if body and not step:match("^say:") then step, times = body, math.min(tonumber(n), 20) end
+    if step ~= "" then for _ = 1, times do out[#out + 1] = step end end
+  end
+  return out
+end
+
+local function trouble(text)
+  Trouble = text
+  Foot()
+  return 0
+end
+
+-- Do one step. Returns how long to leave before the next, in milliseconds.
+function DoStep(step)
+  local phrase = step:match("^say:(.+)$")
   if phrase then
     Vml("HushSound", tostring(200 + 55 * #phrase))      -- (said whether or not the names are)
-    return Vml("Speak", phrase)
+    Vml("Speak", phrase)
+    return 400 + 65 * #phrase
   end
-  ask = ask:match("^tv:(.+)$")
-  if not ask then return end
-  if TV_HOST == "" then
-    Trouble = "No TV yet: tap the cog, then Find the TV"
-    return Foot()
+  local seconds = step:match("^wait:([%d.]+)$")
+  if seconds then return math.floor((tonumber(seconds) or 1) * 1000) end
+  local where = step:match("^go:(.+)$")
+  if where then
+    local dev = Named(where)
+    if not dev then return trouble("There's no device called " .. where) end
+    Show(dev)
+    Say(dev.name)
+    return 300
   end
-  local digits = ask:match("^digits:(%d+)$")
+  local ask = step:match("^tv:(.+)$")
+  if not ask then return trouble("Buttons doesn't know how to: " .. step) end
+  if TV_HOST == "" then return trouble("No TV yet: tap the cog, then Find the TV") end
+  LastStep, Again = step, false
+  local digits, app = ask:match("^digits:(%d+)$"), ask:match("^app:(.+)$")
   if TV_KIND == "roku" then
     local names = {}
     if digits then for d in digits:gmatch("%d") do names[#names + 1] = "Lit_" .. d end
-    elseif KEYS[ask] then names[1] = KEYS[ask][2] end
+    elseif ask == "on" then names[1] = "PowerOn"
+    elseif ask == "off" then names[1] = "PowerOff"
+    elseif KEYS[ask] then names[1] = KEYS[ask][2]
+    else return trouble("This TV can't: " .. step) end
     for _, name in ipairs(names) do Vml("Fetch", "http://" .. TV_HOST .. ":8060/keypress/" .. name, " ", "SentWeb") end
-  else
-    local codes = {}
-    if digits then for d in digits:gmatch("%d") do codes[#codes + 1] = tostring(7 + tonumber(d)) end
-    elseif KEYS[ask] then codes[1] = tostring(KEYS[ask][1]) end
-    Vml("AndroidTv", "key", TV_HOST, table.concat(codes, ","), "Sent")
+    return 400 * #names + 200
   end
+  if digits then
+    local codes = {}
+    for d in digits:gmatch("%d") do codes[#codes + 1] = tostring(7 + tonumber(d)) end
+    Vml("AndroidTv", "key", TV_HOST, table.concat(codes, ","), "Sent")
+    return 350 * #codes + 300
+  elseif ask == "on" or ask == "off" then
+    Vml("AndroidTv", "power", TV_HOST, ask, "Sent")
+    return 2500
+  elseif app then
+    Vml("AndroidTv", "app", TV_HOST, app:find("://") and app or ("market://launch?id=" .. (APPS[app:lower()] or app)), "Sent")
+    return 2000
+  elseif KEYS[ask] then
+    Vml("AndroidTv", "key", TV_HOST, tostring(KEYS[ask][1]), "Sent")
+    return 450
+  end
+  return trouble("Buttons doesn't know how to: " .. step)
 end
 
+-- Do what a tile asks: one step at once; several, one after another on the clock (a press stops them).
 function Ask(tile)
   Used(Current)
-  Asked, Again = tile.ask, false
-  Send(tile.ask)
+  local steps = Steps(tile.ask)
+  if #steps == 1 then return DoStep(steps[1]) end
+  Routine = { steps = steps, at = 0, left = 0 }
+  Clock(Ticking)
 end
 
 -- While choosing a device: show the one that another moment's wait will settle on.
@@ -1007,37 +1115,76 @@ function Rows()
 end
 function Note(text) Vml("SetProperty", "lblNote", "Text", text) end
 
--- ---- changing a tile: what it can do, and the page that asks
-KINDS = {                                              -- what the button says, what the tile is asked for, what else to fill in
-  { "Does: nothing yet", "" },
-  { "Does: a TV channel, by number", "tv:digits:", "The channel's number" },
-  { "Does: says something aloud", "say:", "What to say (left empty: what the tile says)" },
-  { "Does: TV on / off", "tv:power" },
-  { "Does: TV volume up", "tv:volume_up" },
-  { "Does: TV volume down", "tv:volume_down" },
-  { "Does: TV mute", "tv:mute" },
-  { "Does: TV channel up", "tv:channel_up" },
-  { "Does: TV channel down", "tv:channel_down" },
+-- ---- changing a tile: the steps it can be given, and the page that asks
+KINDS = {                                              -- what the button says, the step, what else to fill in
+  { "a TV channel, by number", "tv:digits:", "The channel's number" },
+  { "say something aloud", "say:", "What to say (left empty: what the tile says)" },
+  { "wait", "wait:", "How many seconds" },
+  { "go to another device", "go:", "Which device (TV, Radio, Talk...)" },
+  { "open an app on the TV", "tv:app:", "Which app: netflix, youtube, iplayer" },
+  { "TV on (if it's off)", "tv:on" },
+  { "TV off (if it's on)", "tv:off" },
+  { "TV on / off", "tv:power" },
+  { "TV volume up", "tv:volume_up" },
+  { "TV volume down", "tv:volume_down" },
+  { "TV mute", "tv:mute" },
+  { "TV channel up", "tv:channel_up" },
+  { "TV channel down", "tv:channel_down" },
 }
 EDITING = "Tap a tile to change it. Cog when done."
 
+-- A step in words, for the page.
+function Describe(step)
+  local body, n = step:match("^(.-)%s+x(%d+)$")
+  local times = ""
+  if body and not step:match("^say:") then step, times = body, ", " .. n .. " times" end
+  local text = step
+  if step:match("^say:") then text = 'say "' .. step:sub(5) .. '"'
+  elseif step:match("^wait:") then text = "wait " .. step:sub(6) .. " seconds"
+  elseif step:match("^go:") then local dev = Named(step:sub(4)); text = "go to " .. (dev and dev.name or step:sub(4))
+  elseif step:match("^tv:digits:") then text = "TV channel " .. step:sub(11)
+  elseif step:match("^tv:app:") then text = "open " .. step:sub(8) .. " on the TV"
+  else for _, k in ipairs(KINDS) do if k[2] == step then text = k[1] end end end
+  return text .. times
+end
+
 function ShowEdit()
-  Vml("SetProperty", "btnKind", "Content", KINDS[Kind][1] .. "  (tap to change)")
+  local lines = {}
+  for i, step in ipairs(EditSteps) do lines[i] = i .. ". " .. Describe(step) end
+  Vml("SetProperty", "lblSteps", "Text", #lines == 0 and "Does nothing yet. Choose what it should do below."
+      or ("Does:  " .. table.concat(lines, "   ")))
+  Vml("SetProperty", "btnKind", "Content", (#lines == 0 and "Does: " or "Then: ") .. KINDS[Kind][1] .. "  (tap to change)")
   Vml("SetProperty", "lblValue", "Text", KINDS[Kind][3] or "(nothing more to fill in)")
+end
+
+local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+
+-- The step the page is showing (its kind, and what's typed in the box): the step, or nil and what's wrong with it.
+function Pending()
+  local k, value = KINDS[Kind], trim(Vml("GetProperty", "txtValue", "Text"))
+  if not k[3] then return k[2] end
+  if Kind == 2 and value == "" then value = trim(Vml("GetProperty", "txtName", "Text")) end
+  if value == "" then return nil, "Fill in the box: " .. k[3]:lower() end
+  if Kind == 1 and not value:match("^%d+$") then return nil, "The channel's number, in digits: 1, 14, 702..." end
+  if Kind == 3 and not tonumber(value) then return nil, "How many seconds, as a number: 2, 3.5..." end
+  if Kind == 4 then
+    local dev = Named(value)
+    if not dev then return nil, "There's no device called " .. value end
+    value = dev.id
+  end
+  return k[2] .. (value:gsub(";", ","))
 end
 
 -- Open the page for the tile at a place on the screen (2 to 17).
 function OpenEdit(at)
   local tile = TILES[at]
-  local ask, value = tile.ask or "", ""
-  EditAt, Kind = at, 1
-  if ask:match("^tv:digits:%d+$") then Kind, value = 2, ask:sub(11)
-  elseif ask:match("^say:") then Kind, value = 3, ask:sub(5)
-  else for k = 4, #KINDS do if KINDS[k][2] == ask then Kind = k end end end
-  if Kind == 3 and value == tile.name then value = "" end
+  EditAt, Kind, EditSteps = at, 1, {}
+  for part in (tile.ask or ""):gmatch("[^;]+") do
+    if trim(part) ~= "" then EditSteps[#EditSteps + 1] = trim(part) end
+  end
   Vml("SetProperty", "lblEdit", "Text", Current.name .. ": place " .. (at - 1) .. " of " .. (PLACES - 1))
   Vml("SetProperty", "txtName", "Text", tile.name or "")
-  Vml("SetProperty", "txtValue", "Text", value)
+  Vml("SetProperty", "txtValue", "Text", "")
   Vml("SetProperty", "lblEditNote", "Text", "")
   ShowEdit()
   Page("edit")
@@ -1050,7 +1197,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.9" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.10" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on the TV; after that, on whichever device has been used the most.
 Settings()
@@ -1077,6 +1224,15 @@ local sound = FromSound
 FromSound = false
 if CogArmed then CogArmed = false; if State == "rest" then Status(Resting()) end end
 if Shown ~= "main" then return end
+
+-- a press while a tile's steps are still being done stops them: one switch must always be able to
+if Routine and not Editing then
+  Routine = nil
+  Clock(Ticking)
+  Hold = HOLD_MS
+  if State == "rest" then Status("Stopped") end
+  return
+end
 
 -- while the tiles are being changed, a touch on one opens it, and the bar goes on to the next device
 if Editing then
@@ -1151,6 +1307,19 @@ LUA
 Interpreter=lua
 <<LUA
 -- Ten times a second while anything is happening.
+if Routine then                                        -- a tile's steps: the next one, when the last has had its time
+  Routine.left = Routine.left - 100
+  if Routine.left <= 0 then
+    Routine.at = Routine.at + 1
+    local step = Routine.steps[Routine.at]
+    if step then
+      Routine.left = DoStep(step)
+    else
+      Routine = nil
+      Clock(Ticking)
+    end
+  end
+end
 if Hold > 0 then Hold = Hold - 100 end
 Left = Left - 100
 if Left > 0 then return end
@@ -1180,7 +1349,7 @@ if args[1] == "ok" then
   Trouble = ""
 elseif args[2] == "not paired" then
   Trouble = "The TV doesn't know this phone yet: tap the cog, then Pair with the TV"
-elseif not Again and Asked ~= "" then
+elseif not Again and LastStep ~= "" then
   Again = true
   Vml("AndroidTv", "find", "", "", "Moved")
   return
@@ -1194,6 +1363,7 @@ LUA
 Interpreter=lua
 <<LUA
 -- The cog never presses anything. The first tap asks for a second, so a stray touch can't open Settings.
+Routine = nil
 if Editing then                                        -- the tiles were being changed: that's done
   Editing = false
   Show(Current)
@@ -1314,7 +1484,9 @@ if type(sets) == "table" then
     if set.kind == TV_KIND and set.host ~= TV_HOST then
       Keep("tv_host", set.host)
       Settings()
-      return Send(Asked)
+      DoStep(LastStep)
+      Again = true                                   -- (once: two sets must not send it to and fro)
+      return
     end
   end
 end
@@ -1393,27 +1565,25 @@ LUA
 @Script EditKind
 Interpreter=lua
 <<LUA
--- The "Does:" button: on to the next thing a tile can do.
+-- The "Does:" button: on to the next kind of step.
 Kind = Kind % #KINDS + 1
+Vml("SetProperty", "lblEditNote", "Text", "")
 ShowEdit()
 LUA
 
 @Script SaveTile
 Interpreter=lua
 <<LUA
--- Save: the tile becomes what the page says, on this phone from now on.
-local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
-local name, value = trim(Vml("GetProperty", "txtName", "Text")), trim(Vml("GetProperty", "txtValue", "Text"))
-local function no(why) Vml("SetProperty", "lblEditNote", "Text", why) end
-if name == "" then return no("Give the tile something to say on it.") end
-local ask = KINDS[Kind][2]
-if Kind == 2 then
-  if not value:match("^%d+$") then return no("The channel's number, in digits: 1, 14, 702...") end
-  ask = ask .. value
-elseif Kind == 3 then
-  ask = ask .. (value ~= "" and value or name)
+-- Save: the tile becomes what the page says, on this phone from now on. With no steps added yet, the one the
+-- page is showing is taken, if it's complete: so a tile that does one thing needs only Save.
+local name = ((Vml("GetProperty", "txtName", "Text") or ""):gsub("^%s+", ""):gsub("%s+$", ""))
+if name == "" then return Vml("SetProperty", "lblEditNote", "Text", "Give the tile something to say on it.") end
+if #EditSteps == 0 then
+  local step = Pending()
+  if step then EditSteps[1] = step end
 end
-Current.tiles[EditAt - 1] = { name = name, ask = ask, again = (ask:match("^tv:volume_") or ask:match("^tv:channel_")) and true or false }
+local ask = table.concat(EditSteps, "; ")
+Current.tiles[EditAt - 1] = { name = name, ask = ask, again = More(ask) }
 SaveDevice(Current)
 BackToTiles()
 LUA
@@ -1443,4 +1613,24 @@ LUA
 Interpreter=lua
 <<LUA
 BackToTiles()
+LUA
+
+@Script AddStep
+Interpreter=lua
+<<LUA
+-- Add this step: what the page is showing joins the tile's steps.
+local step, why = Pending()
+if not step then return Vml("SetProperty", "lblEditNote", "Text", why) end
+EditSteps[#EditSteps + 1] = step
+Vml("SetProperty", "txtValue", "Text", "")
+Vml("SetProperty", "lblEditNote", "Text", "")
+ShowEdit()
+LUA
+
+@Script UndoStep
+Interpreter=lua
+<<LUA
+-- Remove last step.
+EditSteps[#EditSteps] = nil
+ShowEdit()
 LUA

@@ -48,8 +48,11 @@ Kato and the others. He is the pantomime pageboy: pillbox hat, always on hand.
 ## The tiles
 
 What each device offers is a file in `devices/` (`tv.json`, `radio.json`, `talk.json`...): sixteen places, each a
-tile with a name and what it does, or empty. A tile can press a TV key (`tv:volume_up`), go to a channel by number
-(`tv:digits:14`) or say something aloud (`say:I'm thirsty`). `tools/devices.py` puts them into the app, which
+tile with a name and what it does, or empty. A tile is given steps: press a TV key (`tv:volume_up`), go to a channel by
+number (`tv:digits:14`), have the TV on or off (`tv:on`, `tv:off`), open an app on it (`tv:app:netflix`), say
+something aloud (`say:I'm thirsty`), wait (`wait:3`), or show another device's tiles (`go:talk`). Several steps go
+one after another, `tv:on; wait:3; tv:digits:702`, and `x5` repeats one. No variables, no ifs: a tile should be
+readable by whoever looks after the person using it. A press while the steps are running stops them. `tools/devices.py` puts them into the app, which
 carries a copy, and into `devices/all.json`, which Settings > Get the latest tiles fetches from here.
 
 Any tile can be changed on the phone (Settings > Change the tiles): its name, what it does, or leave the place
