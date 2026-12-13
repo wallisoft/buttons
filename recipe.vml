@@ -9,3 +9,10 @@ Version=Buttons.vml:Version
 Machine=here
 Kind=apk
 Form=Buttons.vml
+
+# The website, buttons.vml.onl: its pages (site/) and the app the Android card last built, as the download.
+# Build Android first; this refuses to offer an app that isn't this version.
+@Build Website
+Machine=here
+Kind=command
+Run=python3 tools/publish_site.py {version}
