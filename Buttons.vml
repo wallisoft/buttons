@@ -17,19 +17,22 @@
 #   The cog never starts anything: tap it once and it asks to be tapped
 #   again, so it can't be opened by a stray touch.
 #
-#   For now the telly is driven by a helper program on a computer on the same
-#   network (bridge.py): each choice is sent to it with Fetch, and Settings
-#   can ask it to find the TV. If something goes wrong the footer says what.
+#   The phone drives the telly itself, over the Wi-Fi: nothing else is needed.
+#   Settings finds the TV and, for an Android TV, pairs with it once (the TV
+#   shows a code; it is typed in here). If something goes wrong the footer
+#   says what.
 #
 #   Made with Visualised.
 # ============================================================================
 
 @Window Buttons
 Title=Buttons
-Version=0.7
+Version=0.8
 Width=360
 Height=640
 OnOpened=Start
+AndroidPackage=io.visualised.made.buttons.k7b1ce6cd
+AndroidKey=7b1ce6cd
 
 @Canvas c
 Parent=Buttons
@@ -313,7 +316,7 @@ TextAlignment=Center
 Foreground=#6B7280
 Text=Buttons
 
-# --- Settings: eight rows that say what they are set to, the helper's address, and Done ---------------------
+# --- Settings: eight rows that say what they are set to, a box for the TV's code, and Done -------------------
 
 @TextBlock lblSet
 Parent=c
@@ -451,7 +454,7 @@ Foreground=#FACC15
 Text=
 IsVisible=false
 
-@TextBlock lblBridge
+@TextBlock lblCode
 Parent=c
 Canvas.Left=12
 Canvas.Top=510
@@ -459,10 +462,10 @@ Width=336
 Height=18
 FontSize=12
 Foreground=#9CA3AF
-Text=The helper's address (the computer running bridge.py)
+Text=The code on the TV's screen, when pairing
 IsVisible=false
 
-@TextBox txtBridge
+@TextBox txtCode
 Parent=c
 Canvas.Left=6
 Canvas.Top=530
@@ -501,7 +504,7 @@ OnTick=Tick
 Interpreter=lua
 <<LUA
 -- What Buttons can drive. The bar chooses the device; the sixteen tiles belong to whichever device is showing.
--- Each tile: its name, what to ask the helper for ("" = Buttons can't reach it yet), and whether another press
+-- Each tile: its name, what to ask the TV for ("" = Buttons can't reach it yet), and whether another press
 -- straight after gives one more (volume, channel). An empty {} leaves that place on the screen blank.
 DEVICES = {
   { id = "tv", name = "TV", tiles = {
@@ -546,7 +549,8 @@ LAPS     = 2                                           -- left alone for this ma
 
 -- The settings, as kept on this device. Read again whenever Settings closes.
 function Settings()
-  BRIDGE   = Kept("bridge", "http://192.168.1.181:8766/")
+  TV_KIND  = Kept("tv_kind", "")                        -- "androidtv" or "roku": what Find the TV found
+  TV_HOST  = Kept("tv_host", "")                        -- and where
   START_MS = tonumber(Kept("start", "500")) or 500    -- from the first press to the first tile lighting
   STEP_MS  = tonumber(Kept("step", "1500")) or 1500   -- how long each tile stays lit
   TOUCH    = Kept("touch", "on") ~= "off"             -- a touch anywhere is a press
@@ -566,12 +570,13 @@ LOOKS = {                                              -- background, writing
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
 TILES, Current, Queue, Pick = {}, nil, {}, 1
 Ears, FromSound, CogArmed, Trouble = false, false, false, ""
+Asked, Again, Pairing = "", false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
 ORDER, At = {}, 0                                      -- the order tiles light in: the sixteen, then the device last
 for i = 2, PLACES do ORDER[#ORDER + 1] = i end
 ORDER[#ORDER + 1] = 1
 
 -- ---- the two pages: the remote, and Settings
-MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblBridge", "txtBridge", "btnDone" }
+MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblCode", "txtCode", "btnDone" }
 for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
 for i = 1, 8 do SETTINGS[#SETTINGS + 1] = "s" .. i end
 Shown = "main"
@@ -667,9 +672,38 @@ function Step()
   return wrapped
 end
 
+-- What each thing a tile can ask for is, to each kind of TV: an Android key code, and a Roku key's name.
+KEYS = {
+  power = { 26, "Power" }, mute = { 164, "VolumeMute" },
+  volume_up = { 24, "VolumeUp" }, volume_down = { 25, "VolumeDown" },
+  channel_up = { 166, "ChannelUp" }, channel_down = { 167, "ChannelDown" },
+}
+MAKES = { androidtv = "an Android TV", roku = "a Roku TV", samsung = "a Samsung TV" }
+
+-- Send what a tile asks for to the TV: one key, or the digits of a channel one after another.
+function Send(ask)
+  if TV_HOST == "" then
+    Trouble = "No TV yet: tap the cog, then Find the TV"
+    return Foot()
+  end
+  local digits = ask:match("^digits:(%d+)$")
+  if TV_KIND == "roku" then
+    local names = {}
+    if digits then for d in digits:gmatch("%d") do names[#names + 1] = "Lit_" .. d end
+    elseif KEYS[ask] then names[1] = KEYS[ask][2] end
+    for _, name in ipairs(names) do Vml("Fetch", "http://" .. TV_HOST .. ":8060/keypress/" .. name, " ", "SentWeb") end
+  else
+    local codes = {}
+    if digits then for d in digits:gmatch("%d") do codes[#codes + 1] = tostring(7 + tonumber(d)) end
+    elseif KEYS[ask] then codes[1] = tostring(KEYS[ask][1]) end
+    Vml("AndroidTv", "key", TV_HOST, table.concat(codes, ","), "Sent")
+  end
+end
+
 function Ask(tile)
   Used(Current)
-  Vml("Fetch", BRIDGE, json.encode({ action = tile.ask, device = Current.id }), "Sent")
+  Asked, Again = tile.ask, false
+  Send(tile.ask)
 end
 
 -- While choosing a device: show the one that another moment's wait will settle on.
@@ -719,15 +753,15 @@ function Rows()
     "Sound needed: " .. ({ ["3"] = "a loud one", ["5"] = "a clear one", ["7"] = "a quiet one", ["9"] = "barely any" })[LEVEL],
     "Say the names: " .. OnOff(VOICE),
     "Each tile stays lit: " .. (STEP_MS / 1000) .. " seconds",
-    "Find the TV",
-    "Fetch the latest recipes",
+    TV_HOST == "" and "Find the TV" or ("The TV: " .. (MAKES[TV_KIND] or TV_KIND):gsub("^an? ", "") .. " at " .. TV_HOST .. " (find again)"),
+    Pairing and "Send the code to the TV" or "Pair with the TV",
   }
   for i, text in ipairs(rows) do Vml("SetProperty", "s" .. i, "Content", text) end
 end
 function Note(text) Vml("SetProperty", "lblNote", "Text", text) end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.7" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.8" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on the TV; after that, on whichever device has been used the most.
 Settings()
@@ -837,14 +871,18 @@ LUA
 @Script Sent
 Interpreter=lua
 <<LUA
--- What the helper said. If it couldn't, the footer says why, in amber, until something works again.
-local d = json.decode(args[1] or "")
-if type(d) == "table" and d.ok then
+-- What came of asking an Android TV for a key. If it couldn't, the footer says why, in amber, until something
+-- works again. A TV that can't be reached may only have been given a new address: look for it once, and ask again.
+if args[1] == "ok" then
   Trouble = ""
-elseif type(d) == "table" and d.error then
-  Trouble = tostring(d.error)
+elseif args[2] == "not paired" then
+  Trouble = "The TV doesn't know this phone yet: tap the cog, then Pair with the TV"
+elseif not Again and Asked ~= "" then
+  Again = true
+  Vml("AndroidTv", "find", "", "", "Moved")
+  return
 else
-  Trouble = "Can't reach the helper at " .. BRIDGE
+  Trouble = (args[2] or "") ~= "" and args[2] or "The TV couldn't be reached."
 end
 Foot()
 LUA
@@ -862,7 +900,8 @@ end
 CogArmed = false
 Rest()
 Vml("WatchSound", "")                                  -- nothing presses while Settings is open
-Vml("SetProperty", "txtBridge", "Text", BRIDGE)
+Pairing = false
+Vml("SetProperty", "txtCode", "Text", "")
 Rows()
 Note("")
 Page("settings")
@@ -879,11 +918,22 @@ elseif row == 3 then Keep("sound", OnOff(not SOUND))
 elseif row == 4 then Keep("sound_level", After(LEVELS, LEVEL))
 elseif row == 5 then Keep("voice", OnOff(not VOICE))
 elseif row == 6 then Keep("step", After(STEPS, STEP_MS))
-elseif row == 7 or row == 8 then
-  Keep("bridge", Vml("GetProperty", "txtBridge", "Text") or BRIDGE)
-  Settings()
-  Note(row == 7 and "Looking for a TV on this network..." or "Fetching the recipes...")
-  Vml("Fetch", BRIDGE, json.encode(row == 7 and { setup = "find" } or { setup = "recipes" }), "Found")
+elseif row == 7 then
+  Pairing = false
+  Note("Looking for a TV on this Wi-Fi (about ten seconds)...")
+  Vml("AndroidTv", "find", "", "", "Found")
+  return Rows()
+elseif row == 8 then
+  if TV_HOST == "" then return Note("Find the TV first.") end
+  if TV_KIND ~= "androidtv" then return Note("This TV doesn't need pairing.") end
+  if Pairing then
+    Note("Sending the code...")
+    Vml("AndroidTv", "code", Vml("GetProperty", "txtCode", "Text") or "", "", "Paired")
+  else
+    Note("Asking the TV for a code...")
+    Vml("SetProperty", "txtCode", "Text", "")
+    Vml("AndroidTv", "pair", TV_HOST, "Buttons", "Paired")
+  end
   return
 end
 Settings()
@@ -893,25 +943,98 @@ LUA
 @Script Found
 Interpreter=lua
 <<LUA
--- The helper's answer to "find the TV" or "fetch the recipes".
-local d = json.decode(args[1] or "")
-if type(d) ~= "table" then
-  Note("Can't reach the helper at " .. BRIDGE)
+-- What Find the TV found: take the first set Buttons can drive, and ask an Android TV whether it knows this phone.
+local sets = json.decode(args[1] or "")
+if type(sets) ~= "table" then return Note((args[2] or "") ~= "" and args[2] or "Couldn't look for a TV.") end
+local pick, other
+for _, kind in ipairs({ "androidtv", "roku" }) do
+  for _, set in ipairs(sets) do if not pick and set.kind == kind then pick = set end end
+end
+for _, set in ipairs(sets) do if set.kind == "samsung" then other = set end end
+if not pick then
+  if other then return Note("Found a Samsung TV at " .. other.host .. ", but Buttons can't drive those from the phone yet.") end
+  return Note("No TV answered. Is it on, and on the same Wi-Fi as this phone? (A TV in standby often isn't.)")
+end
+Keep("tv_kind", pick.kind)
+Keep("tv_host", pick.host)
+Settings()
+Rows()
+if pick.kind == "roku" then
+  Note("Found a Roku TV at " .. pick.host .. ". Tap Done and try a tile.")
 else
-  Note(tostring(d.say or d.error or "Done."))
+  Note("Found an Android TV at " .. pick.host .. ". Asking whether it knows this phone...")
+  Vml("AndroidTv", "key", pick.host, "", "Known")
 end
 LUA
 
 @Script Done
 Interpreter=lua
 <<LUA
--- Settings closes: keep the helper's address, read everything again, and go back to the remote.
-local address = Vml("GetProperty", "txtBridge", "Text") or ""
-if address ~= "" then Keep("bridge", address) end
+-- Settings closes: read everything again, and go back to the remote.
+Pairing = false
 Settings()
 Trouble = ""
 Page("main")
 Listen()
 Foot()
 Rest()
+LUA
+
+@Script SentWeb
+Interpreter=lua
+<<LUA
+-- What came of asking a Roku TV for a key (it is asked over the web).
+Trouble = (args[2] or "") == "" and "" or "The TV couldn't be reached."
+Foot()
+LUA
+
+@Script Moved
+Interpreter=lua
+<<LUA
+-- The TV couldn't be reached, so the network was searched: if a TV of the same kind is at another address, it has
+-- probably only been given a new one. Remember it and ask again (once).
+local sets = json.decode(args[1] or "")
+if type(sets) == "table" then
+  for _, set in ipairs(sets) do
+    if set.kind == TV_KIND and set.host ~= TV_HOST then
+      Keep("tv_host", set.host)
+      Settings()
+      return Send(Asked)
+    end
+  end
+end
+Trouble = "The TV couldn't be reached. Is it on?"
+Foot()
+LUA
+
+@Script Known
+Interpreter=lua
+<<LUA
+-- An Android TV, just found, was asked whether it knows this phone.
+if args[1] == "ok" then
+  Note("Found your Android TV at " .. TV_HOST .. ", and it knows this phone. Tap Done and try a tile.")
+elseif args[2] == "not paired" then
+  Note("Found an Android TV at " .. TV_HOST .. ". It hasn't met this phone: tap Pair with the TV, and it will show a code.")
+else
+  Note("Found an Android TV at " .. TV_HOST .. ", but: " .. tostring(args[2]))
+end
+LUA
+
+@Script Paired
+Interpreter=lua
+<<LUA
+-- Pairing, in two steps: the TV shows a code ("code"), and the code is sent back ("paired").
+if args[1] == "code" then
+  Pairing = true
+  Note("The TV is showing a code. Type it in the box below, then tap Send the code to the TV.")
+elseif args[1] == "paired" then
+  Pairing = false
+  Note("Paired. Tap Done and try a tile.")
+elseif Pairing and (args[2] or ""):find("isn't the code") and not (args[2] or ""):find("refused") then
+  Note(args[2] .. " Try it again.")
+else
+  Pairing = false
+  Note((args[2] or "") ~= "" and args[2] or "The TV didn't answer.")
+end
+Rows()
 LUA
