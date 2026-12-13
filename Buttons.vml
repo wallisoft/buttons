@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.19
+Version=0.20
 Icon=buttons.png
 Width=360
 Height=640
@@ -1401,7 +1401,7 @@ function Settings()
   HEAD_X   = math.max(1, math.min(10, tonumber(Kept("head_x", "3")) or 3))  -- how readily it moves side to side, 1 to 10
   HEAD_Y   = math.max(1, math.min(10, tonumber(Kept("head_y", "4")) or 4))  -- and up and down (most people nod less far than they turn)
   HEAD_DWELL = tonumber(Kept("head_dwell", "1100")) or 1100                 -- how long it rests on a tile to choose it; 0: resting chooses nothing
-  HEAD_REACH = math.max(0, math.min(5, tonumber(Kept("head_reach", "0")) or 0))   -- snap: how near a tile counts as on it, 0 (off) to 5
+  HEAD_REACH = math.max(0, math.min(5, tonumber(Kept("head_reach", "3")) or 3))   -- snap: how near a tile counts as on it, 0 (off) to 5
   HEAD_PULL  = math.max(0, math.min(5, tonumber(Kept("head_pull", "3")) or 3))    -- and how hard the ring is drawn to the tile's middle, 0 to 5
   HEAD_PRESS = HEAD ~= "off" and HEAD_DWELL == 0                            -- then a press (a touch, a sound) chooses what the head points at
   if HEAD ~= "off" then DIRECT = true end              -- (what it points at is a tile, so tiles must answer)
@@ -1806,7 +1806,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.19" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.20" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
