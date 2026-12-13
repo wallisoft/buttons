@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.18
+Version=0.19
 Icon=buttons.png
 Width=360
 Height=640
@@ -984,9 +984,9 @@ IsVisible=false
 @Button btnHeadMode
 Parent=c
 Canvas.Left=6
-Canvas.Top=48
+Canvas.Top=44
 Width=348
-Height=44
+Height=38
 FontSize=15
 FontWeight=Bold
 CornerRadius=10
@@ -999,9 +999,9 @@ OnClick=HeadMode
 @Button btnHeadHow
 Parent=c
 Canvas.Left=6
-Canvas.Top=96
+Canvas.Top=86
 Width=348
-Height=44
+Height=38
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -1013,9 +1013,9 @@ OnClick=HeadHow
 @Button btnHeadCentre
 Parent=c
 Canvas.Left=6
-Canvas.Top=146
+Canvas.Top=128
 Width=348
-Height=52
+Height=44
 FontSize=14
 FontWeight=Bold
 CornerRadius=10
@@ -1028,9 +1028,9 @@ OnClick=HeadCentre
 @TextBlock lblHX
 Parent=c
 Canvas.Left=12
-Canvas.Top=206
+Canvas.Top=178
 Width=336
-Height=20
+Height=18
 FontSize=14
 Foreground=#E5E7EB
 Text=
@@ -1039,9 +1039,9 @@ IsVisible=false
 @Button btnHXless
 Parent=c
 Canvas.Left=6
-Canvas.Top=227
+Canvas.Top=198
 Width=170
-Height=46
+Height=38
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -1053,9 +1053,9 @@ OnClick=HeadAdjust
 @Button btnHXmore
 Parent=c
 Canvas.Left=184
-Canvas.Top=227
+Canvas.Top=198
 Width=170
-Height=46
+Height=38
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -1067,9 +1067,9 @@ OnClick=HeadAdjust
 @TextBlock lblHY
 Parent=c
 Canvas.Left=12
-Canvas.Top=281
+Canvas.Top=238
 Width=336
-Height=20
+Height=18
 FontSize=14
 Foreground=#E5E7EB
 Text=
@@ -1078,9 +1078,9 @@ IsVisible=false
 @Button btnHYless
 Parent=c
 Canvas.Left=6
-Canvas.Top=302
+Canvas.Top=258
 Width=170
-Height=46
+Height=38
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -1092,9 +1092,9 @@ OnClick=HeadAdjust
 @Button btnHYmore
 Parent=c
 Canvas.Left=184
-Canvas.Top=302
+Canvas.Top=258
 Width=170
-Height=46
+Height=38
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -1106,9 +1106,9 @@ OnClick=HeadAdjust
 @TextBlock lblHDwell
 Parent=c
 Canvas.Left=12
-Canvas.Top=356
+Canvas.Top=298
 Width=336
-Height=20
+Height=18
 FontSize=14
 Foreground=#E5E7EB
 Text=
@@ -1117,9 +1117,9 @@ IsVisible=false
 @Button btnHDless
 Parent=c
 Canvas.Left=6
-Canvas.Top=377
+Canvas.Top=318
 Width=170
-Height=46
+Height=38
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -1131,9 +1131,9 @@ OnClick=HeadAdjust
 @Button btnHDmore
 Parent=c
 Canvas.Left=184
-Canvas.Top=377
+Canvas.Top=318
 Width=170
-Height=46
+Height=38
 FontSize=15
 CornerRadius=10
 Background=#1F2937
@@ -1142,13 +1142,91 @@ Content=Longer
 IsVisible=false
 OnClick=HeadAdjust
 
+@TextBlock lblHReach
+Parent=c
+Canvas.Left=12
+Canvas.Top=358
+Width=336
+Height=18
+FontSize=14
+Foreground=#E5E7EB
+Text=
+IsVisible=false
+
+@Button btnHRless
+Parent=c
+Canvas.Left=6
+Canvas.Top=378
+Width=170
+Height=38
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Less
+IsVisible=false
+OnClick=HeadAdjust
+
+@Button btnHRmore
+Parent=c
+Canvas.Left=184
+Canvas.Top=378
+Width=170
+Height=38
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=More
+IsVisible=false
+OnClick=HeadAdjust
+
+@TextBlock lblHPull
+Parent=c
+Canvas.Left=12
+Canvas.Top=418
+Width=336
+Height=18
+FontSize=14
+Foreground=#E5E7EB
+Text=
+IsVisible=false
+
+@Button btnHPless
+Parent=c
+Canvas.Left=6
+Canvas.Top=438
+Width=170
+Height=38
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Less
+IsVisible=false
+OnClick=HeadAdjust
+
+@Button btnHPmore
+Parent=c
+Canvas.Left=184
+Canvas.Top=438
+Width=170
+Height=38
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=More
+IsVisible=false
+OnClick=HeadAdjust
+
 @TextBlock lblHeadNote
 Parent=c
 Canvas.Left=12
-Canvas.Top=432
+Canvas.Top=482
 Width=336
-Height=70
-FontSize=13
+Height=92
+FontSize=12
 TextWrapping=Wrap
 Foreground=#9CA3AF
 Text=
@@ -1323,6 +1401,8 @@ function Settings()
   HEAD_X   = math.max(1, math.min(10, tonumber(Kept("head_x", "3")) or 3))  -- how readily it moves side to side, 1 to 10
   HEAD_Y   = math.max(1, math.min(10, tonumber(Kept("head_y", "4")) or 4))  -- and up and down (most people nod less far than they turn)
   HEAD_DWELL = tonumber(Kept("head_dwell", "1100")) or 1100                 -- how long it rests on a tile to choose it; 0: resting chooses nothing
+  HEAD_REACH = math.max(0, math.min(5, tonumber(Kept("head_reach", "0")) or 0))   -- snap: how near a tile counts as on it, 0 (off) to 5
+  HEAD_PULL  = math.max(0, math.min(5, tonumber(Kept("head_pull", "3")) or 3))    -- and how hard the ring is drawn to the tile's middle, 0 to 5
   HEAD_PRESS = HEAD ~= "off" and HEAD_DWELL == 0                            -- then a press (a touch, a sound) chooses what the head points at
   if HEAD ~= "off" then DIRECT = true end              -- (what it points at is a tile, so tiles must answer)
   VOICE    = Kept("voice", "on") ~= "off"             -- say each tile as it lights
@@ -1355,7 +1435,7 @@ SETTINGS[#SETTINGS + 1] = "btnHelpS"
 HELP = { "lblHelp", "btnHelpBack" }
 for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
 HelpFrom = "settings"
-HEADPAGE = { "lblHead", "btnHeadMode", "btnHeadHow", "btnHeadCentre", "lblHX", "btnHXless", "btnHXmore", "lblHY", "btnHYless", "btnHYmore", "lblHDwell", "btnHDless", "btnHDmore", "lblHeadNote", "btnHeadBack" }
+HEADPAGE = { "lblHead", "btnHeadMode", "btnHeadHow", "btnHeadCentre", "lblHX", "btnHXless", "btnHXmore", "lblHY", "btnHYless", "btnHYmore", "lblHDwell", "btnHDless", "btnHDmore", "lblHReach", "btnHRless", "btnHRmore", "lblHPull", "btnHPless", "btnHPmore", "lblHeadNote", "btnHeadBack" }
 EDIT = { "btnHelpE", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
@@ -1554,10 +1634,12 @@ HEADS = { "off", "dwell", "blink", "mouth" }
 HOWS = { off = "off", dwell = "rest on a tile", blink = "blink", mouth = "open the mouth" }
 SENS = { 60, 45, 30, 20, 14, 10, 7, 5, 3, 2 }          -- 1 to 10, as how much of a full sweep of the head crosses the screen (%)
 DWELLS = { 0, 600, 800, 1100, 1500, 2000, 3000 }       -- 0: disabled
+REACHES = { [0] = 0, 4, 8, 12, 18, 25 }                -- snap's reach, as a percentage of the screen's width
 function Head(on, mode)                                -- mode "point": the ring follows and chooses nothing (while it's set up)
   if not on or HEAD == "off" then return Vml("HeadMouse", "off") end
   Vml("HeadMouseSpeed", tostring(SENS[HEAD_X]), tostring(SENS[HEAD_Y]))
   Vml("HeadMouseDwell", tostring(HEAD_DWELL))
+  Vml("HeadMouseSnap", tostring(REACHES[HEAD_REACH]), tostring(HEAD_PULL * 20))
   Vml("HeadMouseMode", mode or ((HEAD == "dwell" and HEAD_DWELL == 0) and "point" or HEAD))
   Vml("HeadMouse", "on")
 end
@@ -1572,8 +1654,10 @@ function ShowHead()
   Vml("SetProperty", "lblHY", "Text", "Up and down: " .. HEAD_Y .. " of " .. #SENS)
   Vml("SetProperty", "lblHDwell", "Text", HEAD_DWELL == 0 and "Resting on a tile: disabled (a touch or a sound chooses it)"
       or ("Rests on a tile for: " .. (HEAD_DWELL / 1000) .. " seconds"))
+  Vml("SetProperty", "lblHReach", "Text", HEAD_REACH == 0 and "Snap to tiles: off" or ("Snap to tiles, from how near: " .. HEAD_REACH .. " of 5"))
+  Vml("SetProperty", "lblHPull", "Text", "Snap, how hard the ring is pulled in: " .. HEAD_PULL .. " of 5")
   Vml("SetProperty", "lblHeadNote", "Text", HEAD == "off" and "Switch it on to set it up: the phone will ask to use the camera."
-      or "The ring follows the head while this page is open, and chooses nothing here. Faster means a smaller movement of the head goes further. If the ring drifts, Recentre.")
+      or "The ring follows the head on this page, and chooses nothing here. Faster: a smaller movement goes further. Snap: the nearest tile takes the ring when it is close. If the ring drifts, Recentre.")
 end
 
 -- Start (or stop) listening for a sound, as the settings say.
@@ -1584,7 +1668,7 @@ function Listen()
 end
 
 -- ---- Settings: eight rows, each a button that says what it is set to
-STEPS, LEVELS = { 1000, 1500, 2000, 3000 }, { "3", "5", "7", "9" }
+STEPS, LEVELS = { 500, 1000, 1500, 2000, 3000 }, { "3", "5", "7", "9" }
 function OnOff(on) return on and "on" or "off" end
 function After(list, value)                            -- the one after value in a list, round to the first
   for i, v in ipairs(list) do if tostring(v) == tostring(value) then return list[i % #list + 1] end end
@@ -1722,7 +1806,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.18" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.19" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -2236,6 +2320,10 @@ if which == "btnHXless" then Keep("head_x", step(HEAD_X, -1, #SENS))
 elseif which == "btnHXmore" then Keep("head_x", step(HEAD_X, 1, #SENS))
 elseif which == "btnHYless" then Keep("head_y", step(HEAD_Y, -1, #SENS))
 elseif which == "btnHYmore" then Keep("head_y", step(HEAD_Y, 1, #SENS))
+elseif which == "btnHRless" then Keep("head_reach", math.max(0, HEAD_REACH - 1))
+elseif which == "btnHRmore" then Keep("head_reach", math.min(5, HEAD_REACH + 1))
+elseif which == "btnHPless" then Keep("head_pull", math.max(0, HEAD_PULL - 1))
+elseif which == "btnHPmore" then Keep("head_pull", math.min(5, HEAD_PULL + 1))
 else
   local at = 4
   for i, ms in ipairs(DWELLS) do if ms == HEAD_DWELL then at = i end end
