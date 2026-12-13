@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.16
+Version=0.17
 Icon=buttons.png
 Width=360
 Height=640
@@ -984,9 +984,9 @@ IsVisible=false
 @Button btnHeadMode
 Parent=c
 Canvas.Left=6
-Canvas.Top=50
+Canvas.Top=48
 Width=348
-Height=46
+Height=44
 FontSize=15
 FontWeight=Bold
 CornerRadius=10
@@ -996,12 +996,26 @@ Content=
 IsVisible=false
 OnClick=HeadMode
 
+@Button btnHeadHow
+Parent=c
+Canvas.Left=6
+Canvas.Top=96
+Width=348
+Height=44
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=HeadHow
+
 @Button btnHeadCentre
 Parent=c
 Canvas.Left=6
-Canvas.Top=104
+Canvas.Top=146
 Width=348
-Height=56
+Height=52
 FontSize=14
 FontWeight=Bold
 CornerRadius=10
@@ -1014,7 +1028,7 @@ OnClick=HeadCentre
 @TextBlock lblHX
 Parent=c
 Canvas.Left=12
-Canvas.Top=172
+Canvas.Top=206
 Width=336
 Height=20
 FontSize=14
@@ -1025,7 +1039,7 @@ IsVisible=false
 @Button btnHXless
 Parent=c
 Canvas.Left=6
-Canvas.Top=194
+Canvas.Top=227
 Width=170
 Height=46
 FontSize=15
@@ -1039,7 +1053,7 @@ OnClick=HeadAdjust
 @Button btnHXmore
 Parent=c
 Canvas.Left=184
-Canvas.Top=194
+Canvas.Top=227
 Width=170
 Height=46
 FontSize=15
@@ -1053,7 +1067,7 @@ OnClick=HeadAdjust
 @TextBlock lblHY
 Parent=c
 Canvas.Left=12
-Canvas.Top=252
+Canvas.Top=281
 Width=336
 Height=20
 FontSize=14
@@ -1064,7 +1078,7 @@ IsVisible=false
 @Button btnHYless
 Parent=c
 Canvas.Left=6
-Canvas.Top=274
+Canvas.Top=302
 Width=170
 Height=46
 FontSize=15
@@ -1078,7 +1092,7 @@ OnClick=HeadAdjust
 @Button btnHYmore
 Parent=c
 Canvas.Left=184
-Canvas.Top=274
+Canvas.Top=302
 Width=170
 Height=46
 FontSize=15
@@ -1092,7 +1106,7 @@ OnClick=HeadAdjust
 @TextBlock lblHDwell
 Parent=c
 Canvas.Left=12
-Canvas.Top=332
+Canvas.Top=356
 Width=336
 Height=20
 FontSize=14
@@ -1103,7 +1117,7 @@ IsVisible=false
 @Button btnHDless
 Parent=c
 Canvas.Left=6
-Canvas.Top=354
+Canvas.Top=377
 Width=170
 Height=46
 FontSize=15
@@ -1117,7 +1131,7 @@ OnClick=HeadAdjust
 @Button btnHDmore
 Parent=c
 Canvas.Left=184
-Canvas.Top=354
+Canvas.Top=377
 Width=170
 Height=46
 FontSize=15
@@ -1131,9 +1145,9 @@ OnClick=HeadAdjust
 @TextBlock lblHeadNote
 Parent=c
 Canvas.Left=12
-Canvas.Top=412
+Canvas.Top=432
 Width=336
-Height=80
+Height=70
 FontSize=13
 TextWrapping=Wrap
 Foreground=#9CA3AF
@@ -1303,7 +1317,9 @@ function Settings()
   DIRECT   = Kept("direct", "off") == "on"            -- touching a tile does that tile, like an ordinary remote
   SOUND    = Kept("sound", "off") == "on"             -- a sound is a press
   LEVEL    = Kept("sound_level", "5")                 -- how readily: 1 (only a loud one) to 10 (a quiet one will do)
-  HEAD     = Kept("head", "off")                      -- the head pointer: off, or how it chooses: dwell, blink, mouth
+  HEAD_HOW = Kept("head_how", "dwell")                -- how the head pointer chooses: dwell (rest on a tile), blink, mouth
+  HEAD     = Kept("head", "off")                      -- the head pointer: off, or on as one of those
+  if HEAD ~= "off" then HEAD_HOW = HEAD end
   HEAD_X   = math.max(1, math.min(6, tonumber(Kept("head_x", "3")) or 3))   -- how readily it moves side to side, 1 to 6
   HEAD_Y   = math.max(1, math.min(6, tonumber(Kept("head_y", "4")) or 4))   -- and up and down (most people nod less far than they turn)
   HEAD_DWELL = tonumber(Kept("head_dwell", "1100")) or 1100                 -- how long it rests on a tile to choose it
@@ -1337,7 +1353,7 @@ SETTINGS[#SETTINGS + 1] = "btnHelpS"
 HELP = { "lblHelp", "btnHelpBack" }
 for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
 HelpFrom = "settings"
-HEADPAGE = { "lblHead", "btnHeadMode", "btnHeadCentre", "lblHX", "btnHXless", "btnHXmore", "lblHY", "btnHYless", "btnHYmore", "lblHDwell", "btnHDless", "btnHDmore", "lblHeadNote", "btnHeadBack" }
+HEADPAGE = { "lblHead", "btnHeadMode", "btnHeadHow", "btnHeadCentre", "lblHX", "btnHXless", "btnHXmore", "lblHY", "btnHYless", "btnHYmore", "lblHDwell", "btnHDless", "btnHDmore", "lblHeadNote", "btnHeadBack" }
 EDIT = { "btnHelpE", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
@@ -1545,7 +1561,10 @@ end
 
 -- The page for setting the head pointer up, as the settings now are.
 function ShowHead()
-  Vml("SetProperty", "btnHeadMode", "Content", HEAD == "off" and "Head pointer: off  (tap to switch on)" or ("Chooses by: " .. HOWS[HEAD] .. "  (tap to change)"))
+  Vml("SetProperty", "btnHeadMode", "Content", "Head pointer: " .. OnOff(HEAD ~= "off") .. "  (tap to switch " .. (HEAD == "off" and "on)" or "off)"))
+  Vml("SetProperty", "btnHeadMode", "Background", HEAD == "off" and "#1F2937" or "#22C55E")
+  Vml("SetProperty", "btnHeadMode", "Foreground", HEAD == "off" and "#FFFFFF" or "#111827")
+  Vml("SetProperty", "btnHeadHow", "Content", "Chooses by: " .. HOWS[HEAD_HOW] .. "  (tap to change)")
   Vml("SetProperty", "lblHX", "Text", "Side to side: " .. HEAD_X .. " of 6")
   Vml("SetProperty", "lblHY", "Text", "Up and down: " .. HEAD_Y .. " of 6")
   Vml("SetProperty", "lblHDwell", "Text", "Rests on a tile for: " .. (HEAD_DWELL / 1000) .. " seconds")
@@ -1699,7 +1718,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.16" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.17" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -2168,8 +2187,20 @@ LUA
 @Script HeadMode
 Interpreter=lua
 <<LUA
--- How the head pointer chooses: off, rest on a tile, blink, open the mouth.
-Keep("head", After(HEADS, HEAD))
+-- The head pointer, on or off. (How it chooses is kept for when it is next on.)
+Keep("head", HEAD == "off" and HEAD_HOW or "off")
+Settings()
+ShowHead()
+Head(true, "point")
+LUA
+
+@Script HeadHow
+Interpreter=lua
+<<LUA
+-- How the head pointer chooses: rest on a tile, blink, open the mouth.
+local hows = { "dwell", "blink", "mouth" }
+Keep("head_how", After(hows, HEAD_HOW))
+if HEAD ~= "off" then Keep("head", After(hows, HEAD_HOW)) end
 Settings()
 ShowHead()
 Head(true, "point")
