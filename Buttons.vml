@@ -10,9 +10,12 @@
 #   channel tiles stay lit for a few seconds so another press gives one more.
 #   Left alone for two laps, it goes back to rest.
 #
-#   The bar along the top is the device: the TV to begin with, and after
-#   that whichever device has been used the most. It lights last. Choose it
-#   and each press offers the next device, most used first.
+#   The tiles are on boards. Buttons opens on the Home board, whose tiles
+#   lead to the others (TV, Radio, Talk...); the bar along the top of those
+#   leads back. None of that is built in: a board is a file of tiles, the
+#   bar is a tile like any other, and any tile can do anything, so Home can
+#   be whatever suits. It reopens on the board it was left on. The bar
+#   lights last.
 #
 #   What the tiles are comes from devices/ (a file for each device: TV, Radio,
 #   Talk...). The app carries a copy; Settings can fetch newer ones, and any
@@ -32,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.10
+Version=0.11
 Width=360
 Height=640
 OnOpened=Start
@@ -56,7 +59,7 @@ FontWeight=Bold
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Device: TV
+Content=Home
 OnClick=Press
 
 @Button btnCog
@@ -701,7 +704,7 @@ FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
-Content=Put this whole device back as it came
+Content=Put this whole board back as it came
 IsVisible=false
 OnClick=ResetDevice
 
@@ -733,15 +736,15 @@ OnTick=Tick
 @Script Start
 Interpreter=lua
 <<LUA
--- What Buttons can drive, as it comes. The bar chooses the device; the sixteen tiles belong to whichever device is
--- showing. Each tile: its name and what it does ("" = Buttons can't do it yet; {} = an empty place):
+-- The boards Buttons comes with: sixteen tiles each, and a bar. (In here a board is still called a device.) Each tile: its name and what it does ("" = Buttons can't do it yet; {} = an empty place):
 --   tv:power, tv:volume_up...   a key on the TV          tv:digits:14   a TV channel, by number
 --   tv:on, tv:off               on, or off, whichever it is now      tv:app:netflix   open an app on the TV
 --   say:I'm thirsty             said aloud               wait:3   wait that many seconds
 --   go:talk                     show another device's tiles
 -- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
--- DEVICES:BEGIN (made from devices/*.json by tools/devices.py: change those, not this)
+-- DEVICES:BEGIN (made from devices/*.json by tools/boards.py: change those, not this)
 PACKAGED = {
+  { id = "home", name = "Home", tiles = { { name = "TV", ask = "go:tv" }, { name = "Radio", ask = "go:radio" }, { name = "Talk", ask = "go:talk" }, { name = "Fan", ask = "go:fan" }, { name = "Photo frame", ask = "go:frame" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
   { id = "tv", name = "TV", tiles = { { name = "TV on / off", ask = "tv:power" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "BBC One", ask = "tv:digits:1" }, { name = "BBC Two", ask = "tv:digits:2" }, { name = "Mute", ask = "tv:mute" }, {}, {}, {}, {}, { name = "Film 4", ask = "tv:digits:14" }, { name = "Channel 5", ask = "tv:digits:5" }, { name = "Channel 4", ask = "tv:digits:4" }, { name = "ITV", ask = "tv:digits:3" } } },
   { id = "radio", name = "Radio", tiles = { { name = "BBC Radio 2", ask = "tv:digits:702" }, { name = "BBC Radio 4", ask = "tv:digits:704" }, { name = "Classic FM", ask = "tv:digits:731" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "Radio off", ask = "tv:power" }, {}, {}, {}, {}, {}, {}, {}, {} } },
   { id = "talk", name = "Talk", tiles = { { name = "Yes", ask = "say:Yes" }, { name = "No", ask = "say:No" }, { name = "Thank you", ask = "say:Thank you" }, { name = "Please help me", ask = "say:Please help me" }, { name = "I'm thirsty", ask = "say:I'm thirsty" }, { name = "I'm hungry", ask = "say:I'm hungry" }, { name = "I'm in pain", ask = "say:I'm in pain" }, { name = "I need the toilet", ask = "say:I need the toilet" }, { name = "I'm too hot", ask = "say:I'm too hot" }, { name = "I'm too cold", ask = "say:I'm too cold" }, { name = "Please move me", ask = "say:Please move me" }, { name = "I'm tired", ask = "say:I'm tired" }, { name = "Please wait", ask = "say:Please wait" }, { name = "Come back later", ask = "say:Come back later" }, { name = "I don't understand", ask = "say:I don't understand" }, { name = "I'm fine", ask = "say:I'm fine" } } },
@@ -760,7 +763,7 @@ end
 function Keep(key, value) Vml("SetSetting", key, tostring(value)) end
 
 -- ---- the devices as this phone has them: as they came, as fetched since, or as changed here
-TILES_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/devices/all.json"
+TILES_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/boards/all.json"
 
 -- Whether another press straight after should give one more: a volume or channel key on its own.
 function More(ask)
@@ -771,6 +774,9 @@ end
 -- made from, the packaged one included, is left alone.) Volume and channel tiles take another press for more.
 function Tidy(dev)
   local out = { id = dev.id, name = dev.name or dev.id, tiles = {} }
+  local bar = type(dev.bar) == "table" and dev.bar or nil  -- the bar is a tile too: as the board says, or the way Home
+  out.bar = bar and { name = bar.name or "Home", ask = bar["do"] or bar.ask or "" }
+            or (dev.id == "home" and { name = out.name, ask = "" } or { name = "Home", ask = "go:home" })
   for i = 1, PLACES - 1 do
     local t = (dev.tiles or {})[i] or {}
     local ask = t["do"] or t.ask or ""
@@ -822,7 +828,7 @@ function SaveDevice(dev)
     local t = dev.tiles[i]
     tiles[i] = t.name and { name = t.name, ["do"] = t.ask } or {}
   end
-  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, tiles = tiles }))
+  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, bar = { name = dev.bar.name, ["do"] = dev.bar.ask }, tiles = tiles }))
   Keep("mine_" .. dev.id, "1")
 end
 
@@ -853,7 +859,7 @@ LOOKS = {                                              -- background, writing
 }
 
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
-TILES, Current, Queue, Pick = {}, nil, {}, 1
+TILES, Current = {}, nil
 Ears, FromSound, CogArmed, Trouble = false, false, false, ""
 Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
 EditSteps = {}                                         -- the steps of the tile being changed
@@ -878,24 +884,6 @@ function Page(name)
   if name == "main" then Show(Current) end             -- (which puts the blank places back to hidden)
 end
 
--- ---- learning which device is wanted: every use of a device is counted, and kept
-function Uses(dev) return tonumber(Kept("use_" .. dev.id, "0")) or 0 end
-function Used(dev) Keep("use_" .. dev.id, Uses(dev) + 1) end
-
--- The devices in the order to offer them: the most used first (as listed, when level), the one showing now last.
-function Order()
-  local others = {}
-  for _, dev in ipairs(DEVICES) do
-    if dev ~= Current then
-      local at = #others + 1
-      while at > 1 and Uses(others[at - 1]) < Uses(dev) do at = at - 1 end
-      table.insert(others, at, dev)
-    end
-  end
-  others[#others + 1] = Current
-  return others
-end
-
 function Paint(i, look)
   local tile = TILES[i]
   if not tile.name then return end
@@ -904,10 +892,12 @@ function Paint(i, look)
   Vml("SetProperty", "t" .. i, "Foreground", LOOKS[look][2])
 end
 
--- Put a device's tiles on the screen.
+-- Put a board's tiles on the screen, and its bar: on Home just its name; elsewhere the way back, and where this is.
 function Show(dev)
   Current = dev
-  TILES = { { name = "Device: " .. dev.name, ask = "device" } }
+  if not Editing then Keep("last", dev.id) end
+  local bar = dev.bar
+  TILES = { { name = bar.ask == "" and bar.name or ("‹ " .. bar.name .. "    ·    " .. dev.name), ask = bar.ask, say = bar.name } }
   for i = 2, PLACES do
     local tile = dev.tiles[i - 1] or {}
     TILES[i] = tile
@@ -966,7 +956,7 @@ function Step()
     if TILES[Lit].name and TILES[Lit].ask ~= "" then break end
   end
   Paint(Lit, "lit")
-  Say(Lit == 1 and "Device" or TILES[Lit].name)
+  Say(TILES[Lit].say or TILES[Lit].name)
   Status(TILES[Lit].name)
   return wrapped
 end
@@ -1012,9 +1002,8 @@ function DoStep(step)
   local where = step:match("^go:(.+)$")
   if where then
     local dev = Named(where)
-    if not dev then return trouble("There's no device called " .. where) end
+    if not dev then return trouble("There's no board called " .. where) end
     Show(dev)
-    Say(dev.name)
     return 300
   end
   local ask = step:match("^tv:(.+)$")
@@ -1052,28 +1041,16 @@ end
 
 -- Do what a tile asks: one step at once; several, one after another on the clock (a press stops them).
 function Ask(tile)
-  Used(Current)
   local steps = Steps(tile.ask)
   if #steps == 1 then return DoStep(steps[1]) end
   Routine = { steps = steps, at = 0, left = 0 }
   Clock(Ticking)
 end
 
--- While choosing a device: show the one that another moment's wait will settle on.
-function Offer()
-  local dev = Queue[Pick]
-  Vml("SetProperty", "t1", "Content", "Device: " .. dev.name)
-  Status(dev.name .. ": press again for the next")
-  Say(dev.name)
-end
-
 function Choose()
   local tile = TILES[Lit]
   Paint(Lit, "chosen")
-  if tile.ask == "device" then
-    State, Left, Queue, Pick = "device", AGAIN_MS, Order(), 1
-    Offer()
-  elseif tile.again then
+  if tile.again then
     Ask(tile)
     State, Left = "again", AGAIN_MS
     Status(tile.name .. ": press again for more")
@@ -1120,7 +1097,7 @@ KINDS = {                                              -- what the button says, 
   { "a TV channel, by number", "tv:digits:", "The channel's number" },
   { "say something aloud", "say:", "What to say (left empty: what the tile says)" },
   { "wait", "wait:", "How many seconds" },
-  { "go to another device", "go:", "Which device (TV, Radio, Talk...)" },
+  { "go to another board", "go:", "Which board (Home, TV, Radio, Talk...)" },
   { "open an app on the TV", "tv:app:", "Which app: netflix, youtube, iplayer" },
   { "TV on (if it's off)", "tv:on" },
   { "TV off (if it's on)", "tv:off" },
@@ -1169,7 +1146,7 @@ function Pending()
   if Kind == 3 and not tonumber(value) then return nil, "How many seconds, as a number: 2, 3.5..." end
   if Kind == 4 then
     local dev = Named(value)
-    if not dev then return nil, "There's no device called " .. value end
+    if not dev then return nil, "There's no board called " .. value end
     value = dev.id
   end
   return k[2] .. (value:gsub(";", ","))
@@ -1197,16 +1174,12 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.10" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.11" end              -- (a phone page may not know its window's Version)
 
--- A new install opens on the TV; after that, on whichever device has been used the most.
+-- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
 LoadDevices()
-local first = DEVICES[1]
-for _, dev in ipairs(DEVICES) do
-  if Uses(dev) > Uses(first) then first = dev end
-end
-Current = first
+Current = Device(Kept("last", ""))
 Page("main")
 Vml("KeepAwake", "true")
 Listen()
@@ -1250,18 +1223,12 @@ end
 -- touching a tile, when that is on, does that tile at once: an ordinary remote
 local at = tonumber(who:match("^t(%d+)$") or "")
 if DIRECT and at and not sound then
-  if at == 1 then                                      -- the bar: on to the next device
-    local i = 1                                        -- (in the order they are listed: every one comes round)
-    for k, dev in ipairs(DEVICES) do if dev == Current then i = k end end
-    Show(DEVICES[i % #DEVICES + 1])
-    Say(Current.name)
-    Rest()
-  elseif TILES[at].name and TILES[at].ask ~= "" then
+  if TILES[at].name and TILES[at].ask ~= "" then       -- (the bar is a tile like the rest)
     if Lit > 0 then Paint(Lit, "plain") end
     Lit = at
     Paint(at, "chosen")
     Status(TILES[at].name)
-    if not TILES[at].ask:match("^say:") then Say(TILES[at].name) end
+    if not TILES[at].ask:match("^say:") then Say(TILES[at].say or TILES[at].name) end
     Ask(TILES[at])
     State, Left, Hold = "flash", FLASH_MS, 0
     Clock(true)
@@ -1282,10 +1249,6 @@ elseif State == "scan" then
 elseif State == "again" then
   Ask(TILES[Lit])
   Left = AGAIN_MS
-elseif State == "device" then
-  Pick = Pick % #Queue + 1
-  Left = AGAIN_MS
-  Offer()
 end
 LUA
 
@@ -1330,11 +1293,6 @@ elseif State == "scan" then
   if Step() then Laps = Laps + 1 end
   if Laps >= LAPS then return Rest() end
   Left = STEP_MS
-elseif State == "device" then
-  local dev = Queue[Pick]
-  if dev ~= Current then Used(dev) end
-  Show(dev)
-  Rest()
 elseif State == "chosen" or State == "again" or State == "flash" then
   Rest()
 end
@@ -1559,7 +1517,7 @@ Keep("devs", json.encode(ids))
 local showing = Current.id
 LoadDevices()
 Current = Device(showing)
-Note(took .. " devices fetched" .. (kept > 0 and ("; " .. kept .. " changed on this phone left alone") or "") .. ".")
+Note(took .. " boards fetched" .. (kept > 0 and ("; " .. kept .. " changed on this phone left alone") or "") .. ".")
 LUA
 
 @Script EditKind

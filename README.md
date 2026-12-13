@@ -47,13 +47,17 @@ Kato and the others. He is the pantomime pageboy: pillbox hat, always on hand.
 
 ## The tiles
 
-What each device offers is a file in `devices/` (`tv.json`, `radio.json`, `talk.json`...): sixteen places, each a
+The tiles are on boards, and each board is a file in `boards/` (`home.json`, `tv.json`, `radio.json`, `talk.json`...): sixteen places, each a
 tile with a name and what it does, or empty. A tile is given steps: press a TV key (`tv:volume_up`), go to a channel by
 number (`tv:digits:14`), have the TV on or off (`tv:on`, `tv:off`), open an app on it (`tv:app:netflix`), say
-something aloud (`say:I'm thirsty`), wait (`wait:3`), or show another device's tiles (`go:talk`). Several steps go
+something aloud (`say:I'm thirsty`), wait (`wait:3`), or show another board (`go:talk`). Several steps go
 one after another, `tv:on; wait:3; tv:digits:702`, and `x5` repeats one. No variables, no ifs: a tile should be
-readable by whoever looks after the person using it. A press while the steps are running stops them. `tools/devices.py` puts them into the app, which
-carries a copy, and into `devices/all.json`, which Settings > Get the latest tiles fetches from here.
+readable by whoever looks after the person using it. A press while the steps are running stops them. `tools/boards.py` puts them into the app, which
+carries a copy, and into `boards/all.json`, which Settings > Get the latest tiles fetches from here.
 
 Any tile can be changed on the phone (Settings > Change the tiles): its name, what it does, or leave the place
-empty. A device changed on a phone is never overwritten by a fetch; "Put this whole device back as it came" undoes it.
+empty. A board changed on a phone is never overwritten by a fetch; "Put this whole board back as it came" undoes it.
+
+Buttons opens on Home, a board whose tiles lead to the others; the bar along the top of each leads back. Neither
+is built in: Home is a board like any other, and the bar is a tile (`"bar": {"name": "Home", "do": "go:home"}`), so the
+first screen can be whatever suits the person using it.

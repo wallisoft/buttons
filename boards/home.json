@@ -1,0 +1,38 @@
+{
+ "id": "home",
+ "name": "Home",
+ "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.",
+ "tiles": [
+  {
+   "name": "TV",
+   "do": "go:tv"
+  },
+  {
+   "name": "Radio",
+   "do": "go:radio"
+  },
+  {
+   "name": "Talk",
+   "do": "go:talk"
+  },
+  {
+   "name": "Fan",
+   "do": "go:fan"
+  },
+  {
+   "name": "Photo frame",
+   "do": "go:frame"
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
+}
