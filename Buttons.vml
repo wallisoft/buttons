@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.17
+Version=0.18
 Icon=buttons.png
 Width=360
 Height=640
@@ -1320,9 +1320,10 @@ function Settings()
   HEAD_HOW = Kept("head_how", "dwell")                -- how the head pointer chooses: dwell (rest on a tile), blink, mouth
   HEAD     = Kept("head", "off")                      -- the head pointer: off, or on as one of those
   if HEAD ~= "off" then HEAD_HOW = HEAD end
-  HEAD_X   = math.max(1, math.min(6, tonumber(Kept("head_x", "3")) or 3))   -- how readily it moves side to side, 1 to 6
-  HEAD_Y   = math.max(1, math.min(6, tonumber(Kept("head_y", "4")) or 4))   -- and up and down (most people nod less far than they turn)
-  HEAD_DWELL = tonumber(Kept("head_dwell", "1100")) or 1100                 -- how long it rests on a tile to choose it
+  HEAD_X   = math.max(1, math.min(10, tonumber(Kept("head_x", "3")) or 3))  -- how readily it moves side to side, 1 to 10
+  HEAD_Y   = math.max(1, math.min(10, tonumber(Kept("head_y", "4")) or 4))  -- and up and down (most people nod less far than they turn)
+  HEAD_DWELL = tonumber(Kept("head_dwell", "1100")) or 1100                 -- how long it rests on a tile to choose it; 0: resting chooses nothing
+  HEAD_PRESS = HEAD ~= "off" and HEAD_DWELL == 0                            -- then a press (a touch, a sound) chooses what the head points at
   if HEAD ~= "off" then DIRECT = true end              -- (what it points at is a tile, so tiles must answer)
   VOICE    = Kept("voice", "on") ~= "off"             -- say each tile as it lights
 end
@@ -1339,6 +1340,7 @@ TILES, Current = {}, nil
 Ears, FromSound, CogArmed, Trouble = false, false, false, ""
 Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
 EditSteps = {}                                         -- the steps of the tile being changed
+HeadClick = false                                      -- the next touch is the head pointer's own (asked for by a press)
 CogLeft = 0                                            -- how long the cog stays ready for its second tap (with the head pointer on)
 Editing, EditAt, Kind = false, 0, 1                     -- changing the tiles; which place; which kind of thing it does
 Again, Pairing = false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
@@ -1415,6 +1417,7 @@ function Foot()
 end
 
 function Resting()
+  if HEAD_PRESS then return Ears and "Look at a tile, then touch or make a sound" or "Look at a tile, then touch anywhere" end
   if not SCAN then return "Touch a tile" end
   if TOUCH and Ears then return "Touch, or make a sound, to start" end
   if TOUCH then return "Touch anywhere to start" end
@@ -1549,13 +1552,13 @@ end
 -- that, and resting it on a tile (or a blink, or an open mouth) chooses the tile. Off while Settings is open.
 HEADS = { "off", "dwell", "blink", "mouth" }
 HOWS = { off = "off", dwell = "rest on a tile", blink = "blink", mouth = "open the mouth" }
-SENS = { 60, 45, 30, 20, 14, 10 }                      -- 1 to 6, as how much of a full sweep of the head crosses the screen (%)
-DWELLS = { 600, 800, 1100, 1500, 2000, 3000 }
+SENS = { 60, 45, 30, 20, 14, 10, 7, 5, 3, 2 }          -- 1 to 10, as how much of a full sweep of the head crosses the screen (%)
+DWELLS = { 0, 600, 800, 1100, 1500, 2000, 3000 }       -- 0: disabled
 function Head(on, mode)                                -- mode "point": the ring follows and chooses nothing (while it's set up)
   if not on or HEAD == "off" then return Vml("HeadMouse", "off") end
   Vml("HeadMouseSpeed", tostring(SENS[HEAD_X]), tostring(SENS[HEAD_Y]))
   Vml("HeadMouseDwell", tostring(HEAD_DWELL))
-  Vml("HeadMouseMode", mode or HEAD)
+  Vml("HeadMouseMode", mode or ((HEAD == "dwell" and HEAD_DWELL == 0) and "point" or HEAD))
   Vml("HeadMouse", "on")
 end
 
@@ -1565,9 +1568,10 @@ function ShowHead()
   Vml("SetProperty", "btnHeadMode", "Background", HEAD == "off" and "#1F2937" or "#22C55E")
   Vml("SetProperty", "btnHeadMode", "Foreground", HEAD == "off" and "#FFFFFF" or "#111827")
   Vml("SetProperty", "btnHeadHow", "Content", "Chooses by: " .. HOWS[HEAD_HOW] .. "  (tap to change)")
-  Vml("SetProperty", "lblHX", "Text", "Side to side: " .. HEAD_X .. " of 6")
-  Vml("SetProperty", "lblHY", "Text", "Up and down: " .. HEAD_Y .. " of 6")
-  Vml("SetProperty", "lblHDwell", "Text", "Rests on a tile for: " .. (HEAD_DWELL / 1000) .. " seconds")
+  Vml("SetProperty", "lblHX", "Text", "Side to side: " .. HEAD_X .. " of " .. #SENS)
+  Vml("SetProperty", "lblHY", "Text", "Up and down: " .. HEAD_Y .. " of " .. #SENS)
+  Vml("SetProperty", "lblHDwell", "Text", HEAD_DWELL == 0 and "Resting on a tile: disabled (a touch or a sound chooses it)"
+      or ("Rests on a tile for: " .. (HEAD_DWELL / 1000) .. " seconds"))
   Vml("SetProperty", "lblHeadNote", "Text", HEAD == "off" and "Switch it on to set it up: the phone will ask to use the camera."
       or "The ring follows the head while this page is open, and chooses nothing here. Faster means a smaller movement of the head goes further. If the ring drifts, Recentre.")
 end
@@ -1575,7 +1579,7 @@ end
 -- Start (or stop) listening for a sound, as the settings say.
 function Listen()
   Vml("WatchSound", "")
-  Ears = SOUND and SCAN                                -- (with no highlight to start, a sound has nothing to do)
+  Ears = SOUND and (SCAN or HEAD_PRESS)                              -- (with no highlight to start, a sound has nothing to do)
   if Ears then Vml("WatchSound", "Heard", LEVEL) end
 end
 
@@ -1718,7 +1722,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.17" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.18" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -1762,6 +1766,15 @@ if Editing then
   elseif place then
     OpenEdit(place)
   end
+  return
+end
+
+-- the head points and a press chooses (resting on a tile is disabled): the press is passed to whatever the head is
+-- pointing at, which then arrives here as a touch on that tile
+if HeadClick then
+  HeadClick = false
+elseif HEAD_PRESS then
+  if Vml("HeadMouseClick") == "1" then HeadClick = true end
   return
 end
 
@@ -2219,12 +2232,12 @@ Interpreter=lua
 -- Slower / Faster, Shorter / Longer: one step along, kept, and felt at once.
 local which = Vml("GetSetting", "event_control") or ""
 local function step(value, by, most) return math.max(1, math.min(most, value + by)) end
-if which == "btnHXless" then Keep("head_x", step(HEAD_X, -1, 6))
-elseif which == "btnHXmore" then Keep("head_x", step(HEAD_X, 1, 6))
-elseif which == "btnHYless" then Keep("head_y", step(HEAD_Y, -1, 6))
-elseif which == "btnHYmore" then Keep("head_y", step(HEAD_Y, 1, 6))
+if which == "btnHXless" then Keep("head_x", step(HEAD_X, -1, #SENS))
+elseif which == "btnHXmore" then Keep("head_x", step(HEAD_X, 1, #SENS))
+elseif which == "btnHYless" then Keep("head_y", step(HEAD_Y, -1, #SENS))
+elseif which == "btnHYmore" then Keep("head_y", step(HEAD_Y, 1, #SENS))
 else
-  local at = 3
+  local at = 4
   for i, ms in ipairs(DWELLS) do if ms == HEAD_DWELL then at = i end end
   Keep("head_dwell", DWELLS[step(at, which == "btnHDmore" and 1 or -1, #DWELLS)])
 end
