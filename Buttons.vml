@@ -27,7 +27,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.8.1
+Version=0.8.2
 Width=360
 Height=640
 OnOpened=Start
@@ -469,11 +469,27 @@ IsVisible=false
 Parent=c
 Canvas.Left=6
 Canvas.Top=530
-Width=348
-Height=36
-FontSize=14
+Width=190
+Height=40
+FontSize=18
 Text=
 IsVisible=false
+
+# right beside the box, so it is still in sight with the keyboard up
+@Button btnSend
+Parent=c
+Canvas.Left=202
+Canvas.Top=530
+Width=152
+Height=40
+FontSize=15
+FontWeight=Bold
+CornerRadius=10
+Background=#FACC15
+Foreground=#111827
+Content=Send code
+IsVisible=false
+OnClick=SendCode
 
 @Button btnDone
 Parent=c
@@ -577,7 +593,7 @@ for i = 2, PLACES do ORDER[#ORDER + 1] = i end
 ORDER[#ORDER + 1] = 1
 
 -- ---- the two pages: the remote, and Settings
-MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblCode", "txtCode", "btnDone" }
+MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblCode", "txtCode", "btnSend", "btnDone" }
 for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
 for i = 1, 8 do SETTINGS[#SETTINGS + 1] = "s" .. i end
 Shown = "main"
@@ -755,14 +771,14 @@ function Rows()
     "Say the names: " .. OnOff(VOICE),
     "Each tile stays lit: " .. (STEP_MS / 1000) .. " seconds",
     TV_HOST == "" and "Find the TV" or ("The TV: " .. (MAKES[TV_KIND] or TV_KIND):gsub("^an? ", "") .. " at " .. TV_HOST .. " (find again)"),
-    Pairing and "Send the code to the TV" or "Pair with the TV",
+    Pairing and "Pairing: type the TV's code below" or "Pair with the TV",
   }
   for i, text in ipairs(rows) do Vml("SetProperty", "s" .. i, "Content", text) end
 end
 function Note(text) Vml("SetProperty", "lblNote", "Text", text) end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.8.1" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.8.2" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on the TV; after that, on whichever device has been used the most.
 Settings()
@@ -928,8 +944,7 @@ elseif row == 8 then
   if TV_HOST == "" then return Note("Find the TV first.") end
   if TV_KIND ~= "androidtv" then return Note("This TV doesn't need pairing.") end
   if Pairing then
-    Note("Sending the code...")
-    Vml("AndroidTv", "code", Vml("GetProperty", "txtCode", "Text") or "", "", "Paired")
+    Vml("RunScript", "SendCode")
   else
     Note("Asking the TV for a code...")
     Vml("SetProperty", "txtCode", "Text", "")
@@ -1027,7 +1042,7 @@ Interpreter=lua
 -- Pairing, in two steps: the TV shows a code ("code"), and the code is sent back ("paired").
 if args[1] == "code" then
   Pairing = true
-  Note("The TV is showing a code. Type it in the box below, then tap Send the code to the TV.")
+  Note("The TV is showing a code. Type it in the box below, then tap Send code.")
 elseif args[1] == "paired" then
   Pairing = false
   Note("Paired. Tap Done and try a tile.")
@@ -1038,4 +1053,13 @@ else
   Note((args[2] or "") ~= "" and args[2] or "The TV didn't answer.")
 end
 Rows()
+LUA
+
+@Script SendCode
+Interpreter=lua
+<<LUA
+-- Send code, beside the box: the code typed in goes to the TV.
+if not Pairing then return Note("Tap Pair with the TV first: the TV will show a code.") end
+Note("Sending the code...")
+Vml("AndroidTv", "code", Vml("GetProperty", "txtCode", "Text") or "", "", "Paired")
 LUA
