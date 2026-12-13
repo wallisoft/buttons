@@ -4,13 +4,14 @@
 The app (on a phone, or on this computer) sends each choice here over the home network, and this passes it to the
 TV through a driver. It is a stand-in: the drivers are meant to move into the app itself, and then this goes.
 
-    bridge.py                          drive the TV named in ~/.config/buttons/bridge.json
+    bridge.py                          drive the TV it last drove (or wait to be asked, from the app, to find one)
     bridge.py --tv 192.168.1.44        drive the TV at this address (and remember it)
     bridge.py --recipe samsung         which make it is (and remember it): see recipes.py list. Default: androidtv
     bridge.py --dry                    drive nothing: just say what would have been sent (for trying the app)
 
 The app POSTs {"action": "volume_up"} to http://THIS-COMPUTER:8766/ . Actions: power volume_up volume_down mute
-channel_up channel_down up down left right ok back home, and digits:14 for a channel number. GET / says how it is.
+channel_up channel_down up down left right ok back home, and digits:14 for a channel number. {"setup": "find"} looks
+for a TV on the network and starts driving it; {"setup": "recipes"} fetches the latest recipes. GET / says how it is.
 Every answer is one line of JSON. It listens on the home network only; anything that can reach it can change the
 channel, so run it only while it's wanted.
 """
@@ -94,7 +95,117 @@ def say(text):
     print(f"[buttons {time.strftime('%H:%M:%S')}] {text}", flush=True)
 
 
-def serve(telly, port=PORT):
+# Ports that give a make away even though Buttons has no recipe for it yet, so "find" can say what it saw.
+KNOWN = {3000: "an LG (webOS) TV", 3001: "an LG (webOS) TV", 36669: "a Hisense (VIDAA) TV", 1925: "a Philips TV",
+         1926: "a Philips TV", 55000: "a Panasonic TV"}
+
+
+def sweep(ports, wait=0.5):
+    """{port: [addresses]} for the ports that answer on this computer's own /24."""
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("192.0.2.1", 9))
+        base = s.getsockname()[0].rsplit(".", 1)[0]
+    finally:
+        s.close()
+
+    async def probe(ip, port, few):
+        async with few:                                        # (a couple of thousand at once runs out of sockets)
+            try:
+                _, w = await asyncio.wait_for(asyncio.open_connection(ip, port), wait)
+                w.close()
+                return port, ip
+            except (OSError, asyncio.TimeoutError):
+                return None
+
+    async def all_of_them():
+        few = asyncio.Semaphore(200)
+        hits = await asyncio.gather(*(probe(f"{base}.{i}", port, few) for port in ports for i in range(1, 255)))
+        return [h for h in hits if h]
+
+    found = {}
+    for port, ip in asyncio.run(all_of_them()):
+        found.setdefault(port, []).append(ip)
+    return found
+
+
+class Bridge:
+    """The telly being driven, which Settings in the app can change: find the TV, fetch the recipes."""
+
+    def __init__(self, conf, dry):
+        self.conf, self.dry, self.telly = conf, dry, None
+        self.use(conf.get("recipe", "androidtv"), conf.get("tv", ""))
+
+    def use(self, recipe_id, host):
+        recipe = recipes.get(recipe_id)
+        if recipe is None:
+            raise ValueError(f"no recipe called {recipe_id!r}")
+        self.recipe = recipe
+        self.telly = Telly(host, self.dry or not host) if recipe["kind"] == "code" else RecipeTelly(recipe, host, self.dry or not host, say)
+
+    def remember(self, recipe_id, host):
+        self.conf.update(recipe=recipe_id, tv=host)
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        CONFIG.write_text(json.dumps(self.conf) + "\n")
+
+    def find(self):
+        """Look for any TV Buttons has a recipe for, and start driving the first one found."""
+        by_port = {}
+        for r in recipes.listing():
+            port = (recipes.get(r["id"]).get("find") or {}).get("port")
+            if port:
+                by_port.setdefault(port, r["id"])
+        found = sweep(sorted(set(by_port) | set(KNOWN)))
+        for port, recipe_id in by_port.items():
+            if port in found:
+                host = found[port][0]
+                self.dry = False
+                self.use(recipe_id, host)
+                self.remember(recipe_id, host)
+                make = tv(self.recipe["make"])
+                say(f"found {make} at {host}")
+                if self.recipe["kind"] == "code":              # (Android TV: has this computer been paired with it?)
+                    end = time.time() + 4
+                    while time.time() < end and self.telly.remote is None and not self.telly.problem:
+                        time.sleep(0.1)
+                    if self.telly.problem:
+                        return {"ok": False, "say": f"Found {make} at {host}, but: {self.telly.problem}"}
+                tested = "" if self.recipe.get("tested") else " (this recipe hasn't met a real set before: tell us how it goes)"
+                return {"ok": True, "say": f"Found {make} at {host}{tested}", "tv": host, "recipe": recipe_id}
+        seen = sorted({KNOWN[p] for p in found if p in KNOWN})
+        if seen:
+            return {"ok": False, "say": f"Found {' and '.join(seen)}, but Buttons has no recipe for it yet."}
+        return {"ok": False, "say": "No TV answered. Is it on, and on this network? (A TV in standby often isn't.)"}
+
+    def setup(self, what):
+        try:
+            if what == "find":
+                return self.find()
+            if what == "recipes":
+                try:
+                    got = recipes.sync()
+                    return {"ok": True, "say": f"{got['synced']} recipes fetched from GitHub."}
+                except Exception as exc:
+                    got = recipes.load()
+                    return {"ok": True, "say": f"Couldn't reach GitHub ({exc}); using the {got['loaded']} recipes here."}
+        except Exception as exc:
+            return {"error": f"{type(exc).__name__}: {exc}"}
+        return {"error": f"no setup called {what!r}"}
+
+    def state(self):
+        out = self.telly.state()
+        out.update(recipe=self.recipe["id"], make=self.recipe["make"],
+                   recipes=[{"id": r["id"], "make": r["make"], "tested": bool(r["tested"])} for r in recipes.listing()])
+        return out
+
+
+def tv(make):
+    """'Samsung' -> 'Samsung TV'; 'Android TV' stays as it is."""
+    return make if make.endswith("TV") else make + " TV"
+
+
+def serve(bridge, port=PORT):
     class Handler(BaseHTTPRequestHandler):
         def answer(self, out):
             body = (json.dumps(out, default=str) + "\n").encode()
@@ -106,20 +217,25 @@ def serve(telly, port=PORT):
             self.wfile.write(body)
 
         def do_GET(self):
-            self.answer(telly.state())
+            self.answer(bridge.state())
 
         def do_POST(self):
             try:
                 asked = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
-                out = telly.do(str(asked.get("action", "")))
+                if "setup" in asked:
+                    out = bridge.setup(str(asked["setup"]))
+                else:
+                    out = bridge.telly.do(str(asked.get("action", "")))
             except (ValueError, AttributeError):
                 out = {"error": "send {\"action\": \"...\"}"}
+            say(f"asked {json.dumps(asked) if 'asked' in dir() else '?'} -> {json.dumps(out)[:120]}")
             self.answer(out)
 
         def log_message(self, *a):
             pass
 
-    say(f"listening on port {port}" + (" (dry: nothing is sent to a TV)" if telly.dry else f", driving {telly.host}"))
+    t = bridge.telly
+    say(f"listening on port {port}" + (" (dry: nothing is sent to a TV)" if t.dry else f", driving {tv(bridge.recipe['make'])} at {t.host}"))
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 
@@ -135,19 +251,12 @@ def main(argv):
             CONFIG.parent.mkdir(parents=True, exist_ok=True)
             CONFIG.write_text(json.dumps(conf) + "\n")
     recipes.load()                                             # (the folder beside this file is the newest there is)
-    recipe = recipes.get(conf.get("recipe", "androidtv"))
-    if recipe is None:
-        print(f"No recipe called {conf.get('recipe')!r}: recipes.py list")
-        return 2
-    if not dry and not conf.get("tv"):
-        print("Which TV? bridge.py --tv ADDRESS   (drivers/androidtv.py find lists the sets on this network)")
-        return 2
     try:
-        if recipe["kind"] == "code":
-            telly = Telly(conf.get("tv", ""), dry)
-        else:
-            telly = RecipeTelly(recipe, conf.get("tv", ""), dry, say)
-        serve(telly, int(argv[argv.index("--port") + 1]) if "--port" in argv else PORT)
+        bridge = Bridge(conf, dry)                             # (no TV known yet: it waits to be asked to find one)
+        serve(bridge, int(argv[argv.index("--port") + 1]) if "--port" in argv else PORT)
+    except ValueError as exc:
+        print(f"{exc}: recipes.py list")
+        return 2
     except KeyboardInterrupt:
         pass
     return 0

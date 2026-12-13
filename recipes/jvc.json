@@ -1,0 +1,11 @@
+{
+  "id": "jvc",
+  "make": "JVC",
+  "name": "JVC smart TVs (in the UK, Currys' own brand)",
+  "version": 1,
+  "kind": "alias",
+  "about": "JVC is a badge, not a platform: underneath, a JVC set is a Roku TV, an Android TV, a Fire TV or (the newest) Titan OS. Buttons works out which by looking for it on the network, so 'Find the TV' is all a JVC needs.",
+  "tries": ["roku", "androidtv"],
+  "notes": "No recipe yet for the Fire TV and Titan OS models: Find will say it saw nothing it knows.",
+  "tested": []
+}
