@@ -1,0 +1,26 @@
+{
+ "id": "frame",
+ "name": "Photo frame",
+ "about": "Waiting for its recipe.",
+ "tiles": [
+  {
+   "name": "Frame on / off",
+   "do": ""
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
+}

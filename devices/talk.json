@@ -1,0 +1,71 @@
+{
+ "id": "talk",
+ "name": "Talk",
+ "about": "Things to say aloud to whoever is in the room.",
+ "tiles": [
+  {
+   "name": "Yes",
+   "do": "say:Yes"
+  },
+  {
+   "name": "No",
+   "do": "say:No"
+  },
+  {
+   "name": "Thank you",
+   "do": "say:Thank you"
+  },
+  {
+   "name": "Please help me",
+   "do": "say:Please help me"
+  },
+  {
+   "name": "I'm thirsty",
+   "do": "say:I'm thirsty"
+  },
+  {
+   "name": "I'm hungry",
+   "do": "say:I'm hungry"
+  },
+  {
+   "name": "I'm in pain",
+   "do": "say:I'm in pain"
+  },
+  {
+   "name": "I need the toilet",
+   "do": "say:I need the toilet"
+  },
+  {
+   "name": "I'm too hot",
+   "do": "say:I'm too hot"
+  },
+  {
+   "name": "I'm too cold",
+   "do": "say:I'm too cold"
+  },
+  {
+   "name": "Please move me",
+   "do": "say:Please move me"
+  },
+  {
+   "name": "I'm tired",
+   "do": "say:I'm tired"
+  },
+  {
+   "name": "Please wait",
+   "do": "say:Please wait"
+  },
+  {
+   "name": "Come back later",
+   "do": "say:Come back later"
+  },
+  {
+   "name": "I don't understand",
+   "do": "say:I don't understand"
+  },
+  {
+   "name": "I'm fine",
+   "do": "say:I'm fine"
+  }
+ ]
+}

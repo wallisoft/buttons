@@ -1,0 +1,59 @@
+{
+ "id": "tv",
+ "name": "TV",
+ "about": "A smart TV: the channel numbers are UK Freeview's. Change them to suit.",
+ "tiles": [
+  {
+   "name": "TV on / off",
+   "do": "tv:power"
+  },
+  {
+   "name": "Volume up",
+   "do": "tv:volume_up"
+  },
+  {
+   "name": "Volume down",
+   "do": "tv:volume_down"
+  },
+  {
+   "name": "Channel up",
+   "do": "tv:channel_up"
+  },
+  {
+   "name": "Channel down",
+   "do": "tv:channel_down"
+  },
+  {
+   "name": "BBC One",
+   "do": "tv:digits:1"
+  },
+  {
+   "name": "BBC Two",
+   "do": "tv:digits:2"
+  },
+  {
+   "name": "Mute",
+   "do": "tv:mute"
+  },
+  {},
+  {},
+  {},
+  {},
+  {
+   "name": "Film 4",
+   "do": "tv:digits:14"
+  },
+  {
+   "name": "Channel 5",
+   "do": "tv:digits:5"
+  },
+  {
+   "name": "Channel 4",
+   "do": "tv:digits:4"
+  },
+  {
+   "name": "ITV",
+   "do": "tv:digits:3"
+  }
+ ]
+}

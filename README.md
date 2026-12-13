@@ -44,3 +44,13 @@ home network.
 
 Buttons is a [Visualised](https://visualised.io) app from Wallisoft, alongside Bob, Pat,
 Kato and the others. He is the pantomime pageboy: pillbox hat, always on hand.
+
+## The tiles
+
+What each device offers is a file in `devices/` (`tv.json`, `radio.json`, `talk.json`...): sixteen places, each a
+tile with a name and what it does, or empty. A tile can press a TV key (`tv:volume_up`), go to a channel by number
+(`tv:digits:14`) or say something aloud (`say:I'm thirsty`). `tools/devices.py` puts them into the app, which
+carries a copy, and into `devices/all.json`, which Settings > Get the latest tiles fetches from here.
+
+Any tile can be changed on the phone (Settings > Change the tiles): its name, what it does, or leave the place
+empty. A device changed on a phone is never overwritten by a fetch; "Put this whole device back as it came" undoes it.

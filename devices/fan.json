@@ -1,0 +1,26 @@
+{
+ "id": "fan",
+ "name": "Fan",
+ "about": "Waiting for smart plugs.",
+ "tiles": [
+  {
+   "name": "Fan on / off",
+   "do": ""
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
+}

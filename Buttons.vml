@@ -14,6 +14,11 @@
 #   that whichever device has been used the most. It lights last. Choose it
 #   and each press offers the next device, most used first.
 #
+#   What the tiles are comes from devices/ (a file for each device: TV, Radio,
+#   Talk...). The app carries a copy; Settings can fetch newer ones, and any
+#   tile can be changed on the phone: its name, and what it does (a TV key, a
+#   channel number, something to say aloud).
+#
 #   The cog never starts anything: tap it once and it asks to be tapped
 #   again, so it can't be opened by a stray touch.
 #
@@ -27,7 +32,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.8.2
+Version=0.9
 Width=360
 Height=640
 OnOpened=Start
@@ -333,10 +338,10 @@ IsVisible=false
 @Button s1
 Parent=c
 Canvas.Left=6
-Canvas.Top=50
+Canvas.Top=46
 Width=348
-Height=46
-FontSize=16
+Height=39
+FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -347,10 +352,10 @@ OnClick=Set
 @Button s2
 Parent=c
 Canvas.Left=6
-Canvas.Top=102
+Canvas.Top=89
 Width=348
-Height=46
-FontSize=16
+Height=39
+FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -361,10 +366,10 @@ OnClick=Set
 @Button s3
 Parent=c
 Canvas.Left=6
-Canvas.Top=154
+Canvas.Top=132
 Width=348
-Height=46
-FontSize=16
+Height=39
+FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -375,10 +380,10 @@ OnClick=Set
 @Button s4
 Parent=c
 Canvas.Left=6
-Canvas.Top=206
+Canvas.Top=175
 Width=348
-Height=46
-FontSize=16
+Height=39
+FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -389,10 +394,10 @@ OnClick=Set
 @Button s5
 Parent=c
 Canvas.Left=6
-Canvas.Top=258
+Canvas.Top=218
 Width=348
-Height=46
-FontSize=16
+Height=39
+FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -403,10 +408,10 @@ OnClick=Set
 @Button s6
 Parent=c
 Canvas.Left=6
-Canvas.Top=310
+Canvas.Top=261
 Width=348
-Height=46
-FontSize=16
+Height=39
+FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -417,10 +422,10 @@ OnClick=Set
 @Button s7
 Parent=c
 Canvas.Left=6
-Canvas.Top=362
+Canvas.Top=304
 Width=348
-Height=46
-FontSize=16
+Height=39
+FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -431,10 +436,38 @@ OnClick=Set
 @Button s8
 Parent=c
 Canvas.Left=6
-Canvas.Top=414
+Canvas.Top=347
 Width=348
-Height=46
-FontSize=16
+Height=39
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Set
+
+@Button s9
+Parent=c
+Canvas.Left=6
+Canvas.Top=390
+Width=348
+Height=39
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Set
+
+@Button s10
+Parent=c
+Canvas.Left=6
+Canvas.Top=433
+Width=348
+Height=39
+FontSize=15
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -445,10 +478,10 @@ OnClick=Set
 @TextBlock lblNote
 Parent=c
 Canvas.Left=12
-Canvas.Top=470
+Canvas.Top=478
 Width=336
-Height=36
-FontSize=13
+Height=32
+FontSize=12
 TextWrapping=Wrap
 Foreground=#FACC15
 Text=
@@ -506,6 +539,147 @@ Content=Done
 IsVisible=false
 OnClick=Done
 
+# --- changing a tile: what it says, what it does -----------------------------------------------------------
+
+@TextBlock lblEdit
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=336
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=Tile
+IsVisible=false
+
+@TextBlock lblName
+Parent=c
+Canvas.Left=12
+Canvas.Top=54
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=What the tile says
+IsVisible=false
+
+@TextBox txtName
+Parent=c
+Canvas.Left=6
+Canvas.Top=74
+Width=348
+Height=44
+FontSize=18
+Text=
+IsVisible=false
+
+@Button btnKind
+Parent=c
+Canvas.Left=6
+Canvas.Top=130
+Width=348
+Height=50
+FontSize=16
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Does: nothing yet
+IsVisible=false
+OnClick=EditKind
+
+@TextBlock lblValue
+Parent=c
+Canvas.Left=12
+Canvas.Top=190
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=
+IsVisible=false
+
+@TextBox txtValue
+Parent=c
+Canvas.Left=6
+Canvas.Top=210
+Width=348
+Height=44
+FontSize=18
+Text=
+IsVisible=false
+
+@TextBlock lblEditNote
+Parent=c
+Canvas.Left=12
+Canvas.Top=260
+Width=336
+Height=34
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=
+IsVisible=false
+
+@Button btnSave
+Parent=c
+Canvas.Left=6
+Canvas.Top=300
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#22C55E
+Foreground=#111827
+Content=Save
+IsVisible=false
+OnClick=SaveTile
+
+@Button btnClear
+Parent=c
+Canvas.Left=6
+Canvas.Top=360
+Width=348
+Height=44
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Leave this place empty
+IsVisible=false
+OnClick=ClearTile
+
+@Button btnReset
+Parent=c
+Canvas.Left=6
+Canvas.Top=412
+Width=348
+Height=44
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Put this whole device back as it came
+IsVisible=false
+OnClick=ResetDevice
+
+@Button btnBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=BackEdit
+
 @Timer tmr
 Parent=c
 Interval=100
@@ -519,35 +693,19 @@ OnTick=Tick
 @Script Start
 Interpreter=lua
 <<LUA
--- What Buttons can drive. The bar chooses the device; the sixteen tiles belong to whichever device is showing.
--- Each tile: its name, what to ask the TV for ("" = Buttons can't reach it yet), and whether another press
--- straight after gives one more (volume, channel). An empty {} leaves that place on the screen blank.
-DEVICES = {
-  { id = "tv", name = "TV", tiles = {
-      { name = "TV on / off", ask = "power" },
-      { name = "Volume up", ask = "volume_up", again = true },
-      { name = "Volume down", ask = "volume_down", again = true },
-      { name = "Channel up", ask = "channel_up", again = true },
-      { name = "Channel down", ask = "channel_down", again = true },
-      { name = "BBC One", ask = "digits:1" },
-      { name = "BBC Two", ask = "digits:2" },
-      { name = "Mute", ask = "mute" }, {}, {}, {}, {},
-      { name = "Film 4", ask = "digits:14" },
-      { name = "Channel 5", ask = "digits:5" },
-      { name = "Channel 4", ask = "digits:4" },
-      { name = "ITV", ask = "digits:3" } } },
-  { id = "frame", name = "Photo frame", tiles = { { name = "Frame on / off", ask = "" } } },
-  { id = "fan",   name = "Fan",         tiles = { { name = "Fan on / off", ask = "" } } },
-  -- The radio is the telly's own radio channels (Freeview numbers: check them against the set).
-  { id = "radio", name = "Radio", tiles = {
-      { name = "BBC Radio 2", ask = "digits:702" },
-      { name = "BBC Radio 4", ask = "digits:704" },
-      { name = "Classic FM", ask = "digits:731" },
-      { name = "Volume up", ask = "volume_up", again = true },
-      { name = "Volume down", ask = "volume_down", again = true },
-      { name = "Channel up", ask = "channel_up", again = true },
-      { name = "Channel down", ask = "channel_down", again = true } } },
+-- What Buttons can drive, as it comes. The bar chooses the device; the sixteen tiles belong to whichever device is
+-- showing. Each tile: its name and what it does ("" = Buttons can't do it yet; {} = an empty place):
+--   tv:power, tv:volume_up...   a key on the TV          tv:digits:14   a TV channel, by number
+--   say:I'm thirsty             said aloud
+-- DEVICES:BEGIN (made from devices/*.json by tools/devices.py: change those, not this)
+PACKAGED = {
+  { id = "tv", name = "TV", tiles = { { name = "TV on / off", ask = "tv:power" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "BBC One", ask = "tv:digits:1" }, { name = "BBC Two", ask = "tv:digits:2" }, { name = "Mute", ask = "tv:mute" }, {}, {}, {}, {}, { name = "Film 4", ask = "tv:digits:14" }, { name = "Channel 5", ask = "tv:digits:5" }, { name = "Channel 4", ask = "tv:digits:4" }, { name = "ITV", ask = "tv:digits:3" } } },
+  { id = "radio", name = "Radio", tiles = { { name = "BBC Radio 2", ask = "tv:digits:702" }, { name = "BBC Radio 4", ask = "tv:digits:704" }, { name = "Classic FM", ask = "tv:digits:731" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "Radio off", ask = "tv:power" }, {}, {}, {}, {}, {}, {}, {}, {} } },
+  { id = "talk", name = "Talk", tiles = { { name = "Yes", ask = "say:Yes" }, { name = "No", ask = "say:No" }, { name = "Thank you", ask = "say:Thank you" }, { name = "Please help me", ask = "say:Please help me" }, { name = "I'm thirsty", ask = "say:I'm thirsty" }, { name = "I'm hungry", ask = "say:I'm hungry" }, { name = "I'm in pain", ask = "say:I'm in pain" }, { name = "I need the toilet", ask = "say:I need the toilet" }, { name = "I'm too hot", ask = "say:I'm too hot" }, { name = "I'm too cold", ask = "say:I'm too cold" }, { name = "Please move me", ask = "say:Please move me" }, { name = "I'm tired", ask = "say:I'm tired" }, { name = "Please wait", ask = "say:Please wait" }, { name = "Come back later", ask = "say:Come back later" }, { name = "I don't understand", ask = "say:I don't understand" }, { name = "I'm fine", ask = "say:I'm fine" } } },
+  { id = "fan", name = "Fan", tiles = { { name = "Fan on / off", ask = "" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
+  { id = "frame", name = "Photo frame", tiles = { { name = "Frame on / off", ask = "" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
 }
+-- DEVICES:END
 json = require("dkjson")                               -- for reading what Find the TV found
 PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
 
@@ -557,6 +715,60 @@ function Kept(key, otherwise)
   return v
 end
 function Keep(key, value) Vml("SetSetting", key, tostring(value)) end
+
+-- ---- the devices as this phone has them: as they came, as fetched since, or as changed here
+TILES_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/devices/all.json"
+
+-- A device in the shape the rest of Buttons uses: sixteen places, each a tile or empty. (A copy: what it was
+-- made from, the packaged one included, is left alone.) Volume and channel tiles take another press for more.
+function Tidy(dev)
+  local out = { id = dev.id, name = dev.name or dev.id, tiles = {} }
+  for i = 1, PLACES - 1 do
+    local t = (dev.tiles or {})[i] or {}
+    local ask = t["do"] or t.ask or ""
+    if t.name and t.name ~= "" then
+      out.tiles[i] = { name = t.name, ask = ask, again = (ask:match("^tv:volume_") or ask:match("^tv:channel_")) and true or false }
+    else
+      out.tiles[i] = {}
+    end
+  end
+  return out
+end
+
+-- DEVICES: the packaged ones in their order, then any fetched since; each as kept on this phone if it has been
+-- fetched or changed, otherwise as it came.
+function LoadDevices()
+  local came, order = {}, {}
+  for _, dev in ipairs(PACKAGED) do came[dev.id] = dev; order[#order + 1] = dev.id end
+  local more = json.decode(Kept("devs", ""))
+  if type(more) == "table" then
+    for _, id in ipairs(more) do
+      if type(id) == "string" and not came[id] then came[id] = false; order[#order + 1] = id end
+    end
+  end
+  DEVICES = {}
+  for _, id in ipairs(order) do
+    local kept = json.decode(Kept("dev_" .. id, ""))
+    local dev = type(kept) == "table" and kept or came[id]
+    if dev then dev.id = id; DEVICES[#DEVICES + 1] = Tidy(dev) end
+  end
+end
+
+function Device(id)
+  for _, dev in ipairs(DEVICES) do if dev.id == id then return dev end end
+  return DEVICES[1]
+end
+
+-- Keep a device as it now is on this phone, and mark it as changed here (so fetching leaves it alone).
+function SaveDevice(dev)
+  local tiles = {}
+  for i = 1, PLACES - 1 do
+    local t = dev.tiles[i]
+    tiles[i] = t.name and { name = t.name, ["do"] = t.ask } or {}
+  end
+  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, tiles = tiles }))
+  Keep("mine_" .. dev.id, "1")
+end
 
 AGAIN_MS = 3000                                        -- how long a tile waits for another press (volume, device)
 SHOW_MS  = 1200                                        -- how long a choice stays green
@@ -587,6 +799,7 @@ LOOKS = {                                              -- background, writing
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
 TILES, Current, Queue, Pick = {}, nil, {}, 1
 Ears, FromSound, CogArmed, Trouble = false, false, false, ""
+Editing, EditAt, Kind = false, 0, 1                     -- changing the tiles; which place; which kind of thing it does
 Asked, Again, Pairing = "", false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
 ORDER, At = {}, 0                                      -- the order tiles light in: the sixteen, then the device last
 for i = 2, PLACES do ORDER[#ORDER + 1] = i end
@@ -595,12 +808,14 @@ ORDER[#ORDER + 1] = 1
 -- ---- the two pages: the remote, and Settings
 MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblCode", "txtCode", "btnSend", "btnDone" }
 for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
-for i = 1, 8 do SETTINGS[#SETTINGS + 1] = "s" .. i end
+for i = 1, 10 do SETTINGS[#SETTINGS + 1] = "s" .. i end
+EDIT = { "lblEdit", "lblName", "txtName", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
 function Page(name)
   for _, control in ipairs(MAIN) do Vml("SetProperty", control, "IsVisible", name == "main" and "true" or "false") end
   for _, control in ipairs(SETTINGS) do Vml("SetProperty", control, "IsVisible", name == "settings" and "true" or "false") end
+  for _, control in ipairs(EDIT) do Vml("SetProperty", control, "IsVisible", name == "edit" and "true" or "false") end
   Shown = name
   if name == "main" then Show(Current) end             -- (which puts the blank places back to hidden)
 end
@@ -638,11 +853,17 @@ function Show(dev)
   for i = 2, PLACES do
     local tile = dev.tiles[i - 1] or {}
     TILES[i] = tile
-    Vml("SetProperty", "t" .. i, "IsVisible", tile.name and "true" or "false")
-    if tile.name then Vml("SetProperty", "t" .. i, "Content", tile.name) end
+    Vml("SetProperty", "t" .. i, "IsVisible", (tile.name or Editing) and "true" or "false")
+    Vml("SetProperty", "t" .. i, "Content", tile.name or "+")
   end
   Vml("SetProperty", "t1", "Content", TILES[1].name)
-  for i = 1, PLACES do Paint(i, "plain") end
+  for i = 1, PLACES do
+    Paint(i, "plain")
+    if not TILES[i].name then                            -- (an empty place, on show while the tiles are being changed)
+      Vml("SetProperty", "t" .. i, "Background", LOOKS.absent[1])
+      Vml("SetProperty", "t" .. i, "Foreground", LOOKS.absent[2])
+    end
+  end
 end
 
 function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
@@ -699,6 +920,13 @@ MAKES = { androidtv = "an Android TV", roku = "a Roku TV", samsung = "a Samsung 
 
 -- Send what a tile asks for to the TV: one key, or the digits of a channel one after another.
 function Send(ask)
+  local phrase = ask:match("^say:(.+)$")
+  if phrase then
+    Vml("HushSound", tostring(200 + 55 * #phrase))      -- (said whether or not the names are)
+    return Vml("Speak", phrase)
+  end
+  ask = ask:match("^tv:(.+)$")
+  if not ask then return end
   if TV_HOST == "" then
     Trouble = "No TV yet: tap the cog, then Find the TV"
     return Foot()
@@ -772,16 +1000,61 @@ function Rows()
     "Each tile stays lit: " .. (STEP_MS / 1000) .. " seconds",
     TV_HOST == "" and "Find the TV" or ("The TV: " .. (MAKES[TV_KIND] or TV_KIND):gsub("^an? ", "") .. " at " .. TV_HOST .. " (find again)"),
     Pairing and "Pairing: type the TV's code below" or "Pair with the TV",
+    "Change the tiles",
+    "Get the latest tiles",
   }
   for i, text in ipairs(rows) do Vml("SetProperty", "s" .. i, "Content", text) end
 end
 function Note(text) Vml("SetProperty", "lblNote", "Text", text) end
 
+-- ---- changing a tile: what it can do, and the page that asks
+KINDS = {                                              -- what the button says, what the tile is asked for, what else to fill in
+  { "Does: nothing yet", "" },
+  { "Does: a TV channel, by number", "tv:digits:", "The channel's number" },
+  { "Does: says something aloud", "say:", "What to say (left empty: what the tile says)" },
+  { "Does: TV on / off", "tv:power" },
+  { "Does: TV volume up", "tv:volume_up" },
+  { "Does: TV volume down", "tv:volume_down" },
+  { "Does: TV mute", "tv:mute" },
+  { "Does: TV channel up", "tv:channel_up" },
+  { "Does: TV channel down", "tv:channel_down" },
+}
+EDITING = "Tap a tile to change it. Cog when done."
+
+function ShowEdit()
+  Vml("SetProperty", "btnKind", "Content", KINDS[Kind][1] .. "  (tap to change)")
+  Vml("SetProperty", "lblValue", "Text", KINDS[Kind][3] or "(nothing more to fill in)")
+end
+
+-- Open the page for the tile at a place on the screen (2 to 17).
+function OpenEdit(at)
+  local tile = TILES[at]
+  local ask, value = tile.ask or "", ""
+  EditAt, Kind = at, 1
+  if ask:match("^tv:digits:%d+$") then Kind, value = 2, ask:sub(11)
+  elseif ask:match("^say:") then Kind, value = 3, ask:sub(5)
+  else for k = 4, #KINDS do if KINDS[k][2] == ask then Kind = k end end end
+  if Kind == 3 and value == tile.name then value = "" end
+  Vml("SetProperty", "lblEdit", "Text", Current.name .. ": place " .. (at - 1) .. " of " .. (PLACES - 1))
+  Vml("SetProperty", "txtName", "Text", tile.name or "")
+  Vml("SetProperty", "txtValue", "Text", value)
+  Vml("SetProperty", "lblEditNote", "Text", "")
+  ShowEdit()
+  Page("edit")
+end
+
+-- Back from that page to the tiles, still changing them.
+function BackToTiles()
+  Page("main")
+  Status(EDITING)
+end
+
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.8.2" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.9" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on the TV; after that, on whichever device has been used the most.
 Settings()
+LoadDevices()
 local first = DEVICES[1]
 for _, dev in ipairs(DEVICES) do
   if Uses(dev) > Uses(first) then first = dev end
@@ -805,21 +1078,34 @@ FromSound = false
 if CogArmed then CogArmed = false; if State == "rest" then Status(Resting()) end end
 if Shown ~= "main" then return end
 
+-- while the tiles are being changed, a touch on one opens it, and the bar goes on to the next device
+if Editing then
+  local place = tonumber(who:match("^t(%d+)$") or "")
+  if place == 1 then
+    local i = 1
+    for k, dev in ipairs(DEVICES) do if dev == Current then i = k end end
+    Show(DEVICES[i % #DEVICES + 1])
+  elseif place then
+    OpenEdit(place)
+  end
+  return
+end
+
 -- touching a tile, when that is on, does that tile at once: an ordinary remote
 local at = tonumber(who:match("^t(%d+)$") or "")
 if DIRECT and at and not sound then
   if at == 1 then                                      -- the bar: on to the next device
-    Queue = Order()
-    Used(Queue[1])
-    Show(Queue[1])
-    Say(Queue[1].name)
+    local i = 1                                        -- (in the order they are listed: every one comes round)
+    for k, dev in ipairs(DEVICES) do if dev == Current then i = k end end
+    Show(DEVICES[i % #DEVICES + 1])
+    Say(Current.name)
     Rest()
   elseif TILES[at].name and TILES[at].ask ~= "" then
     if Lit > 0 then Paint(Lit, "plain") end
     Lit = at
     Paint(at, "chosen")
     Status(TILES[at].name)
-    Say(TILES[at].name)
+    if not TILES[at].ask:match("^say:") then Say(TILES[at].name) end
     Ask(TILES[at])
     State, Left, Hold = "flash", FLASH_MS, 0
     Clock(true)
@@ -908,6 +1194,12 @@ LUA
 Interpreter=lua
 <<LUA
 -- The cog never presses anything. The first tap asks for a second, so a stray touch can't open Settings.
+if Editing then                                        -- the tiles were being changed: that's done
+  Editing = false
+  Show(Current)
+  Listen()
+  return Rest()
+end
 if not CogArmed then
   CogArmed = true
   if State ~= "rest" then Rest() end
@@ -951,6 +1243,13 @@ elseif row == 8 then
     Vml("AndroidTv", "pair", TV_HOST, "Buttons", "Paired")
   end
   return
+elseif row == 9 then
+  Editing = true
+  return BackToTiles()
+elseif row == 10 then
+  Note("Fetching the latest tiles...")
+  Vml("Fetch", TILES_URL, "", "Tiles")
+  return
 end
 Settings()
 Rows()
@@ -987,7 +1286,7 @@ LUA
 Interpreter=lua
 <<LUA
 -- Settings closes: read everything again, and go back to the remote.
-Pairing = false
+Pairing, Editing = false, false
 Settings()
 Trouble = ""
 Page("main")
@@ -1062,4 +1361,86 @@ Interpreter=lua
 if not Pairing then return Note("Tap Pair with the TV first: the TV will show a code.") end
 Note("Sending the code...")
 Vml("AndroidTv", "code", Vml("GetProperty", "txtCode", "Text") or "", "", "Paired")
+LUA
+
+@Script Tiles
+Interpreter=lua
+<<LUA
+-- The latest tiles, fetched: every device there is taken, except any changed on this phone, which stay as they are.
+local all = json.decode(args[1] or "")
+if type(all) ~= "table" or #all == 0 then
+  return Note("Couldn't fetch the tiles" .. ((args[2] or "") ~= "" and (": " .. args[2]) or ". Is the phone online?"))
+end
+local ids, took, kept = {}, 0, 0
+for _, dev in ipairs(all) do
+  if type(dev) == "table" and type(dev.id) == "string" and type(dev.tiles) == "table" then
+    ids[#ids + 1] = dev.id
+    if Kept("mine_" .. dev.id, "") == "1" then
+      kept = kept + 1
+    else
+      Keep("dev_" .. dev.id, json.encode(dev))
+      took = took + 1
+    end
+  end
+end
+Keep("devs", json.encode(ids))
+local showing = Current.id
+LoadDevices()
+Current = Device(showing)
+Note(took .. " devices fetched" .. (kept > 0 and ("; " .. kept .. " changed on this phone left alone") or "") .. ".")
+LUA
+
+@Script EditKind
+Interpreter=lua
+<<LUA
+-- The "Does:" button: on to the next thing a tile can do.
+Kind = Kind % #KINDS + 1
+ShowEdit()
+LUA
+
+@Script SaveTile
+Interpreter=lua
+<<LUA
+-- Save: the tile becomes what the page says, on this phone from now on.
+local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+local name, value = trim(Vml("GetProperty", "txtName", "Text")), trim(Vml("GetProperty", "txtValue", "Text"))
+local function no(why) Vml("SetProperty", "lblEditNote", "Text", why) end
+if name == "" then return no("Give the tile something to say on it.") end
+local ask = KINDS[Kind][2]
+if Kind == 2 then
+  if not value:match("^%d+$") then return no("The channel's number, in digits: 1, 14, 702...") end
+  ask = ask .. value
+elseif Kind == 3 then
+  ask = ask .. (value ~= "" and value or name)
+end
+Current.tiles[EditAt - 1] = { name = name, ask = ask, again = (ask:match("^tv:volume_") or ask:match("^tv:channel_")) and true or false }
+SaveDevice(Current)
+BackToTiles()
+LUA
+
+@Script ClearTile
+Interpreter=lua
+<<LUA
+-- Leave this place empty.
+Current.tiles[EditAt - 1] = {}
+SaveDevice(Current)
+BackToTiles()
+LUA
+
+@Script ResetDevice
+Interpreter=lua
+<<LUA
+-- Put this device back as it came: forget what was changed (and what was fetched) for it on this phone.
+Keep("dev_" .. Current.id, "")
+Keep("mine_" .. Current.id, "")
+local showing = Current.id
+LoadDevices()
+Current = Device(showing)
+BackToTiles()
+LUA
+
+@Script BackEdit
+Interpreter=lua
+<<LUA
+BackToTiles()
 LUA

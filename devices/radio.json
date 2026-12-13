@@ -1,0 +1,47 @@
+{
+ "id": "radio",
+ "name": "Radio",
+ "about": "The TV's own radio channels (UK Freeview numbers).",
+ "tiles": [
+  {
+   "name": "BBC Radio 2",
+   "do": "tv:digits:702"
+  },
+  {
+   "name": "BBC Radio 4",
+   "do": "tv:digits:704"
+  },
+  {
+   "name": "Classic FM",
+   "do": "tv:digits:731"
+  },
+  {
+   "name": "Volume up",
+   "do": "tv:volume_up"
+  },
+  {
+   "name": "Volume down",
+   "do": "tv:volume_down"
+  },
+  {
+   "name": "Channel up",
+   "do": "tv:channel_up"
+  },
+  {
+   "name": "Channel down",
+   "do": "tv:channel_down"
+  },
+  {
+   "name": "Radio off",
+   "do": "tv:power"
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
+}
