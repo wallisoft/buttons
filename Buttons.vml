@@ -15,7 +15,7 @@
 #   leads back. None of that is built in: a board is a file of tiles, the
 #   bar is a tile like any other, and any tile can do anything, so Home can
 #   be whatever suits. It reopens on the board it was left on. The bar
-#   lights last.
+#   lights first, so the way back is always one press away.
 #
 #   What the tiles are comes from devices/ (a file for each device: TV, Radio,
 #   Talk...). The app carries a copy; Settings can fetch newer ones, and any
@@ -35,7 +35,8 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.13
+Version=0.14
+Icon=buttons.png
 Width=360
 Height=640
 OnOpened=Start
@@ -343,7 +344,7 @@ Parent=c
 Canvas.Left=6
 Canvas.Top=46
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -355,9 +356,9 @@ OnClick=Set
 @Button s2
 Parent=c
 Canvas.Left=6
-Canvas.Top=84
+Canvas.Top=81
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -369,9 +370,9 @@ OnClick=Set
 @Button s3
 Parent=c
 Canvas.Left=6
-Canvas.Top=122
+Canvas.Top=116
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -383,9 +384,9 @@ OnClick=Set
 @Button s4
 Parent=c
 Canvas.Left=6
-Canvas.Top=160
+Canvas.Top=151
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -397,9 +398,9 @@ OnClick=Set
 @Button s5
 Parent=c
 Canvas.Left=6
-Canvas.Top=198
+Canvas.Top=186
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -411,9 +412,9 @@ OnClick=Set
 @Button s6
 Parent=c
 Canvas.Left=6
-Canvas.Top=236
+Canvas.Top=221
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -425,9 +426,9 @@ OnClick=Set
 @Button s7
 Parent=c
 Canvas.Left=6
-Canvas.Top=274
+Canvas.Top=256
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -439,9 +440,9 @@ OnClick=Set
 @Button s8
 Parent=c
 Canvas.Left=6
-Canvas.Top=312
+Canvas.Top=291
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -453,9 +454,9 @@ OnClick=Set
 @Button s9
 Parent=c
 Canvas.Left=6
-Canvas.Top=350
+Canvas.Top=326
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -467,9 +468,9 @@ OnClick=Set
 @Button s10
 Parent=c
 Canvas.Left=6
-Canvas.Top=388
+Canvas.Top=361
 Width=348
-Height=35
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -481,9 +482,23 @@ OnClick=Set
 @Button s11
 Parent=c
 Canvas.Left=6
-Canvas.Top=426
+Canvas.Top=396
 Width=348
-Height=35
+Height=32
+FontSize=14
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Set
+
+@Button s12
+Parent=c
+Canvas.Left=6
+Canvas.Top=431
+Width=348
+Height=32
 FontSize=14
 CornerRadius=10
 Background=#1F2937
@@ -495,9 +510,9 @@ OnClick=Set
 @TextBlock lblNote
 Parent=c
 Canvas.Left=12
-Canvas.Top=466
+Canvas.Top=468
 Width=336
-Height=30
+Height=28
 FontSize=12
 TextWrapping=Wrap
 Foreground=#FACC15
@@ -1100,6 +1115,8 @@ function Settings()
   DIRECT   = Kept("direct", "off") == "on"            -- touching a tile does that tile, like an ordinary remote
   SOUND    = Kept("sound", "off") == "on"             -- a sound is a press
   LEVEL    = Kept("sound_level", "5")                 -- how readily: 1 (only a loud one) to 10 (a quiet one will do)
+  HEAD     = Kept("head", "off")                      -- the head pointer: off, or how it chooses: dwell, blink, mouth
+  if HEAD ~= "off" then DIRECT = true end              -- (what it points at is a tile, so tiles must answer)
   VOICE    = Kept("voice", "on") ~= "off"             -- say each tile as it lights
 end
 
@@ -1115,16 +1132,16 @@ TILES, Current = {}, nil
 Ears, FromSound, CogArmed, Trouble = false, false, false, ""
 Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
 EditSteps = {}                                         -- the steps of the tile being changed
+CogLeft = 0                                            -- how long the cog stays ready for its second tap (with the head pointer on)
 Editing, EditAt, Kind = false, 0, 1                     -- changing the tiles; which place; which kind of thing it does
 Again, Pairing = false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
-ORDER, At = {}, 0                                      -- the order tiles light in: the sixteen, then the device last
+ORDER, At = { 1 }, 0                                   -- the order tiles light in: the bar (the way back) first, then the sixteen
 for i = 2, PLACES do ORDER[#ORDER + 1] = i end
-ORDER[#ORDER + 1] = 1
 
 -- ---- the two pages: the remote, and Settings
 MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblCode", "txtCode", "btnSend", "btnDone" }
 for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
-for i = 1, 11 do SETTINGS[#SETTINGS + 1] = "s" .. i end
+for i = 1, 12 do SETTINGS[#SETTINGS + 1] = "s" .. i end
 SETTINGS[#SETTINGS + 1] = "btnHelpS"
 HELP = { "lblHelp", "btnHelpBack" }
 for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
@@ -1174,7 +1191,7 @@ end
 function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
 function Clock(on)                                     -- on while the highlight is moving, or a tile's steps are being done
   Ticking = on
-  Vml("SetProperty", "tmr", "IsEnabled", (on or Routine ~= nil) and "true" or "false")
+  Vml("SetProperty", "tmr", "IsEnabled", (on or Routine ~= nil or CogLeft > 0) and "true" or "false")
 end
 function Say(text)
   if not VOICE then return end
@@ -1319,6 +1336,17 @@ function Choose()
   end
 end
 
+-- Start (or stop) the head pointer, as the settings say: the camera follows the head, a ring on the screen follows
+-- that, and resting it on a tile (or a blink, or an open mouth) chooses the tile. Off while Settings is open.
+HEADS = { "off", "dwell", "blink", "mouth" }
+function Head(on)
+  Vml("HeadMouse", "off")
+  if on and HEAD ~= "off" then
+    Vml("HeadMouseMode", HEAD)
+    Vml("HeadMouse", "on")
+  end
+end
+
 -- Start (or stop) listening for a sound, as the settings say.
 function Listen()
   Vml("WatchSound", "")
@@ -1340,9 +1368,10 @@ function Rows()
     "Touch a tile to choose it: " .. OnOff(DIRECT),
     "A sound to press: " .. OnOff(SOUND),
     "Sound needed: " .. ({ ["3"] = "a loud one", ["5"] = "a clear one", ["7"] = "a quiet one", ["9"] = "barely any" })[LEVEL],
+    "Head pointer: " .. ({ off = "off", dwell = "on, rest on a tile to choose", blink = "on, blink to choose", mouth = "on, open mouth to choose" })[HEAD],
     "Say the names: " .. OnOff(VOICE),
     "Each tile stays lit: " .. (STEP_MS / 1000) .. " seconds",
-    TV_HOST == "" and "Find the TV" or ("The TV: " .. (MAKES[TV_KIND] or TV_KIND):gsub("^an? ", "") .. " at " .. TV_HOST .. " (find again)"),
+    TV_HOST == "" and "Find the TV" or ("The TV: " .. (MAKES[TV_KIND] or TV_KIND):gsub("^an? ", "") .. " at " .. TV_HOST),
     Pairing and "Pairing: type the TV's code below" or "Pair with the TV",
     "Change the tiles",
     "Get the latest tiles",
@@ -1464,7 +1493,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.13" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.14" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -1473,6 +1502,7 @@ Current = Device(Kept("last", ""))
 Page("main")
 Vml("KeepAwake", "true")
 Listen()
+Head(true)
 Foot()
 Rest()
 LUA
@@ -1561,6 +1591,14 @@ LUA
 Interpreter=lua
 <<LUA
 -- Ten times a second while anything is happening.
+if CogLeft > 0 then                                    -- the cog's second tap didn't come in time: it stands down
+  CogLeft = CogLeft - 100
+  if CogLeft <= 0 then
+    CogArmed = false
+    if State == "rest" then Status(Resting()) end
+    Clock(Ticking)
+  end
+end
 if Routine then                                        -- a tile's steps: the next one, when the last has had its time
   Routine.left = Routine.left - 100
   if Routine.left <= 0 then
@@ -1611,23 +1649,27 @@ LUA
 @Script Cog
 Interpreter=lua
 <<LUA
--- The cog never presses anything. The first tap asks for a second, so a stray touch can't open Settings.
+-- The cog never presses anything. The first tap asks for a second, so a stray touch can't open Settings. With the
+-- head pointer on, the second has to come within a second: a finger can, a pointer resting on the cog can't.
 Routine = nil
 if Editing then                                        -- the tiles were being changed: that's done
   Editing = false
   Show(Current)
   Listen()
+  Head(true)
   return Rest()
 end
 if not CogArmed then
   CogArmed = true
-  if State ~= "rest" then Rest() end
-  Status("Tap the cog again for Settings")
+  if HEAD ~= "off" then CogLeft = 900 end
+  if State ~= "rest" then Rest() else Clock(Ticking) end
+  Status(HEAD ~= "off" and "Tap the cog again, quickly, for Settings" or "Tap the cog again for Settings")
   return
 end
-CogArmed = false
+CogArmed, CogLeft = false, 0
 Rest()
 Vml("WatchSound", "")                                  -- nothing presses while Settings is open
+Head(false)
 Pairing = false
 Vml("SetProperty", "txtCode", "Text", "")
 Rows()
@@ -1649,14 +1691,15 @@ elseif row == 3 then
   if DIRECT and not SCAN then Keep("scan", "on") end   -- (and the other way: one of the two has to be on)
 elseif row == 4 then Keep("sound", OnOff(not SOUND))
 elseif row == 5 then Keep("sound_level", After(LEVELS, LEVEL))
-elseif row == 6 then Keep("voice", OnOff(not VOICE))
-elseif row == 7 then Keep("step", After(STEPS, STEP_MS))
-elseif row == 8 then
+elseif row == 6 then Keep("head", After(HEADS, HEAD))
+elseif row == 7 then Keep("voice", OnOff(not VOICE))
+elseif row == 8 then Keep("step", After(STEPS, STEP_MS))
+elseif row == 9 then
   Pairing = false
   Note("Looking for a TV on this Wi-Fi (about ten seconds)...")
   Vml("AndroidTv", "find", "", "", "Found")
   return Rows()
-elseif row == 9 then
+elseif row == 10 then
   if TV_HOST == "" then return Note("Find the TV first.") end
   if TV_KIND ~= "androidtv" then return Note("This TV doesn't need pairing.") end
   if Pairing then
@@ -1667,10 +1710,10 @@ elseif row == 9 then
     Vml("AndroidTv", "pair", TV_HOST, "Buttons", "Paired")
   end
   return
-elseif row == 10 then
+elseif row == 11 then
   Editing = true
   return BackToTiles()
-elseif row == 11 then
+elseif row == 12 then
   Note("Fetching the latest tiles...")
   Vml("Fetch", TILES_URL, "", "Tiles")
   return
@@ -1715,6 +1758,7 @@ Settings()
 Trouble = ""
 Page("main")
 Listen()
+Head(true)
 Foot()
 Rest()
 LUA
