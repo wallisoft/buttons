@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.14
+Version=0.15
 Icon=buttons.png
 Width=360
 Height=640
@@ -967,6 +967,194 @@ Content=?
 IsVisible=false
 OnClick=Help
 
+# --- setting up the head pointer: how it chooses, its centre, how far the head has to move, how long to rest -----
+
+@TextBlock lblHead
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=336
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=Head pointer
+IsVisible=false
+
+@Button btnHeadMode
+Parent=c
+Canvas.Left=6
+Canvas.Top=50
+Width=348
+Height=46
+FontSize=15
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=HeadMode
+
+@Button btnHeadCentre
+Parent=c
+Canvas.Left=6
+Canvas.Top=104
+Width=348
+Height=56
+FontSize=14
+FontWeight=Bold
+CornerRadius=10
+Background=#FACC15
+Foreground=#111827
+Content=Recentre: face the middle of the screen, then tap
+IsVisible=false
+OnClick=HeadCentre
+
+@TextBlock lblHX
+Parent=c
+Canvas.Left=12
+Canvas.Top=172
+Width=336
+Height=20
+FontSize=14
+Foreground=#E5E7EB
+Text=
+IsVisible=false
+
+@Button btnHXless
+Parent=c
+Canvas.Left=6
+Canvas.Top=194
+Width=170
+Height=46
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Slower
+IsVisible=false
+OnClick=HeadAdjust
+
+@Button btnHXmore
+Parent=c
+Canvas.Left=184
+Canvas.Top=194
+Width=170
+Height=46
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Faster
+IsVisible=false
+OnClick=HeadAdjust
+
+@TextBlock lblHY
+Parent=c
+Canvas.Left=12
+Canvas.Top=252
+Width=336
+Height=20
+FontSize=14
+Foreground=#E5E7EB
+Text=
+IsVisible=false
+
+@Button btnHYless
+Parent=c
+Canvas.Left=6
+Canvas.Top=274
+Width=170
+Height=46
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Slower
+IsVisible=false
+OnClick=HeadAdjust
+
+@Button btnHYmore
+Parent=c
+Canvas.Left=184
+Canvas.Top=274
+Width=170
+Height=46
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Faster
+IsVisible=false
+OnClick=HeadAdjust
+
+@TextBlock lblHDwell
+Parent=c
+Canvas.Left=12
+Canvas.Top=332
+Width=336
+Height=20
+FontSize=14
+Foreground=#E5E7EB
+Text=
+IsVisible=false
+
+@Button btnHDless
+Parent=c
+Canvas.Left=6
+Canvas.Top=354
+Width=170
+Height=46
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Shorter
+IsVisible=false
+OnClick=HeadAdjust
+
+@Button btnHDmore
+Parent=c
+Canvas.Left=184
+Canvas.Top=354
+Width=170
+Height=46
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Longer
+IsVisible=false
+OnClick=HeadAdjust
+
+@TextBlock lblHeadNote
+Parent=c
+Canvas.Left=12
+Canvas.Top=412
+Width=336
+Height=80
+FontSize=13
+TextWrapping=Wrap
+Foreground=#9CA3AF
+Text=
+IsVisible=false
+
+@Button btnHeadBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=HeadBack
+
 @Timer tmr
 Parent=c
 Interval=100
@@ -1116,6 +1304,9 @@ function Settings()
   SOUND    = Kept("sound", "off") == "on"             -- a sound is a press
   LEVEL    = Kept("sound_level", "5")                 -- how readily: 1 (only a loud one) to 10 (a quiet one will do)
   HEAD     = Kept("head", "off")                      -- the head pointer: off, or how it chooses: dwell, blink, mouth
+  HEAD_X   = math.max(1, math.min(6, tonumber(Kept("head_x", "3")) or 3))   -- how readily it moves side to side, 1 to 6
+  HEAD_Y   = math.max(1, math.min(6, tonumber(Kept("head_y", "4")) or 4))   -- and up and down (most people nod less far than they turn)
+  HEAD_DWELL = tonumber(Kept("head_dwell", "1100")) or 1100                 -- how long it rests on a tile to choose it
   if HEAD ~= "off" then DIRECT = true end              -- (what it points at is a tile, so tiles must answer)
   VOICE    = Kept("voice", "on") ~= "off"             -- say each tile as it lights
 end
@@ -1146,6 +1337,7 @@ SETTINGS[#SETTINGS + 1] = "btnHelpS"
 HELP = { "lblHelp", "btnHelpBack" }
 for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
 HelpFrom = "settings"
+HEADPAGE = { "lblHead", "btnHeadMode", "btnHeadCentre", "lblHX", "btnHXless", "btnHXmore", "lblHY", "btnHYless", "btnHYmore", "lblHDwell", "btnHDless", "btnHDmore", "lblHeadNote", "btnHeadBack" }
 EDIT = { "btnHelpE", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
@@ -1154,6 +1346,7 @@ function Page(name)
   for _, control in ipairs(SETTINGS) do Vml("SetProperty", control, "IsVisible", name == "settings" and "true" or "false") end
   for _, control in ipairs(EDIT) do Vml("SetProperty", control, "IsVisible", name == "edit" and "true" or "false") end
   for _, control in ipairs(HELP) do Vml("SetProperty", control, "IsVisible", name == "help" and "true" or "false") end
+  for _, control in ipairs(HEADPAGE) do Vml("SetProperty", control, "IsVisible", name == "head" and "true" or "false") end
   Shown = name
   if name == "main" then Show(Current) end             -- (which puts the blank places back to hidden)
 end
@@ -1339,12 +1532,25 @@ end
 -- Start (or stop) the head pointer, as the settings say: the camera follows the head, a ring on the screen follows
 -- that, and resting it on a tile (or a blink, or an open mouth) chooses the tile. Off while Settings is open.
 HEADS = { "off", "dwell", "blink", "mouth" }
-function Head(on)
-  Vml("HeadMouse", "off")
-  if on and HEAD ~= "off" then
-    Vml("HeadMouseMode", HEAD)
-    Vml("HeadMouse", "on")
-  end
+HOWS = { off = "off", dwell = "rest on a tile", blink = "blink", mouth = "open the mouth" }
+SENS = { 60, 45, 30, 20, 14, 10 }                      -- 1 to 6, as how much of a full sweep of the head crosses the screen (%)
+DWELLS = { 600, 800, 1100, 1500, 2000, 3000 }
+function Head(on, mode)                                -- mode "point": the ring follows and chooses nothing (while it's set up)
+  if not on or HEAD == "off" then return Vml("HeadMouse", "off") end
+  Vml("HeadMouseSpeed", tostring(SENS[HEAD_X]), tostring(SENS[HEAD_Y]))
+  Vml("HeadMouseDwell", tostring(HEAD_DWELL))
+  Vml("HeadMouseMode", mode or HEAD)
+  Vml("HeadMouse", "on")
+end
+
+-- The page for setting the head pointer up, as the settings now are.
+function ShowHead()
+  Vml("SetProperty", "btnHeadMode", "Content", HEAD == "off" and "Head pointer: off  (tap to switch on)" or ("Chooses by: " .. HOWS[HEAD] .. "  (tap to change)"))
+  Vml("SetProperty", "lblHX", "Text", "Side to side: " .. HEAD_X .. " of 6")
+  Vml("SetProperty", "lblHY", "Text", "Up and down: " .. HEAD_Y .. " of 6")
+  Vml("SetProperty", "lblHDwell", "Text", "Rests on a tile for: " .. (HEAD_DWELL / 1000) .. " seconds")
+  Vml("SetProperty", "lblHeadNote", "Text", HEAD == "off" and "Switch it on to set it up: the phone will ask to use the camera."
+      or "The ring follows the head while this page is open, and chooses nothing here. Faster means a smaller movement of the head goes further. If the ring drifts, Recentre.")
 end
 
 -- Start (or stop) listening for a sound, as the settings say.
@@ -1368,7 +1574,7 @@ function Rows()
     "Touch a tile to choose it: " .. OnOff(DIRECT),
     "A sound to press: " .. OnOff(SOUND),
     "Sound needed: " .. ({ ["3"] = "a loud one", ["5"] = "a clear one", ["7"] = "a quiet one", ["9"] = "barely any" })[LEVEL],
-    "Head pointer: " .. ({ off = "off", dwell = "on, rest on a tile to choose", blink = "on, blink to choose", mouth = "on, open mouth to choose" })[HEAD],
+    "Head pointer: " .. (HEAD == "off" and "off" or ("on, " .. HOWS[HEAD] .. " to choose")) .. "  (set up)",
     "Say the names: " .. OnOff(VOICE),
     "Each tile stays lit: " .. (STEP_MS / 1000) .. " seconds",
     TV_HOST == "" and "Find the TV" or ("The TV: " .. (MAKES[TV_KIND] or TV_KIND):gsub("^an? ", "") .. " at " .. TV_HOST),
@@ -1493,7 +1699,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.14" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.15" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -1691,7 +1897,10 @@ elseif row == 3 then
   if DIRECT and not SCAN then Keep("scan", "on") end   -- (and the other way: one of the two has to be on)
 elseif row == 4 then Keep("sound", OnOff(not SOUND))
 elseif row == 5 then Keep("sound_level", After(LEVELS, LEVEL))
-elseif row == 6 then Keep("head", After(HEADS, HEAD))
+elseif row == 6 then                                   -- the head pointer has a page of its own
+  Page("head")
+  ShowHead()
+  return Head(true, "point")
 elseif row == 7 then Keep("voice", OnOff(not VOICE))
 elseif row == 8 then Keep("step", After(STEPS, STEP_MS))
 elseif row == 9 then
@@ -1954,4 +2163,50 @@ LUA
 Interpreter=lua
 <<LUA
 Page(HelpFrom)
+LUA
+
+@Script HeadMode
+Interpreter=lua
+<<LUA
+-- How the head pointer chooses: off, rest on a tile, blink, open the mouth.
+Keep("head", After(HEADS, HEAD))
+Settings()
+ShowHead()
+Head(true, "point")
+LUA
+
+@Script HeadCentre
+Interpreter=lua
+<<LUA
+-- Recentre: wherever the head is facing now is the middle of the screen.
+Vml("Recentre")
+LUA
+
+@Script HeadAdjust
+Interpreter=lua
+<<LUA
+-- Slower / Faster, Shorter / Longer: one step along, kept, and felt at once.
+local which = Vml("GetSetting", "event_control") or ""
+local function step(value, by, most) return math.max(1, math.min(most, value + by)) end
+if which == "btnHXless" then Keep("head_x", step(HEAD_X, -1, 6))
+elseif which == "btnHXmore" then Keep("head_x", step(HEAD_X, 1, 6))
+elseif which == "btnHYless" then Keep("head_y", step(HEAD_Y, -1, 6))
+elseif which == "btnHYmore" then Keep("head_y", step(HEAD_Y, 1, 6))
+else
+  local at = 3
+  for i, ms in ipairs(DWELLS) do if ms == HEAD_DWELL then at = i end end
+  Keep("head_dwell", DWELLS[step(at, which == "btnHDmore" and 1 or -1, #DWELLS)])
+end
+Settings()
+ShowHead()
+Head(true, "point")
+LUA
+
+@Script HeadBack
+Interpreter=lua
+<<LUA
+-- Back to Settings (where the head pointer is off).
+Head(false)
+Rows()
+Page("settings")
 LUA
