@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.12
+Version=0.13
 Width=360
 Height=640
 OnOpened=Start
@@ -343,8 +343,8 @@ Parent=c
 Canvas.Left=6
 Canvas.Top=46
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -355,10 +355,10 @@ OnClick=Set
 @Button s2
 Parent=c
 Canvas.Left=6
-Canvas.Top=89
+Canvas.Top=84
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -369,10 +369,10 @@ OnClick=Set
 @Button s3
 Parent=c
 Canvas.Left=6
-Canvas.Top=132
+Canvas.Top=122
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -383,10 +383,10 @@ OnClick=Set
 @Button s4
 Parent=c
 Canvas.Left=6
-Canvas.Top=175
+Canvas.Top=160
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -397,10 +397,10 @@ OnClick=Set
 @Button s5
 Parent=c
 Canvas.Left=6
-Canvas.Top=218
+Canvas.Top=198
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -411,10 +411,10 @@ OnClick=Set
 @Button s6
 Parent=c
 Canvas.Left=6
-Canvas.Top=261
+Canvas.Top=236
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -425,10 +425,10 @@ OnClick=Set
 @Button s7
 Parent=c
 Canvas.Left=6
-Canvas.Top=304
+Canvas.Top=274
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -439,10 +439,10 @@ OnClick=Set
 @Button s8
 Parent=c
 Canvas.Left=6
-Canvas.Top=347
+Canvas.Top=312
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -453,10 +453,10 @@ OnClick=Set
 @Button s9
 Parent=c
 Canvas.Left=6
-Canvas.Top=390
+Canvas.Top=350
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -467,10 +467,24 @@ OnClick=Set
 @Button s10
 Parent=c
 Canvas.Left=6
-Canvas.Top=433
+Canvas.Top=388
 Width=348
-Height=39
-FontSize=15
+Height=35
+FontSize=14
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Set
+
+@Button s11
+Parent=c
+Canvas.Left=6
+Canvas.Top=426
+Width=348
+Height=35
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
@@ -481,9 +495,9 @@ OnClick=Set
 @TextBlock lblNote
 Parent=c
 Canvas.Left=12
-Canvas.Top=478
+Canvas.Top=466
 Width=336
-Height=32
+Height=30
 FontSize=12
 TextWrapping=Wrap
 Foreground=#FACC15
@@ -493,7 +507,7 @@ IsVisible=false
 @TextBlock lblCode
 Parent=c
 Canvas.Left=12
-Canvas.Top=510
+Canvas.Top=498
 Width=336
 Height=18
 FontSize=12
@@ -504,7 +518,7 @@ IsVisible=false
 @TextBox txtCode
 Parent=c
 Canvas.Left=6
-Canvas.Top=530
+Canvas.Top=516
 Width=190
 Height=40
 FontSize=18
@@ -515,7 +529,7 @@ IsVisible=false
 @Button btnSend
 Parent=c
 Canvas.Left=202
-Canvas.Top=530
+Canvas.Top=516
 Width=152
 Height=40
 FontSize=15
@@ -548,7 +562,7 @@ OnClick=Done
 Parent=c
 Canvas.Left=12
 Canvas.Top=12
-Width=336
+Width=290
 Height=30
 FontSize=20
 FontWeight=Bold
@@ -723,6 +737,221 @@ Content=Back
 IsVisible=false
 OnClick=BackEdit
 
+# --- help: what a tile's steps can be, with examples ------------------------------------------------------
+
+@TextBlock lblHelp
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=336
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=What a tile can do
+IsVisible=false
+
+@TextBlock h1
+Parent=c
+Canvas.Left=12
+Canvas.Top=48
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=A tile does one or more steps, in order. Written out, steps have a semicolon between them.
+IsVisible=false
+
+@TextBlock h2
+Parent=c
+Canvas.Left=12
+Canvas.Top=87
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:digits:14    the TV channel numbered 14
+IsVisible=false
+
+@TextBlock h3
+Parent=c
+Canvas.Left=12
+Canvas.Top=126
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:volume_up   tv:volume_down   tv:mute   tv:channel_up   tv:channel_down
+IsVisible=false
+
+@TextBlock h4
+Parent=c
+Canvas.Left=12
+Canvas.Top=165
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:power  swaps on and off.   tv:on  and  tv:off  only act if it isn't so already
+IsVisible=false
+
+@TextBlock h5
+Parent=c
+Canvas.Left=12
+Canvas.Top=204
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:app:netflix    open an app on the TV (netflix, youtube, iplayer)
+IsVisible=false
+
+@TextBlock h6
+Parent=c
+Canvas.Left=12
+Canvas.Top=243
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=say:I'm thirsty    said aloud
+IsVisible=false
+
+@TextBlock h7
+Parent=c
+Canvas.Left=12
+Canvas.Top=282
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=wait:3    wait 3 seconds
+IsVisible=false
+
+@TextBlock h8
+Parent=c
+Canvas.Left=12
+Canvas.Top=321
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=go:talk    show another board. A name there's no board for makes one
+IsVisible=false
+
+@TextBlock h9
+Parent=c
+Canvas.Left=12
+Canvas.Top=360
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=x5 after a step does it 5 times:    tv:volume_down x5
+IsVisible=false
+
+@TextBlock h10
+Parent=c
+Canvas.Left=12
+Canvas.Top=399
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=Radio 2:    tv:on; wait:3; tv:digits:702
+IsVisible=false
+
+@TextBlock h11
+Parent=c
+Canvas.Left=12
+Canvas.Top=438
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=Quieter:    tv:volume_down x5; say:Quieter
+IsVisible=false
+
+@TextBlock h12
+Parent=c
+Canvas.Left=12
+Canvas.Top=477
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=Call for help:    tv:mute; say:Please help me; go:talk
+IsVisible=false
+
+@TextBlock h13
+Parent=c
+Canvas.Left=12
+Canvas.Top=516
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=A press while a tile's steps are running stops them.
+IsVisible=false
+
+@Button btnHelpBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=HelpBack
+
+@Button btnHelpS
+Parent=c
+Canvas.Left=308
+Canvas.Top=8
+Width=46
+Height=34
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#111827
+Foreground=#9CA3AF
+Content=?
+IsVisible=false
+OnClick=Help
+
+@Button btnHelpE
+Parent=c
+Canvas.Left=308
+Canvas.Top=8
+Width=46
+Height=34
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#111827
+Foreground=#9CA3AF
+Content=?
+IsVisible=false
+OnClick=Help
+
 @Timer tmr
 Parent=c
 Interval=100
@@ -866,6 +1095,7 @@ function Settings()
   TV_HOST  = Kept("tv_host", "")                        -- and where
   START_MS = tonumber(Kept("start", "500")) or 500    -- from the first press to the first tile lighting
   STEP_MS  = tonumber(Kept("step", "1500")) or 1500   -- how long each tile stays lit
+  SCAN     = Kept("scan", "on") ~= "off"              -- a press starts the highlight stepping through the tiles
   TOUCH    = Kept("touch", "on") ~= "off"             -- a touch anywhere is a press
   DIRECT   = Kept("direct", "off") == "on"            -- touching a tile does that tile, like an ordinary remote
   SOUND    = Kept("sound", "off") == "on"             -- a sound is a press
@@ -894,14 +1124,19 @@ ORDER[#ORDER + 1] = 1
 -- ---- the two pages: the remote, and Settings
 MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblCode", "txtCode", "btnSend", "btnDone" }
 for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
-for i = 1, 10 do SETTINGS[#SETTINGS + 1] = "s" .. i end
-EDIT = { "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
+for i = 1, 11 do SETTINGS[#SETTINGS + 1] = "s" .. i end
+SETTINGS[#SETTINGS + 1] = "btnHelpS"
+HELP = { "lblHelp", "btnHelpBack" }
+for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
+HelpFrom = "settings"
+EDIT = { "btnHelpE", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
 function Page(name)
   for _, control in ipairs(MAIN) do Vml("SetProperty", control, "IsVisible", name == "main" and "true" or "false") end
   for _, control in ipairs(SETTINGS) do Vml("SetProperty", control, "IsVisible", name == "settings" and "true" or "false") end
   for _, control in ipairs(EDIT) do Vml("SetProperty", control, "IsVisible", name == "edit" and "true" or "false") end
+  for _, control in ipairs(HELP) do Vml("SetProperty", control, "IsVisible", name == "help" and "true" or "false") end
   Shown = name
   if name == "main" then Show(Current) end             -- (which puts the blank places back to hidden)
 end
@@ -954,6 +1189,7 @@ function Foot()
 end
 
 function Resting()
+  if not SCAN then return "Touch a tile" end
   if TOUCH and Ears then return "Touch, or make a sound, to start" end
   if TOUCH then return "Touch anywhere to start" end
   if Ears then return "Make a sound to start" end
@@ -1086,8 +1322,8 @@ end
 -- Start (or stop) listening for a sound, as the settings say.
 function Listen()
   Vml("WatchSound", "")
-  Ears = SOUND
-  if SOUND then Vml("WatchSound", "Heard", LEVEL) end
+  Ears = SOUND and SCAN                                -- (with no highlight to start, a sound has nothing to do)
+  if Ears then Vml("WatchSound", "Heard", LEVEL) end
 end
 
 -- ---- Settings: eight rows, each a button that says what it is set to
@@ -1099,6 +1335,7 @@ function After(list, value)                            -- the one after value in
 end
 function Rows()
   local rows = {
+    "The highlight steps through the tiles: " .. OnOff(SCAN),
     "Touch anywhere to press: " .. OnOff(TOUCH),
     "Touch a tile to choose it: " .. OnOff(DIRECT),
     "A sound to press: " .. OnOff(SOUND),
@@ -1129,6 +1366,7 @@ KINDS = {                                              -- what the button says, 
   { "TV mute", "tv:mute" },
   { "TV channel up", "tv:channel_up" },
   { "TV channel down", "tv:channel_down" },
+  { "steps, written out", "", "For example:  tv:on; wait:3; tv:digits:702   (the ? has more)" },
 }
 EDITING = "Tap a tile to change it. Cog when done."
 
@@ -1158,10 +1396,35 @@ end
 
 local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
 
+-- Whether a step, written out, is one Buttons knows.
+function Valid(step)
+  local body = step:match("^(.-)%s+x%d+$")
+  if body and not step:match("^say:") then step = body end
+  if step:match("^say:.+") or step:match("^go:.+") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
+  if step:match("^wait:") then return tonumber(step:sub(6)) ~= nil end
+  local key = step:match("^tv:(.+)$")
+  return key ~= nil and (key == "on" or key == "off" or KEYS[key] ~= nil)
+end
+
+-- Add to the steps of the tile being changed: one, or several written out with semicolons between.
+function AddSteps(text)
+  for part in text:gmatch("[^;]+") do
+    local step = trim(part)
+    if step ~= "" then EditSteps[#EditSteps + 1] = step end
+  end
+end
+
 -- The step the page is showing (its kind, and what's typed in the box): the step, or nil and what's wrong with it.
 function Pending()
   local k, value = KINDS[Kind], trim(Vml("GetProperty", "txtValue", "Text"))
   if not k[3] then return k[2] end
+  if Kind == #KINDS then                               -- written out: every step must be one Buttons knows
+    if value == "" then return nil, "Write the steps in the box. The ? shows what they can be." end
+    for part in value:gmatch("[^;]+") do
+      if trim(part) ~= "" and not Valid(trim(part)) then return nil, "Buttons doesn't know this step: " .. trim(part) end
+    end
+    return value
+  end
   if Kind == 2 and value == "" then value = trim(Vml("GetProperty", "txtName", "Text")) end
   if value == "" then return nil, "Fill in the box: " .. k[3]:lower() end
   if Kind == 1 and not value:match("^%d+$") then return nil, "The channel's number, in digits: 1, 14, 702..." end
@@ -1201,7 +1464,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.12" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.13" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -1263,6 +1526,7 @@ if DIRECT and at and not sound then
   return
 end
 
+if not SCAN then return end                            -- the stepping highlight is off: only a touch on a tile does anything
 if not sound and not TOUCH then return end             -- touch anywhere is off
 if Hold > 0 then return end                            -- one press counts once, however long or shaky it is
 Hold = HOLD_MS
@@ -1376,18 +1640,23 @@ Interpreter=lua
 <<LUA
 -- A row in Settings was tapped: change it, keep it, and show it.
 local row = tonumber((Vml("GetSetting", "event_control") or ""):match("^s(%d+)$") or "")
-if row == 1 then Keep("touch", OnOff(not TOUCH))
-elseif row == 2 then Keep("direct", OnOff(not DIRECT))
-elseif row == 3 then Keep("sound", OnOff(not SOUND))
-elseif row == 4 then Keep("sound_level", After(LEVELS, LEVEL))
-elseif row == 5 then Keep("voice", OnOff(not VOICE))
-elseif row == 6 then Keep("step", After(STEPS, STEP_MS))
-elseif row == 7 then
+if row == 1 then
+  Keep("scan", OnOff(not SCAN))
+  if SCAN then Keep("direct", "on") end                -- (switching it off: the tiles must then answer to a touch)
+elseif row == 2 then Keep("touch", OnOff(not TOUCH))
+elseif row == 3 then
+  Keep("direct", OnOff(not DIRECT))
+  if DIRECT and not SCAN then Keep("scan", "on") end   -- (and the other way: one of the two has to be on)
+elseif row == 4 then Keep("sound", OnOff(not SOUND))
+elseif row == 5 then Keep("sound_level", After(LEVELS, LEVEL))
+elseif row == 6 then Keep("voice", OnOff(not VOICE))
+elseif row == 7 then Keep("step", After(STEPS, STEP_MS))
+elseif row == 8 then
   Pairing = false
   Note("Looking for a TV on this Wi-Fi (about ten seconds)...")
   Vml("AndroidTv", "find", "", "", "Found")
   return Rows()
-elseif row == 8 then
+elseif row == 9 then
   if TV_HOST == "" then return Note("Find the TV first.") end
   if TV_KIND ~= "androidtv" then return Note("This TV doesn't need pairing.") end
   if Pairing then
@@ -1398,10 +1667,10 @@ elseif row == 8 then
     Vml("AndroidTv", "pair", TV_HOST, "Buttons", "Paired")
   end
   return
-elseif row == 9 then
+elseif row == 10 then
   Editing = true
   return BackToTiles()
-elseif row == 10 then
+elseif row == 11 then
   Note("Fetching the latest tiles...")
   Vml("Fetch", TILES_URL, "", "Tiles")
   return
@@ -1569,8 +1838,11 @@ Interpreter=lua
 local name = ((Vml("GetProperty", "txtName", "Text") or ""):gsub("^%s+", ""):gsub("%s+$", ""))
 if name == "" then return Vml("SetProperty", "lblEditNote", "Text", "Give the tile something to say on it.") end
 if #EditSteps == 0 then
-  local step = Pending()
-  if step then EditSteps[1] = step end
+  local step, why = Pending()
+  if step then AddSteps(step)
+  elseif Kind == #KINDS and (Vml("GetProperty", "txtValue", "Text") or "") ~= "" then
+    return Vml("SetProperty", "lblEditNote", "Text", why)   -- (steps written out, with one that isn't known: say so)
+  end
 end
 local ask = table.concat(EditSteps, "; ")
 Current.tiles[EditAt - 1] = { name = name, ask = ask, again = More(ask) }
@@ -1612,7 +1884,7 @@ Interpreter=lua
 -- Add this step: what the page is showing joins the tile's steps.
 local step, why, made = Pending()
 if not step then return Vml("SetProperty", "lblEditNote", "Text", why) end
-EditSteps[#EditSteps + 1] = step
+AddSteps(step)
 Vml("SetProperty", "txtValue", "Text", "")
 Vml("SetProperty", "lblEditNote", "Text", made and ("A new board, " .. made.name .. ", was made. Save, and you'll be on it to give it tiles.") or "")
 ShowEdit()
@@ -1624,4 +1896,18 @@ Interpreter=lua
 -- Remove last step.
 EditSteps[#EditSteps] = nil
 ShowEdit()
+LUA
+
+@Script Help
+Interpreter=lua
+<<LUA
+-- The ? on Settings and on the page for changing a tile: what a tile's steps can be, with examples.
+HelpFrom = (Vml("GetSetting", "event_control") or "") == "btnHelpE" and "edit" or "settings"
+Page("help")
+LUA
+
+@Script HelpBack
+Interpreter=lua
+<<LUA
+Page(HelpFrom)
 LUA
