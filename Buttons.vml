@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.11
+Version=0.12
 Width=360
 Height=640
 OnOpened=Start
@@ -821,6 +821,28 @@ function Named(word)
   end
 end
 
+-- Whether a board came with Buttons (the others were made on this phone, or fetched since).
+function Packaged(id)
+  for _, dev in ipairs(PACKAGED) do if dev.id == id then return true end end
+  return false
+end
+
+-- A new, empty board with this name, made on this phone: kept, and added to the boards there are.
+function NewBoard(name)
+  local id = name:lower():gsub("[^%w]+", "-"):gsub("^%-+", ""):gsub("%-+$", "")
+  if id == "" then id = "board" end
+  local base, n = id, 1
+  while Device(id).id == id do n = n + 1; id = base .. "-" .. n end
+  local dev = Tidy({ id = id, name = name, tiles = {} })
+  DEVICES[#DEVICES + 1] = dev
+  SaveDevice(dev)
+  local more = json.decode(Kept("devs", ""))
+  if type(more) ~= "table" then more = {} end
+  more[#more + 1] = id
+  Keep("devs", json.encode(more))
+  return dev
+end
+
 -- Keep a device as it now is on this phone, and mark it as changed here (so fetching leaves it alone).
 function SaveDevice(dev)
   local tiles = {}
@@ -1097,7 +1119,7 @@ KINDS = {                                              -- what the button says, 
   { "a TV channel, by number", "tv:digits:", "The channel's number" },
   { "say something aloud", "say:", "What to say (left empty: what the tile says)" },
   { "wait", "wait:", "How many seconds" },
-  { "go to another board", "go:", "Which board (Home, TV, Radio, Talk...)" },
+  { "go to another board", "go:", "Which board: Home, TV, Talk... or a new name, to make one" },
   { "open an app on the TV", "tv:app:", "Which app: netflix, youtube, iplayer" },
   { "TV on (if it's off)", "tv:on" },
   { "TV off (if it's on)", "tv:off" },
@@ -1146,7 +1168,11 @@ function Pending()
   if Kind == 3 and not tonumber(value) then return nil, "How many seconds, as a number: 2, 3.5..." end
   if Kind == 4 then
     local dev = Named(value)
-    if not dev then return nil, "There's no board called " .. value end
+    if not dev then                                    -- a name there's no board for yet makes one
+      dev = NewBoard(value)
+      Made = dev
+      return k[2] .. dev.id, nil, dev
+    end
     value = dev.id
   end
   return k[2] .. (value:gsub(";", ","))
@@ -1155,7 +1181,7 @@ end
 -- Open the page for the tile at a place on the screen (2 to 17).
 function OpenEdit(at)
   local tile = TILES[at]
-  EditAt, Kind, EditSteps = at, 1, {}
+  EditAt, Kind, EditSteps, Made = at, 1, {}, nil       -- (Made: a board this tile's steps have just made)
   for part in (tile.ask or ""):gmatch("[^;]+") do
     if trim(part) ~= "" then EditSteps[#EditSteps + 1] = trim(part) end
   end
@@ -1163,6 +1189,7 @@ function OpenEdit(at)
   Vml("SetProperty", "txtName", "Text", tile.name or "")
   Vml("SetProperty", "txtValue", "Text", "")
   Vml("SetProperty", "lblEditNote", "Text", "")
+  Vml("SetProperty", "btnReset", "Content", Packaged(Current.id) and "Put this whole board back as it came" or "Remove this whole board")
   ShowEdit()
   Page("edit")
 end
@@ -1174,7 +1201,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.11" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.12" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -1513,6 +1540,11 @@ for _, dev in ipairs(all) do
     end
   end
 end
+local had, seen = json.decode(Kept("devs", "")), {}        -- (boards made on this phone stay, after the fetched ones)
+for _, id in ipairs(ids) do seen[id] = true end
+if type(had) == "table" then
+  for _, id in ipairs(had) do if type(id) == "string" and not seen[id] then ids[#ids + 1] = id; seen[id] = true end end
+end
 Keep("devs", json.encode(ids))
 local showing = Current.id
 LoadDevices()
@@ -1543,6 +1575,7 @@ end
 local ask = table.concat(EditSteps, "; ")
 Current.tiles[EditAt - 1] = { name = name, ask = ask, again = More(ask) }
 SaveDevice(Current)
+if Made then Current, Made = Made, nil end            -- a board was made for this tile: on to it, to give it tiles
 BackToTiles()
 LUA
 
@@ -1577,11 +1610,11 @@ LUA
 Interpreter=lua
 <<LUA
 -- Add this step: what the page is showing joins the tile's steps.
-local step, why = Pending()
+local step, why, made = Pending()
 if not step then return Vml("SetProperty", "lblEditNote", "Text", why) end
 EditSteps[#EditSteps + 1] = step
 Vml("SetProperty", "txtValue", "Text", "")
-Vml("SetProperty", "lblEditNote", "Text", "")
+Vml("SetProperty", "lblEditNote", "Text", made and ("A new board, " .. made.name .. ", was made. Save, and you'll be on it to give it tiles.") or "")
 ShowEdit()
 LUA
 
