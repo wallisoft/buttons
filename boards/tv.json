@@ -5,7 +5,10 @@
  "tiles": [
   {
    "name": "TV on / off",
-   "do": "tv:power"
+   "do": "tv:power",
+   "style": {
+    "bg": "#7F1D1D"
+   }
   },
   {
    "name": "Volume up",

@@ -61,3 +61,29 @@ empty. A board changed on a phone is never overwritten by a fetch; "Put this who
 Buttons opens on Home, a board whose tiles lead to the others; the bar along the top of each leads back. Neither
 is built in: Home is a board like any other, and the bar is a tile (`"bar": {"name": "Home", "do": "go:home"}`), so the
 first screen can be whatever suits the person using it.
+
+## Styles and scripts
+
+Nothing about a tile is built in. Beside its name and its steps (`"do"`), a tile can have:
+
+- `"style": {"bg": "#B91C1C", "fg": "#FFFFFF", "size": 20}`: its own colours and size of writing;
+- `"script": "Speak(os.date('It is %H:%M'))"`: Lua, run when the tile is chosen, after its steps;
+- `"label": "'Count: ' .. Get('n')"`: Lua, giving what the tile says on it each time it is shown.
+
+A board can have a `"style"` for all its tiles (with `"page"` for the background and `"lit"` and `"chosen"` for the
+highlight) and `"scripts": {"name": "..."}`, which its tiles run with the step `run:name`. In a script, `Do("tv:mute")`
+does steps, `Speak(text)` says something, `Go("talk")` shows a board, `Get(key)` and `Put(key, value)` keep things
+between presses, and `Refresh()` shows the tiles again.
+
+The settings are tiles (`set:voice`, `set:head:x:faster`...) on boards of their own, Settings and Head pointer,
+and the pages behind the cog open from tiles (`open:setup`, `open:tiles`, `open:help`). The cog stays, as the way
+back for a carer when every way of pressing has been switched off.
+
+A script can do anything the app can. So Buttons fetches boards only from this repository, and what is offered
+to it is read before it goes in: send boards as pull requests.
+
+## Trying it without a phone
+
+`tools/try_page.py tests/tiles.js` builds the app, runs its page in a headless browser with a pretend phone (and a
+pretend face, for the head pointer) behind it, does the steps in the file and prints what happened. `tests/` has
+the ones the app is checked with before each change goes out.

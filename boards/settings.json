@@ -29,7 +29,7 @@
   },
   {
    "name": "Set up the head pointer",
-   "do": "open:head"
+   "do": "go:head"
   },
   {
    "name": "Help",
@@ -55,8 +55,14 @@
    "name": "The TV, and the rest",
    "do": "open:setup"
   },
-  {},
-  {},
+  {
+   "name": "Sound needed, less",
+   "do": "set:level:less"
+  },
+  {
+   "name": "Sound needed, more",
+   "do": "set:level:more"
+  },
   {}
  ]
 }

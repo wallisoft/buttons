@@ -5,7 +5,10 @@
  "tiles": [
   {
    "name": "Yes",
-   "do": "say:Yes"
+   "do": "say:Yes",
+   "style": {
+    "bg": "#15803D"
+   }
   },
   {
    "name": "No",
@@ -17,7 +20,10 @@
   },
   {
    "name": "Please help me",
-   "do": "say:Please help me"
+   "do": "say:Please help me",
+   "style": {
+    "bg": "#B91C1C"
+   }
   },
   {
    "name": "I'm thirsty",
@@ -29,7 +35,10 @@
   },
   {
    "name": "I'm in pain",
-   "do": "say:I'm in pain"
+   "do": "say:I'm in pain",
+   "style": {
+    "bg": "#B91C1C"
+   }
   },
   {
    "name": "I need the toilet",

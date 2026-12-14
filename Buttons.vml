@@ -22,6 +22,12 @@
 #   tile can be changed on the phone: its name, and what it does (a TV key, a
 #   channel number, something to say aloud).
 #
+#   Nothing about a tile is built in. Beside its name and its steps, a tile
+#   can have a style (its colours, the size of its writing), a script (Lua,
+#   run when it is chosen) and a label (Lua, for what it says on it); a board
+#   can have a style for all its tiles and scripts for them to run. The
+#   settings are tiles too, on boards of their own.
+#
 #   The cog never starts anything: tap it once and it asks to be tapped
 #   again, so it can't be opened by a stray touch.
 #
@@ -35,7 +41,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.23
+Version=0.30
 Icon=buttons.png
 Width=360
 Height=640
@@ -737,6 +743,20 @@ Content=Put this whole board back as it came
 IsVisible=false
 OnClick=ResetDevice
 
+@Button btnColour
+Parent=c
+Canvas.Left=6
+Canvas.Top=518
+Width=348
+Height=44
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Colour
+IsVisible=false
+OnClick=EditColour
+
 @Button btnBack
 Parent=c
 Canvas.Left=6
@@ -1270,16 +1290,9 @@ Interpreter=lua
 --   set:step:faster, set:step:slower, set:head:centre
 --   open:setup, open:head, open:tiles, open:help    the pages behind the cog
 -- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
--- DEVICES:BEGIN (made from devices/*.json by tools/boards.py: change those, not this)
-PACKAGED = {
-  { id = "home", name = "Home", tiles = { { name = "TV", ask = "go:tv" }, { name = "Radio", ask = "go:radio" }, { name = "Talk", ask = "go:talk" }, { name = "Fan", ask = "go:fan" }, { name = "Photo frame", ask = "go:frame" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, { name = "Settings", ask = "go:settings" } } },
-  { id = "tv", name = "TV", tiles = { { name = "TV on / off", ask = "tv:power" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "BBC One", ask = "tv:digits:1" }, { name = "BBC Two", ask = "tv:digits:2" }, { name = "Mute", ask = "tv:mute" }, {}, {}, {}, {}, { name = "Film 4", ask = "tv:digits:14" }, { name = "Channel 5", ask = "tv:digits:5" }, { name = "Channel 4", ask = "tv:digits:4" }, { name = "ITV", ask = "tv:digits:3" } } },
-  { id = "radio", name = "Radio", tiles = { { name = "BBC Radio 2", ask = "tv:digits:702" }, { name = "BBC Radio 4", ask = "tv:digits:704" }, { name = "Classic FM", ask = "tv:digits:731" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "Radio off", ask = "tv:power" }, {}, {}, {}, {}, {}, {}, {}, {} } },
-  { id = "talk", name = "Talk", tiles = { { name = "Yes", ask = "say:Yes" }, { name = "No", ask = "say:No" }, { name = "Thank you", ask = "say:Thank you" }, { name = "Please help me", ask = "say:Please help me" }, { name = "I'm thirsty", ask = "say:I'm thirsty" }, { name = "I'm hungry", ask = "say:I'm hungry" }, { name = "I'm in pain", ask = "say:I'm in pain" }, { name = "I need the toilet", ask = "say:I need the toilet" }, { name = "I'm too hot", ask = "say:I'm too hot" }, { name = "I'm too cold", ask = "say:I'm too cold" }, { name = "Please move me", ask = "say:Please move me" }, { name = "I'm tired", ask = "say:I'm tired" }, { name = "Please wait", ask = "say:Please wait" }, { name = "Come back later", ask = "say:Come back later" }, { name = "I don't understand", ask = "say:I don't understand" }, { name = "I'm fine", ask = "say:I'm fine" } } },
-  { id = "fan", name = "Fan", tiles = { { name = "Fan on / off", ask = "" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
-  { id = "frame", name = "Photo frame", tiles = { { name = "Frame on / off", ask = "" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
-  { id = "settings", name = "Settings", tiles = { { name = "Say the names", ask = "set:voice" }, { name = "Sound switch", ask = "set:sound" }, { name = "Head pointer", ask = "set:head" }, { name = "Centre the head pointer", ask = "set:head:centre" }, { name = "Highlight faster", ask = "set:step:faster" }, { name = "Highlight slower", ask = "set:step:slower" }, { name = "Set up the head pointer", ask = "open:head" }, { name = "Help", ask = "open:help" }, { name = "Highlight steps", ask = "set:scan" }, { name = "Touch anywhere", ask = "set:touch" }, { name = "Touch a tile", ask = "set:direct" }, { name = "Change the tiles", ask = "open:tiles" }, { name = "The TV, and the rest", ask = "open:setup" }, {}, {}, {} } },
-}
+-- DEVICES:BEGIN (made from boards/*.json by tools/boards.py: change those, not this)
+json = json or require("dkjson")
+PACKAGED = json.decode([==[[{"id": "home", "name": "Home", "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.", "tiles": [{"name": "TV", "do": "go:tv"}, {"name": "Radio", "do": "go:radio"}, {"name": "Talk", "do": "go:talk"}, {"name": "Fan", "do": "go:fan"}, {"name": "Photo frame", "do": "go:frame"}, {}, {}, {}, {"name": "What's the time?", "do": "", "script": "Speak(os.date('It is %H:%M'))", "style": {"bg": "#1D4ED8"}}, {}, {}, {}, {}, {}, {}, {"name": "Settings", "do": "go:settings"}]}, {"id": "tv", "name": "TV", "about": "A smart TV: the channel numbers are UK Freeview's. Change them to suit.", "tiles": [{"name": "TV on / off", "do": "tv:power", "style": {"bg": "#7F1D1D"}}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "BBC One", "do": "tv:digits:1"}, {"name": "BBC Two", "do": "tv:digits:2"}, {"name": "Mute", "do": "tv:mute"}, {}, {}, {}, {}, {"name": "Film 4", "do": "tv:digits:14"}, {"name": "Channel 5", "do": "tv:digits:5"}, {"name": "Channel 4", "do": "tv:digits:4"}, {"name": "ITV", "do": "tv:digits:3"}]}, {"id": "radio", "name": "Radio", "about": "The TV's own radio channels (UK Freeview numbers).", "tiles": [{"name": "BBC Radio 2", "do": "tv:digits:702"}, {"name": "BBC Radio 4", "do": "tv:digits:704"}, {"name": "Classic FM", "do": "tv:digits:731"}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "Radio off", "do": "tv:power"}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "talk", "name": "Talk", "about": "Things to say aloud to whoever is in the room.", "tiles": [{"name": "Yes", "do": "say:Yes", "style": {"bg": "#15803D"}}, {"name": "No", "do": "say:No"}, {"name": "Thank you", "do": "say:Thank you"}, {"name": "Please help me", "do": "say:Please help me", "style": {"bg": "#B91C1C"}}, {"name": "I'm thirsty", "do": "say:I'm thirsty"}, {"name": "I'm hungry", "do": "say:I'm hungry"}, {"name": "I'm in pain", "do": "say:I'm in pain", "style": {"bg": "#B91C1C"}}, {"name": "I need the toilet", "do": "say:I need the toilet"}, {"name": "I'm too hot", "do": "say:I'm too hot"}, {"name": "I'm too cold", "do": "say:I'm too cold"}, {"name": "Please move me", "do": "say:Please move me"}, {"name": "I'm tired", "do": "say:I'm tired"}, {"name": "Please wait", "do": "say:Please wait"}, {"name": "Come back later", "do": "say:Come back later"}, {"name": "I don't understand", "do": "say:I don't understand"}, {"name": "I'm fine", "do": "say:I'm fine"}]}, {"id": "fan", "name": "Fan", "about": "Waiting for smart plugs.", "tiles": [{"name": "Fan on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "frame", "name": "Photo frame", "about": "Waiting for its recipe.", "tiles": [{"name": "Frame on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "settings", "name": "Settings", "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. (Switch off every way of pressing and it takes the cog to get back.)", "tiles": [{"name": "Say the names", "do": "set:voice"}, {"name": "Sound switch", "do": "set:sound"}, {"name": "Head pointer", "do": "set:head"}, {"name": "Centre the head pointer", "do": "set:head:centre"}, {"name": "Highlight faster", "do": "set:step:faster"}, {"name": "Highlight slower", "do": "set:step:slower"}, {"name": "Set up the head pointer", "do": "go:head"}, {"name": "Help", "do": "open:help"}, {"name": "Highlight steps", "do": "set:scan"}, {"name": "Touch anywhere", "do": "set:touch"}, {"name": "Touch a tile", "do": "set:direct"}, {"name": "Change the tiles", "do": "open:tiles"}, {"name": "The TV, and the rest", "do": "open:setup"}, {"name": "Sound needed, less", "do": "set:level:less"}, {"name": "Sound needed, more", "do": "set:level:more"}, {}]}, {"id": "head", "name": "Head pointer", "about": "Setting the head pointer up, as tiles: each shows how it now stands.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Head pointer", "do": "set:head"}, {"name": "Chooses by", "do": "set:head:how"}, {"name": "Centre it", "do": "set:head:centre"}, {"name": "Side to side faster", "do": "set:head:x:faster"}, {"name": "Side to side slower", "do": "set:head:x:slower"}, {"name": "Up and down faster", "do": "set:head:y:faster"}, {"name": "Up and down slower", "do": "set:head:y:slower"}, {}, {"name": "Rest on a tile, shorter", "do": "set:head:rest:shorter"}, {"name": "Rest on a tile, longer", "do": "set:head:rest:longer"}, {"name": "Snap from nearer", "do": "set:head:reach:less"}, {"name": "Snap from further", "do": "set:head:reach:more"}, {"name": "Pull in less", "do": "set:head:pull:less"}, {"name": "Pull in more", "do": "set:head:pull:more"}, {}, {}]}]]==])
 -- DEVICES:END
 json = require("dkjson")                               -- for reading what Find the TV found
 PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
@@ -1301,16 +1314,25 @@ end
 
 -- A device in the shape the rest of Buttons uses: sixteen places, each a tile or empty. (A copy: what it was
 -- made from, the packaged one included, is left alone.) Volume and channel tiles take another press for more.
+-- A tile: what it says, the steps it does, and (any of them) its own script, label and style. What it is asked
+-- for when chosen is its steps and then its script.
+function Tile(name, does, script, label, style)
+  script = type(script) == "string" and script ~= "" and script or nil
+  return { name = name, does = does, script = script, label = type(label) == "string" and label ~= "" and label or nil,
+           style = type(style) == "table" and next(style) and style or nil,
+           ask = script and (does ~= "" and (does .. "; run:@") or "run:@") or does, again = not script and More(does) }
+end
+
 function Tidy(dev)
-  local out = { id = dev.id, name = dev.name or dev.id, tiles = {} }
+  local out = { id = dev.id, name = dev.name or dev.id, tiles = {},
+                style = type(dev.style) == "table" and dev.style or {}, scripts = type(dev.scripts) == "table" and dev.scripts or {} }
   local bar = type(dev.bar) == "table" and dev.bar or nil  -- the bar is a tile too: as the board says, or the way Home
-  out.bar = bar and { name = bar.name or "Home", ask = bar["do"] or bar.ask or "" }
+  out.bar = bar and { name = bar.name or "Home", ask = bar["do"] or bar.ask or "", style = type(bar.style) == "table" and bar.style or nil }
             or (dev.id == "home" and { name = out.name, ask = "" } or { name = "Home", ask = "go:home" })
   for i = 1, PLACES - 1 do
     local t = (dev.tiles or {})[i] or {}
-    local ask = t["do"] or t.ask or ""
-    if t.name and t.name ~= "" then
-      out.tiles[i] = { name = t.name, ask = ask, again = More(ask) }
+    if type(t) == "table" and t.name and t.name ~= "" then
+      out.tiles[i] = Tile(t.name, t["do"] or "", t.script, t.label, t.style)
     else
       out.tiles[i] = {}
     end
@@ -1377,9 +1399,11 @@ function SaveDevice(dev)
   local tiles = {}
   for i = 1, PLACES - 1 do
     local t = dev.tiles[i]
-    tiles[i] = t.name and { name = t.name, ["do"] = t.ask } or {}
+    tiles[i] = t.name and { name = t.name, ["do"] = t.does, script = t.script, label = t.label, style = t.style } or {}
   end
-  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, bar = { name = dev.bar.name, ["do"] = dev.bar.ask }, tiles = tiles }))
+  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, tiles = tiles,
+       bar = { name = dev.bar.name, ["do"] = dev.bar.ask, style = dev.bar.style },
+       style = next(dev.style) and dev.style or nil, scripts = next(dev.scripts) and dev.scripts or nil }))
   Keep("mine_" .. dev.id, "1")
 end
 
@@ -1423,7 +1447,9 @@ LOOKS = {                                              -- background, writing
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
 TILES, Current = {}, nil
 Ears, FromSound, CogArmed, Trouble = false, false, false, ""
+NowTile, NowBoard = nil, nil                           -- the tile whose steps are being done, and the board it is on
 Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
+EditScript, EditLabel, EditStyle = nil, nil, nil        -- and its script, label and style
 EditSteps = {}                                         -- the steps of the tile being changed
 HeadClick = false                                      -- the next touch is the head pointer's own (asked for by a press)
 CogLeft = 0                                            -- how long the cog stays ready for its second tap (with the head pointer on)
@@ -1441,7 +1467,7 @@ HELP = { "lblHelp", "btnHelpBack" }
 for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
 HelpFrom = "settings"
 HEADPAGE = { "lblHead", "btnHeadMode", "btnHeadHow", "btnHeadCentre", "lblHX", "btnHXless", "btnHXmore", "lblHY", "btnHYless", "btnHYmore", "lblHDwell", "btnHDless", "btnHDmore", "lblHReach", "btnHRless", "btnHRmore", "lblHPull", "btnHPless", "btnHPmore", "lblHeadNote", "btnHeadBack" }
-EDIT = { "btnHelpE", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
+EDIT = { "btnHelpE", "btnColour", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
 function Page(name)
@@ -1458,14 +1484,24 @@ function Paint(i, look)
   local tile = TILES[i]
   if not tile.name then return end
   if look == "plain" and tile.ask == "" then look = "absent" end
-  Vml("SetProperty", "t" .. i, "Background", LOOKS[look][1])
-  Vml("SetProperty", "t" .. i, "Foreground", LOOKS[look][2])
+  local bg, fg = LOOKS[look][1], LOOKS[look][2]
+  local board, own = Current and Current.style or {}, tile.style or {}
+  if look == "plain" then bg, fg = own.bg or board.bg or bg, own.fg or board.fg or fg            -- a tile's own, or its board's
+  elseif look == "lit" then bg, fg = board.lit or bg, board.litfg or fg
+  elseif look == "chosen" then bg, fg = board.chosen or bg, board.chosenfg or fg end
+  Vml("SetProperty", "t" .. i, "Background", bg)
+  Vml("SetProperty", "t" .. i, "Foreground", fg)
 end
 
 -- What a tile says on it: its name, and for a tile that changes a setting, how the setting stands.
 function Label(tile)
-  local what = (tile.ask or ""):match("^set:(.+)$")
-  if not what or (tile.ask or ""):find(";") then return tile.name end
+  if tile.label then                                   -- the tile says what it says, in Lua
+    local ok, text = Run("return " .. tile.label, tile)
+    if ok and text ~= nil then return tostring(text) end
+  end
+  local does = tile.does or tile.ask or ""
+  local what = does:match("^set:(.+)$")
+  if not what or does:find(";") then return tile.name end
   local now
   if what == "voice" then now = OnOff(VOICE)
   elseif what == "sound" then now = OnOff(SOUND)
@@ -1474,6 +1510,13 @@ function Label(tile)
   elseif what == "touch" then now = OnOff(TOUCH)
   elseif what == "direct" then now = OnOff(DIRECT)
   elseif what:match("^step:") then now = (STEP_MS / 1000) .. " seconds"
+  elseif what == "head:how" then now = HOWS[HEAD_HOW]
+  elseif what:match("^head:x:") then now = HEAD_X .. " of " .. #SENS
+  elseif what:match("^head:y:") then now = HEAD_Y .. " of " .. #SENS
+  elseif what:match("^head:rest:") then now = HEAD_DWELL == 0 and "disabled" or ((HEAD_DWELL / 1000) .. " seconds")
+  elseif what:match("^head:reach:") then now = HEAD_REACH == 0 and "off" or (HEAD_REACH .. " of 5")
+  elseif what:match("^head:pull:") then now = HEAD_PULL .. " of 5"
+  elseif what:match("^level:") then now = ({ ["3"] = "a loud one", ["5"] = "a clear one", ["7"] = "a quiet one", ["9"] = "barely any" })[LEVEL]
   end
   return now and (tile.name .. ": " .. now) or tile.name
 end
@@ -1483,12 +1526,14 @@ function Show(dev)
   Current = dev
   if not Editing then Keep("last", dev.id) end
   local bar = dev.bar
-  TILES = { { name = bar.ask == "" and bar.name or ("‹ " .. bar.name .. "    ·    " .. dev.name), ask = bar.ask, say = bar.name } }
+  TILES = { { name = bar.ask == "" and bar.name or ("‹ " .. bar.name .. "    ·    " .. dev.name), ask = bar.ask, say = bar.name, style = bar.style } }
+  Vml("SetProperty", "c", "Background", dev.style.page or "#0B1220")
   for i = 2, PLACES do
     local tile = dev.tiles[i - 1] or {}
     TILES[i] = tile
     Vml("SetProperty", "t" .. i, "IsVisible", (tile.name or Editing) and "true" or "false")
     Vml("SetProperty", "t" .. i, "Content", tile.name and Label(tile) or "+")
+    Vml("SetProperty", "t" .. i, "FontSize", tostring(tonumber(tile.style and tile.style.size or dev.style.size) or 18))
   end
   Vml("SetProperty", "t1", "Content", TILES[1].name)
   for i = 1, PLACES do
@@ -1559,6 +1604,29 @@ MAKES = { androidtv = "an Android TV", roku = "a Roku TV", samsung = "a Samsung 
 
 APPS = { netflix = "com.netflix.ninja", youtube = "com.google.android.youtube.tv", iplayer = "bbc.iplayer.android" }
 
+-- Run some Lua (a tile's script or label, a board's script). In it: Do("tv:mute; say:Quiet") does steps, Speak(text)
+-- says something, Go("talk") shows a board, Get(key) and Put(key, value) keep things, Refresh() shows the tiles
+-- again; and everything else here is there to be used. Returns whether it ran, and what it gave back (or why not).
+function Run(src, tile)
+  local fn, why = load(src, "=script", "t")
+  if not fn then return false, why end
+  local was = NowTile
+  NowTile = tile or NowTile
+  local ok, got = pcall(fn)
+  NowTile = was
+  return ok, got
+end
+function Do(steps) for _, step in ipairs(Steps(steps)) do DoStep(step) end end
+function Speak(text)
+  text = tostring(text)
+  Vml("HushSound", tostring(200 + 55 * #text))
+  Vml("Speak", text)
+end
+function Go(board) DoStep("go:" .. tostring(board)) end
+function Get(key) return Kept("my_" .. tostring(key), "") end
+function Put(key, value) Keep("my_" .. tostring(key), value) end
+function Refresh() if Shown == "main" then Show(Current) end end
+
 -- What a tile does, as its steps: "tv:on; wait:3; tv:digits:702" is three, "tv:volume_down x5" is five.
 function Steps(ask)
   local out = {}
@@ -1594,6 +1662,16 @@ function DoStep(step)
     Show(dev)
     return 300
   end
+  local name = step:match("^run:(.+)$")
+  if name then                                         -- a script: the tile's own (@), or one of its board's
+    local src
+    if name == "@" then src = NowTile and NowTile.script else src = NowBoard and NowBoard.scripts[name] end
+    if type(src) ~= "string" then return trouble("There's no script called " .. name) end
+    local ok, got = Run(src, NowTile)
+    if not ok then return trouble("Script: " .. tostring(got)) end
+    if Shown == "main" and not Editing then Show(Current) end   -- (what the tiles say may have changed)
+    return tonumber(got) or 300
+  end
   local page = step:match("^open:(.+)$")
   if page then                                         -- one of the pages behind the cog
     Routine = nil
@@ -1623,6 +1701,24 @@ function DoStep(step)
     elseif set == "head" then Keep("head", HEAD == "off" and HEAD_HOW or "off")
     elseif set == "head:centre" then Vml("Recentre")
     elseif set == "touch" then Keep("touch", OnOff(not TOUCH))
+    elseif set:match("^head:[xy]:") or set:match("^head:rest:") or set:match("^head:reach:") or set:match("^head:pull:") or set:match("^level:") then
+      local which, way = set:match("^(.+):(%a+)$")
+      local up = (way == "faster" or way == "longer" or way == "more") and 1 or -1
+      local function along(list, value)                -- the next (or the one before) in a list, staying inside it
+        local at = 1
+        for i, v in ipairs(list) do if tostring(v) == tostring(value) then at = i end end
+        return list[math.max(1, math.min(#list, at + up))]
+      end
+      if which == "head:x" then Keep("head_x", math.max(1, math.min(#SENS, HEAD_X + up)))
+      elseif which == "head:y" then Keep("head_y", math.max(1, math.min(#SENS, HEAD_Y + up)))
+      elseif which == "head:rest" then Keep("head_dwell", along(DWELLS, HEAD_DWELL))
+      elseif which == "head:reach" then Keep("head_reach", math.max(0, math.min(5, HEAD_REACH + up)))
+      elseif which == "head:pull" then Keep("head_pull", math.max(0, math.min(5, HEAD_PULL + up)))
+      else Keep("sound_level", along(LEVELS, LEVEL)) end
+    elseif set == "head:how" then
+      local how = After({ "dwell", "blink", "mouth" }, HEAD_HOW)
+      Keep("head_how", how)
+      if HEAD ~= "off" then Keep("head", how) end
     elseif set == "scan" then                          -- (one of the highlight and touch-a-tile is always on, as on the cog's page)
       Keep("scan", OnOff(not SCAN))
       if SCAN then Keep("direct", "on") end
@@ -1635,11 +1731,11 @@ function DoStep(step)
       Keep("step", STEPS[math.max(1, math.min(#STEPS, at + (set == "step:faster" and -1 or 1)))])
     else return trouble("Buttons doesn't know how to: " .. step) end
     Settings()
-    if set == "sound" or set == "scan" then Listen() end
-    if set == "head" then Head(true) end
+    if set == "sound" or set == "scan" or set:match("^level:") then Listen() end
+    if set:match("^head") then Head(true) end
     if not Editing then Show(Current) end
     for i = 2, PLACES do
-      if TILES[i].ask == step then Say(Label(TILES[i])); Status(Label(TILES[i])) end
+      if TILES[i].does == step then Say(Label(TILES[i])); Status(Label(TILES[i])) end
     end
     return 400
   end
@@ -1678,9 +1774,10 @@ end
 
 -- Do what a tile asks: one step at once; several, one after another on the clock (a press stops them).
 function Ask(tile)
+  NowTile, NowBoard = tile, Current
   local steps = Steps(tile.ask)
   if #steps == 1 then return DoStep(steps[1]) end
-  Routine = { steps = steps, at = 0, left = 0 }
+  Routine = { steps = steps, at = 0, left = 0, tile = tile, board = Current }
   Clock(Ticking)
 end
 
@@ -1782,8 +1879,12 @@ KINDS = {                                              -- what the button says, 
   { "TV mute", "tv:mute" },
   { "TV channel up", "tv:channel_up" },
   { "TV channel down", "tv:channel_down" },
+  { "run a script (Lua)", "", "The script, e.g.  Speak(os.date('It is %H:%M'))" },
   { "steps, written out", "", "For example:  tv:on; wait:3; tv:digits:702   (the ? has more)" },
 }
+SCRIPT_KIND = #KINDS - 1
+COLOURS = { { "as the board" }, { "red", "#B91C1C" }, { "orange", "#C2410C" }, { "green", "#15803D" }, { "blue", "#1D4ED8" },
+            { "purple", "#7E22CE" }, { "dark", "#111827" } }
 EDITING = "Tap a tile to change it. Cog when done."
 
 -- A step in words, for the page.
@@ -1804,6 +1905,11 @@ end
 function ShowEdit()
   local lines = {}
   for i, step in ipairs(EditSteps) do lines[i] = i .. ". " .. Describe(step) end
+  if EditScript then lines[#lines + 1] = (#lines + 1) .. ". its script" end
+  local colour = COLOURS[1]
+  for _, c in ipairs(COLOURS) do if EditStyle and c[2] == EditStyle.bg then colour = c end end
+  Vml("SetProperty", "btnColour", "Content", "Colour: " .. colour[1] .. "  (tap to change)")
+  Vml("SetProperty", "btnColour", "Background", colour[2] or "#1F2937")
   Vml("SetProperty", "lblSteps", "Text", #lines == 0 and "Does nothing yet. Choose what it should do below."
       or ("Does:  " .. table.concat(lines, "   ")))
   Vml("SetProperty", "btnKind", "Content", (#lines == 0 and "Does: " or "Then: ") .. KINDS[Kind][1] .. "  (tap to change)")
@@ -1816,7 +1922,7 @@ local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
 function Valid(step)
   local body = step:match("^(.-)%s+x%d+$")
   if body and not step:match("^say:") then step = body end
-  if step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^open:%a+$") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
+  if step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^open:%a+$") or step:match("^run:.+") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
   if step:match("^wait:") then return tonumber(step:sub(6)) ~= nil end
   local key = step:match("^tv:(.+)$")
   return key ~= nil and (key == "on" or key == "off" or KEYS[key] ~= nil)
@@ -1834,6 +1940,13 @@ end
 function Pending()
   local k, value = KINDS[Kind], trim(Vml("GetProperty", "txtValue", "Text"))
   if not k[3] then return k[2] end
+  if Kind == SCRIPT_KIND then                          -- a script: it has to be Lua that can be read
+    if value == "" then return nil, "Write the script in the box." end
+    local fn, why = load(value, "=script", "t")
+    if not fn then return nil, "That isn't Lua Buttons can read: " .. tostring(why) end
+    EditScript = value
+    return ""
+  end
   if Kind == #KINDS then                               -- written out: every step must be one Buttons knows
     if value == "" then return nil, "Write the steps in the box. The ? shows what they can be." end
     for part in value:gmatch("[^;]+") do
@@ -1861,7 +1974,9 @@ end
 function OpenEdit(at)
   local tile = TILES[at]
   EditAt, Kind, EditSteps, Made = at, 1, {}, nil       -- (Made: a board this tile's steps have just made)
-  for part in (tile.ask or ""):gmatch("[^;]+") do
+  EditScript, EditLabel = tile.script, tile.label
+  EditStyle = tile.style and { bg = tile.style.bg, fg = tile.style.fg, size = tile.style.size } or nil
+  for part in (tile.does or ""):gmatch("[^;]+") do
     if trim(part) ~= "" then EditSteps[#EditSteps + 1] = trim(part) end
   end
   Vml("SetProperty", "lblEdit", "Text", Current.name .. ": place " .. (at - 1) .. " of " .. (PLACES - 1))
@@ -1880,7 +1995,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.23" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.30" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -2004,6 +2119,7 @@ if Routine then                                        -- a tile's steps: the ne
   if Routine.left <= 0 then
     Routine.at = Routine.at + 1
     local step = Routine.steps[Routine.at]
+    NowTile, NowBoard = Routine.tile, Routine.board
     if step then
       Routine.left = DoStep(step)
     else
@@ -2282,17 +2398,16 @@ Interpreter=lua
 <<LUA
 -- Save: the tile becomes what the page says, on this phone from now on. With no steps added yet, the one the
 -- page is showing is taken, if it's complete: so a tile that does one thing needs only Save.
-local name = ((Vml("GetProperty", "txtName", "Text") or ""):gsub("^%s+", ""):gsub("%s+$", ""))
+local name = ((Vml("GetProperty", "txtName", "Text") or "") :gsub("^%s+", ""):gsub("%s+$", ""))
 if name == "" then return Vml("SetProperty", "lblEditNote", "Text", "Give the tile something to say on it.") end
-if #EditSteps == 0 then
+if #EditSteps == 0 and not EditScript then
   local step, why = Pending()
   if step then AddSteps(step)
-  elseif Kind == #KINDS and (Vml("GetProperty", "txtValue", "Text") or "") ~= "" then
-    return Vml("SetProperty", "lblEditNote", "Text", why)   -- (steps written out, with one that isn't known: say so)
+  elseif Kind >= SCRIPT_KIND and (Vml("GetProperty", "txtValue", "Text") or "") ~= "" then
+    return Vml("SetProperty", "lblEditNote", "Text", why)   -- (written out, with something that isn't known: say so)
   end
 end
-local ask = table.concat(EditSteps, "; ")
-Current.tiles[EditAt - 1] = { name = name, ask = ask, again = More(ask) }
+Current.tiles[EditAt - 1] = Tile(name, table.concat(EditSteps, "; "), EditScript, EditLabel, EditStyle)
 SaveDevice(Current)
 if Made then Current, Made = Made, nil end            -- a board was made for this tile: on to it, to give it tiles
 BackToTiles()
@@ -2340,8 +2455,8 @@ LUA
 @Script UndoStep
 Interpreter=lua
 <<LUA
--- Remove last step.
-EditSteps[#EditSteps] = nil
+-- Remove last step (its script counts as the last).
+if EditScript then EditScript = nil else EditSteps[#EditSteps] = nil end
 ShowEdit()
 LUA
 
@@ -2419,4 +2534,17 @@ Interpreter=lua
 Head(false)
 Rows()
 Page("settings")
+LUA
+
+@Script EditColour
+Interpreter=lua
+<<LUA
+-- The colour button: on to the next colour for this tile (the first is none of its own: as its board has it).
+local at = 1
+for i, c in ipairs(COLOURS) do if EditStyle and c[2] == EditStyle.bg then at = i end end
+local colour = COLOURS[at % #COLOURS + 1]
+EditStyle = EditStyle or {}
+EditStyle.bg = colour[2]
+if not next(EditStyle) then EditStyle = nil end
+ShowEdit()
 LUA
