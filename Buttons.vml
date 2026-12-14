@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.21
+Version=0.22
 Icon=buttons.png
 Width=360
 Height=640
@@ -1265,15 +1265,18 @@ Interpreter=lua
 --   tv:on, tv:off               on, or off, whichever it is now      tv:app:netflix   open an app on the TV
 --   say:I'm thirsty             said aloud               wait:3   wait that many seconds
 --   go:talk                     show another device's tiles
+--   set:voice, set:sound, set:head    a setting, on to off or off to on (the tile shows which)
+--   set:step:faster, set:step:slower, set:head:centre
 -- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
 -- DEVICES:BEGIN (made from devices/*.json by tools/boards.py: change those, not this)
 PACKAGED = {
-  { id = "home", name = "Home", tiles = { { name = "TV", ask = "go:tv" }, { name = "Radio", ask = "go:radio" }, { name = "Talk", ask = "go:talk" }, { name = "Fan", ask = "go:fan" }, { name = "Photo frame", ask = "go:frame" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
+  { id = "home", name = "Home", tiles = { { name = "TV", ask = "go:tv" }, { name = "Radio", ask = "go:radio" }, { name = "Talk", ask = "go:talk" }, { name = "Fan", ask = "go:fan" }, { name = "Photo frame", ask = "go:frame" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, { name = "Settings", ask = "go:settings" } } },
   { id = "tv", name = "TV", tiles = { { name = "TV on / off", ask = "tv:power" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "BBC One", ask = "tv:digits:1" }, { name = "BBC Two", ask = "tv:digits:2" }, { name = "Mute", ask = "tv:mute" }, {}, {}, {}, {}, { name = "Film 4", ask = "tv:digits:14" }, { name = "Channel 5", ask = "tv:digits:5" }, { name = "Channel 4", ask = "tv:digits:4" }, { name = "ITV", ask = "tv:digits:3" } } },
   { id = "radio", name = "Radio", tiles = { { name = "BBC Radio 2", ask = "tv:digits:702" }, { name = "BBC Radio 4", ask = "tv:digits:704" }, { name = "Classic FM", ask = "tv:digits:731" }, { name = "Volume up", ask = "tv:volume_up" }, { name = "Volume down", ask = "tv:volume_down" }, { name = "Channel up", ask = "tv:channel_up" }, { name = "Channel down", ask = "tv:channel_down" }, { name = "Radio off", ask = "tv:power" }, {}, {}, {}, {}, {}, {}, {}, {} } },
   { id = "talk", name = "Talk", tiles = { { name = "Yes", ask = "say:Yes" }, { name = "No", ask = "say:No" }, { name = "Thank you", ask = "say:Thank you" }, { name = "Please help me", ask = "say:Please help me" }, { name = "I'm thirsty", ask = "say:I'm thirsty" }, { name = "I'm hungry", ask = "say:I'm hungry" }, { name = "I'm in pain", ask = "say:I'm in pain" }, { name = "I need the toilet", ask = "say:I need the toilet" }, { name = "I'm too hot", ask = "say:I'm too hot" }, { name = "I'm too cold", ask = "say:I'm too cold" }, { name = "Please move me", ask = "say:Please move me" }, { name = "I'm tired", ask = "say:I'm tired" }, { name = "Please wait", ask = "say:Please wait" }, { name = "Come back later", ask = "say:Come back later" }, { name = "I don't understand", ask = "say:I don't understand" }, { name = "I'm fine", ask = "say:I'm fine" } } },
   { id = "fan", name = "Fan", tiles = { { name = "Fan on / off", ask = "" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
   { id = "frame", name = "Photo frame", tiles = { { name = "Frame on / off", ask = "" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
+  { id = "settings", name = "Settings", tiles = { { name = "Say the names", ask = "set:voice" }, { name = "Sound switch", ask = "set:sound" }, { name = "Head pointer", ask = "set:head" }, { name = "Centre the head pointer", ask = "set:head:centre" }, { name = "Highlight faster", ask = "set:step:faster" }, { name = "Highlight slower", ask = "set:step:slower" }, {}, {}, {}, {}, {}, {}, {}, {}, {}, {} } },
 }
 -- DEVICES:END
 json = require("dkjson")                               -- for reading what Find the TV found
@@ -1457,6 +1460,19 @@ function Paint(i, look)
   Vml("SetProperty", "t" .. i, "Foreground", LOOKS[look][2])
 end
 
+-- What a tile says on it: its name, and for a tile that changes a setting, how the setting stands.
+function Label(tile)
+  local what = (tile.ask or ""):match("^set:(.+)$")
+  if not what or (tile.ask or ""):find(";") then return tile.name end
+  local now
+  if what == "voice" then now = OnOff(VOICE)
+  elseif what == "sound" then now = OnOff(SOUND)
+  elseif what == "head" then now = OnOff(HEAD ~= "off")
+  elseif what:match("^step:") then now = (STEP_MS / 1000) .. " seconds"
+  end
+  return now and (tile.name .. ": " .. now) or tile.name
+end
+
 -- Put a board's tiles on the screen, and its bar: on Home just its name; elsewhere the way back, and where this is.
 function Show(dev)
   Current = dev
@@ -1467,7 +1483,7 @@ function Show(dev)
     local tile = dev.tiles[i - 1] or {}
     TILES[i] = tile
     Vml("SetProperty", "t" .. i, "IsVisible", (tile.name or Editing) and "true" or "false")
-    Vml("SetProperty", "t" .. i, "Content", tile.name or "+")
+    Vml("SetProperty", "t" .. i, "Content", tile.name and Label(tile) or "+")
   end
   Vml("SetProperty", "t1", "Content", TILES[1].name)
   for i = 1, PLACES do
@@ -1523,8 +1539,8 @@ function Step()
     if TILES[Lit].name and TILES[Lit].ask ~= "" then break end
   end
   Paint(Lit, "lit")
-  Say(TILES[Lit].say or TILES[Lit].name)
-  Status(TILES[Lit].name)
+  Say(TILES[Lit].say or Label(TILES[Lit]))
+  Status(Label(TILES[Lit]))
   return wrapped
 end
 
@@ -1572,6 +1588,26 @@ function DoStep(step)
     if not dev then return trouble("There's no board called " .. where) end
     Show(dev)
     return 300
+  end
+  local set = step:match("^set:(.+)$")
+  if set then                                          -- a setting: changed, kept, put into effect, and the tiles shown as they now stand
+    if set == "voice" then Keep("voice", OnOff(not VOICE))
+    elseif set == "sound" then Keep("sound", OnOff(not SOUND))
+    elseif set == "head" then Keep("head", HEAD == "off" and HEAD_HOW or "off")
+    elseif set == "head:centre" then Vml("Recentre")
+    elseif set == "step:faster" or set == "step:slower" then
+      local at = 2
+      for i, ms in ipairs(STEPS) do if ms == STEP_MS then at = i end end
+      Keep("step", STEPS[math.max(1, math.min(#STEPS, at + (set == "step:faster" and -1 or 1)))])
+    else return trouble("Buttons doesn't know how to: " .. step) end
+    Settings()
+    if set == "sound" then Listen() end
+    if set == "head" then Head(true) end
+    if not Editing then Show(Current) end
+    for i = 2, PLACES do
+      if TILES[i].ask == step then Say(Label(TILES[i])); Status(Label(TILES[i])) end
+    end
+    return 400
   end
   local ask = step:match("^tv:(.+)$")
   if not ask then return trouble("Buttons doesn't know how to: " .. step) end
@@ -1742,7 +1778,7 @@ local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
 function Valid(step)
   local body = step:match("^(.-)%s+x%d+$")
   if body and not step:match("^say:") then step = body end
-  if step:match("^say:.+") or step:match("^go:.+") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
+  if step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
   if step:match("^wait:") then return tonumber(step:sub(6)) ~= nil end
   local key = step:match("^tv:(.+)$")
   return key ~= nil and (key == "on" or key == "off" or KEYS[key] ~= nil)
@@ -1806,7 +1842,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.21" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.22" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -1870,7 +1906,7 @@ if DIRECT and at and not sound then
     Lit = at
     Paint(at, "chosen")
     Status(TILES[at].name)
-    if not TILES[at].ask:match("^say:") then Say(TILES[at].say or TILES[at].name) end
+    if not TILES[at].ask:match("^say:") and not TILES[at].ask:match("^set:") then Say(TILES[at].say or TILES[at].name) end
     Ask(TILES[at])
     State, Left, Hold = "flash", FLASH_MS, 0
     Clock(true)

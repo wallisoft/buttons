@@ -1,0 +1,41 @@
+{
+ "id": "settings",
+ "name": "Settings",
+ "about": "The everyday settings, as tiles, so they can be changed the same way as anything else is chosen. Setting up (the TV, the tiles) is behind the cog.",
+ "tiles": [
+  {
+   "name": "Say the names",
+   "do": "set:voice"
+  },
+  {
+   "name": "Sound switch",
+   "do": "set:sound"
+  },
+  {
+   "name": "Head pointer",
+   "do": "set:head"
+  },
+  {
+   "name": "Centre the head pointer",
+   "do": "set:head:centre"
+  },
+  {
+   "name": "Highlight faster",
+   "do": "set:step:faster"
+  },
+  {
+   "name": "Highlight slower",
+   "do": "set:step:slower"
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
+}
