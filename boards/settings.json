@@ -1,7 +1,7 @@
 {
  "id": "settings",
  "name": "Settings",
- "about": "The everyday settings, as tiles, so they can be changed the same way as anything else is chosen. Setting up (the TV, the tiles) is behind the cog.",
+ "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. (Switch off every way of pressing and it takes the cog to get back.)",
  "tiles": [
   {
    "name": "Say the names",
@@ -27,13 +27,34 @@
    "name": "Highlight slower",
    "do": "set:step:slower"
   },
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
+  {
+   "name": "Set up the head pointer",
+   "do": "open:head"
+  },
+  {
+   "name": "Help",
+   "do": "open:help"
+  },
+  {
+   "name": "Highlight steps",
+   "do": "set:scan"
+  },
+  {
+   "name": "Touch anywhere",
+   "do": "set:touch"
+  },
+  {
+   "name": "Touch a tile",
+   "do": "set:direct"
+  },
+  {
+   "name": "Change the tiles",
+   "do": "open:tiles"
+  },
+  {
+   "name": "The TV, and the rest",
+   "do": "open:setup"
+  },
   {},
   {},
   {}
