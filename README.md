@@ -87,3 +87,14 @@ to it is read before it goes in: send boards as pull requests.
 `tools/try_page.py tests/tiles.js` builds the app, runs its page in a headless browser with a pretend phone (and a
 pretend face, for the head pointer) behind it, does the steps in the file and prints what happened. `tests/` has
 the ones the app is checked with before each change goes out.
+
+## Smart plugs
+
+A tile can switch a TP-Link Tapo plug or bulb: `plug:fan:toggle` (or `:on`, `:off`), where `fan` is the plug's
+name in the Tapo app. Settings > Smart plugs takes the TP-Link account the plugs are set up on (it stays on the
+phone: the plug checks it on every connection) and finds them. In the Tapo app, Me > Third-Party Services >
+Third-Party Compatibility has to be on. TP-Link doesn't support this way in, and a firmware update can close it;
+plugs that answer plain web requests (Shelly) will be the ones to recommend, once they are in.
+
+`tools/fake_tapo.py PORT` is a pretend plug for trying a client against (it needs python-kasa, whose own client
+it has been checked with).

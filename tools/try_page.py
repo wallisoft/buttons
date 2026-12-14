@@ -37,6 +37,10 @@ window.__NOSE={x:0.5,y:0.5};
 window.__HM_FAKE={detectForVideo(){const lm=[];for(let i=0;i<160;i++)lm.push({x:0.5,y:0.5});lm[1]={x:window.__NOSE.x,y:window.__NOSE.y};lm[10]={x:0.5,y:0.3};lm[152]={x:0.5,y:0.63};return {faceLandmarks:[lm],faceBlendshapes:[{categories:[]}]}}};
 window.VisualisedDevice={
  androidTv(id,what,a,b){ if(what!="find") window.__notes.push(at()+"TV "+what+" ["+a+"] ["+b+"]"); setTimeout(()=>window.vmlFromPhone("tv:"+id, what=="find"?'[{"host":"10.0.0.9","kind":"androidtv"}]':(what=="pair"?"code":(what=="code"?"paired":"ok")),""),50)},
+ tapoPlug(id,what,a,b,c){ window.__notes.push(at()+"PLUG "+what+" ["+a+"]"); window.__plug=window.__plug||{on:false};
+   if(what=="find"){ setTimeout(()=>window.vmlFromPhone("plug:"+id, b=="right"?'[{"host":"10.0.0.60","name":"Fan","model":"P100","on":false}]':"", b=="right"?"":"A Tapo device answered, but not to this email and password."),80); return }
+   if(what=="toggle") window.__plug.on=!window.__plug.on; else if(what!="state") window.__plug.on=(what=="on");
+   setTimeout(()=>window.vmlFromPhone("plug:"+id, window.__plug.on?"on":"off",""),50)},
  fetch(id,u,b){window.__notes.push(at()+"fetch "+u.split("/").slice(-2).join("/"));setTimeout(()=>window.vmlFromPhone("fetch:"+id,FETCHED,""),100)},
  speak(...a){window.__notes.push(at()+"SPEAK "+a[0])},keepAwake(){},vibrate(){}};
 console.error=(...a)=>{window.__notes.push("CONSOLE "+a.join(" ").slice(0,300));};

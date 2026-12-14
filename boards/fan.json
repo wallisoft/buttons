@@ -1,14 +1,20 @@
 {
  "id": "fan",
  "name": "Fan",
- "about": "Waiting for smart plugs.",
+ "about": "A fan on a smart plug: name the plug Fan in the Tapo app.",
  "tiles": [
   {
    "name": "Fan on / off",
-   "do": ""
+   "do": "plug:fan:toggle"
   },
-  {},
-  {},
+  {
+   "name": "Fan on",
+   "do": "plug:fan:on"
+  },
+  {
+   "name": "Fan off",
+   "do": "plug:fan:off"
+  },
   {},
   {},
   {},

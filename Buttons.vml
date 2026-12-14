@@ -41,7 +41,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.30
+Version=0.31
 Icon=buttons.png
 Width=360
 Height=640
@@ -1267,6 +1267,117 @@ Content=Back
 IsVisible=false
 OnClick=HeadBack
 
+# --- smart plugs: the account they belong to, and finding them ---------------------------------------------------
+
+@TextBlock lblPlugs
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=336
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=Smart plugs
+IsVisible=false
+
+@TextBlock lblPHow
+Parent=c
+Canvas.Left=12
+Canvas.Top=48
+Width=336
+Height=66
+FontSize=12
+TextWrapping=Wrap
+Foreground=#9CA3AF
+Text=For TP-Link Tapo plugs and bulbs. In the Tapo app, switch on Me > Third-Party Services > Third-Party Compatibility. Then give Buttons the account they are set up on: it stays on this phone.
+IsVisible=false
+
+@TextBlock lblPUser
+Parent=c
+Canvas.Left=12
+Canvas.Top=120
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=The TP-Link account's email
+IsVisible=false
+
+@TextBox txtPUser
+Parent=c
+Canvas.Left=6
+Canvas.Top=140
+Width=348
+Height=44
+FontSize=16
+Text=
+IsVisible=false
+
+@TextBlock lblPPass
+Parent=c
+Canvas.Left=12
+Canvas.Top=192
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=Its password
+IsVisible=false
+
+@TextBox txtPPass
+Parent=c
+Canvas.Left=6
+Canvas.Top=212
+Width=348
+Height=44
+FontSize=16
+IsPassword=true
+Text=
+IsVisible=false
+
+@Button btnPFind
+Parent=c
+Canvas.Left=6
+Canvas.Top=268
+Width=348
+Height=50
+FontSize=17
+FontWeight=Bold
+CornerRadius=10
+Background=#FACC15
+Foreground=#111827
+Content=Find the plugs
+IsVisible=false
+OnClick=PlugsFind
+
+@TextBlock lblPNote
+Parent=c
+Canvas.Left=12
+Canvas.Top=328
+Width=336
+Height=200
+FontSize=13
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=
+IsVisible=false
+
+@Button btnPBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=PlugsBack
+
 @Timer tmr
 Parent=c
 Interval=100
@@ -1285,6 +1396,7 @@ Interpreter=lua
 --   tv:on, tv:off               on, or off, whichever it is now      tv:app:netflix   open an app on the TV
 --   say:I'm thirsty             said aloud               wait:3   wait that many seconds
 --   go:talk                     show another device's tiles
+--   plug:fan:toggle, plug:fan:on, plug:fan:off    a smart plug, by the name it has in the Tapo app
 --   set:voice, set:sound, set:head    a setting, on to off or off to on (the tile shows which)
 --   set:scan, set:touch, set:direct   the ways of pressing, on or off
 --   set:step:faster, set:step:slower, set:head:centre
@@ -1292,7 +1404,7 @@ Interpreter=lua
 -- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
 -- DEVICES:BEGIN (made from boards/*.json by tools/boards.py: change those, not this)
 json = json or require("dkjson")
-PACKAGED = json.decode([==[[{"id": "home", "name": "Home", "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.", "tiles": [{"name": "TV", "do": "go:tv"}, {"name": "Radio", "do": "go:radio"}, {"name": "Talk", "do": "go:talk"}, {"name": "Fan", "do": "go:fan"}, {"name": "Photo frame", "do": "go:frame"}, {}, {}, {}, {"name": "What's the time?", "do": "", "script": "Speak(os.date('It is %H:%M'))", "style": {"bg": "#1D4ED8"}}, {}, {}, {}, {}, {}, {}, {"name": "Settings", "do": "go:settings"}]}, {"id": "tv", "name": "TV", "about": "A smart TV: the channel numbers are UK Freeview's. Change them to suit.", "tiles": [{"name": "TV on / off", "do": "tv:power", "style": {"bg": "#7F1D1D"}}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "BBC One", "do": "tv:digits:1"}, {"name": "BBC Two", "do": "tv:digits:2"}, {"name": "Mute", "do": "tv:mute"}, {}, {}, {}, {}, {"name": "Film 4", "do": "tv:digits:14"}, {"name": "Channel 5", "do": "tv:digits:5"}, {"name": "Channel 4", "do": "tv:digits:4"}, {"name": "ITV", "do": "tv:digits:3"}]}, {"id": "radio", "name": "Radio", "about": "The TV's own radio channels (UK Freeview numbers).", "tiles": [{"name": "BBC Radio 2", "do": "tv:digits:702"}, {"name": "BBC Radio 4", "do": "tv:digits:704"}, {"name": "Classic FM", "do": "tv:digits:731"}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "Radio off", "do": "tv:power"}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "talk", "name": "Talk", "about": "Things to say aloud to whoever is in the room.", "tiles": [{"name": "Yes", "do": "say:Yes", "style": {"bg": "#15803D"}}, {"name": "No", "do": "say:No"}, {"name": "Thank you", "do": "say:Thank you"}, {"name": "Please help me", "do": "say:Please help me", "style": {"bg": "#B91C1C"}}, {"name": "I'm thirsty", "do": "say:I'm thirsty"}, {"name": "I'm hungry", "do": "say:I'm hungry"}, {"name": "I'm in pain", "do": "say:I'm in pain", "style": {"bg": "#B91C1C"}}, {"name": "I need the toilet", "do": "say:I need the toilet"}, {"name": "I'm too hot", "do": "say:I'm too hot"}, {"name": "I'm too cold", "do": "say:I'm too cold"}, {"name": "Please move me", "do": "say:Please move me"}, {"name": "I'm tired", "do": "say:I'm tired"}, {"name": "Please wait", "do": "say:Please wait"}, {"name": "Come back later", "do": "say:Come back later"}, {"name": "I don't understand", "do": "say:I don't understand"}, {"name": "I'm fine", "do": "say:I'm fine"}]}, {"id": "fan", "name": "Fan", "about": "Waiting for smart plugs.", "tiles": [{"name": "Fan on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "frame", "name": "Photo frame", "about": "Waiting for its recipe.", "tiles": [{"name": "Frame on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "settings", "name": "Settings", "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. (Switch off every way of pressing and it takes the cog to get back.)", "tiles": [{"name": "Say the names", "do": "set:voice"}, {"name": "Sound switch", "do": "set:sound"}, {"name": "Head pointer", "do": "set:head"}, {"name": "Centre the head pointer", "do": "set:head:centre"}, {"name": "Highlight faster", "do": "set:step:faster"}, {"name": "Highlight slower", "do": "set:step:slower"}, {"name": "Set up the head pointer", "do": "go:head"}, {"name": "Help", "do": "open:help"}, {"name": "Highlight steps", "do": "set:scan"}, {"name": "Touch anywhere", "do": "set:touch"}, {"name": "Touch a tile", "do": "set:direct"}, {"name": "Change the tiles", "do": "open:tiles"}, {"name": "The TV, and the rest", "do": "open:setup"}, {"name": "Sound needed, less", "do": "set:level:less"}, {"name": "Sound needed, more", "do": "set:level:more"}, {}]}, {"id": "head", "name": "Head pointer", "about": "Setting the head pointer up, as tiles: each shows how it now stands.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Head pointer", "do": "set:head"}, {"name": "Chooses by", "do": "set:head:how"}, {"name": "Centre it", "do": "set:head:centre"}, {"name": "Side to side faster", "do": "set:head:x:faster"}, {"name": "Side to side slower", "do": "set:head:x:slower"}, {"name": "Up and down faster", "do": "set:head:y:faster"}, {"name": "Up and down slower", "do": "set:head:y:slower"}, {}, {"name": "Rest on a tile, shorter", "do": "set:head:rest:shorter"}, {"name": "Rest on a tile, longer", "do": "set:head:rest:longer"}, {"name": "Snap from nearer", "do": "set:head:reach:less"}, {"name": "Snap from further", "do": "set:head:reach:more"}, {"name": "Pull in less", "do": "set:head:pull:less"}, {"name": "Pull in more", "do": "set:head:pull:more"}, {}, {}]}]]==])
+PACKAGED = json.decode([==[[{"id": "home", "name": "Home", "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.", "tiles": [{"name": "TV", "do": "go:tv"}, {"name": "Radio", "do": "go:radio"}, {"name": "Talk", "do": "go:talk"}, {"name": "Fan", "do": "go:fan"}, {"name": "Photo frame", "do": "go:frame"}, {}, {}, {}, {"name": "What's the time?", "do": "", "script": "Speak(os.date('It is %H:%M'))", "style": {"bg": "#1D4ED8"}}, {}, {}, {}, {}, {}, {}, {"name": "Settings", "do": "go:settings"}]}, {"id": "tv", "name": "TV", "about": "A smart TV: the channel numbers are UK Freeview's. Change them to suit.", "tiles": [{"name": "TV on / off", "do": "tv:power", "style": {"bg": "#7F1D1D"}}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "BBC One", "do": "tv:digits:1"}, {"name": "BBC Two", "do": "tv:digits:2"}, {"name": "Mute", "do": "tv:mute"}, {}, {}, {}, {}, {"name": "Film 4", "do": "tv:digits:14"}, {"name": "Channel 5", "do": "tv:digits:5"}, {"name": "Channel 4", "do": "tv:digits:4"}, {"name": "ITV", "do": "tv:digits:3"}]}, {"id": "radio", "name": "Radio", "about": "The TV's own radio channels (UK Freeview numbers).", "tiles": [{"name": "BBC Radio 2", "do": "tv:digits:702"}, {"name": "BBC Radio 4", "do": "tv:digits:704"}, {"name": "Classic FM", "do": "tv:digits:731"}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "Radio off", "do": "tv:power"}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "talk", "name": "Talk", "about": "Things to say aloud to whoever is in the room.", "tiles": [{"name": "Yes", "do": "say:Yes", "style": {"bg": "#15803D"}}, {"name": "No", "do": "say:No"}, {"name": "Thank you", "do": "say:Thank you"}, {"name": "Please help me", "do": "say:Please help me", "style": {"bg": "#B91C1C"}}, {"name": "I'm thirsty", "do": "say:I'm thirsty"}, {"name": "I'm hungry", "do": "say:I'm hungry"}, {"name": "I'm in pain", "do": "say:I'm in pain", "style": {"bg": "#B91C1C"}}, {"name": "I need the toilet", "do": "say:I need the toilet"}, {"name": "I'm too hot", "do": "say:I'm too hot"}, {"name": "I'm too cold", "do": "say:I'm too cold"}, {"name": "Please move me", "do": "say:Please move me"}, {"name": "I'm tired", "do": "say:I'm tired"}, {"name": "Please wait", "do": "say:Please wait"}, {"name": "Come back later", "do": "say:Come back later"}, {"name": "I don't understand", "do": "say:I don't understand"}, {"name": "I'm fine", "do": "say:I'm fine"}]}, {"id": "fan", "name": "Fan", "about": "A fan on a smart plug: name the plug Fan in the Tapo app.", "tiles": [{"name": "Fan on / off", "do": "plug:fan:toggle"}, {"name": "Fan on", "do": "plug:fan:on"}, {"name": "Fan off", "do": "plug:fan:off"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "frame", "name": "Photo frame", "about": "Waiting for its recipe.", "tiles": [{"name": "Frame on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "settings", "name": "Settings", "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. (Switch off every way of pressing and it takes the cog to get back.)", "tiles": [{"name": "Say the names", "do": "set:voice"}, {"name": "Sound switch", "do": "set:sound"}, {"name": "Head pointer", "do": "set:head"}, {"name": "Centre the head pointer", "do": "set:head:centre"}, {"name": "Highlight faster", "do": "set:step:faster"}, {"name": "Highlight slower", "do": "set:step:slower"}, {"name": "Set up the head pointer", "do": "go:head"}, {"name": "Help", "do": "open:help"}, {"name": "Highlight steps", "do": "set:scan"}, {"name": "Touch anywhere", "do": "set:touch"}, {"name": "Touch a tile", "do": "set:direct"}, {"name": "Change the tiles", "do": "open:tiles"}, {"name": "The TV, and the rest", "do": "open:setup"}, {"name": "Sound needed, less", "do": "set:level:less"}, {"name": "Sound needed, more", "do": "set:level:more"}, {"name": "Smart plugs", "do": "open:plugs"}]}, {"id": "head", "name": "Head pointer", "about": "Setting the head pointer up, as tiles: each shows how it now stands.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Head pointer", "do": "set:head"}, {"name": "Chooses by", "do": "set:head:how"}, {"name": "Centre it", "do": "set:head:centre"}, {"name": "Side to side faster", "do": "set:head:x:faster"}, {"name": "Side to side slower", "do": "set:head:x:slower"}, {"name": "Up and down faster", "do": "set:head:y:faster"}, {"name": "Up and down slower", "do": "set:head:y:slower"}, {}, {"name": "Rest on a tile, shorter", "do": "set:head:rest:shorter"}, {"name": "Rest on a tile, longer", "do": "set:head:rest:longer"}, {"name": "Snap from nearer", "do": "set:head:reach:less"}, {"name": "Snap from further", "do": "set:head:reach:more"}, {"name": "Pull in less", "do": "set:head:pull:less"}, {"name": "Pull in more", "do": "set:head:pull:more"}, {}, {}]}]]==])
 -- DEVICES:END
 json = require("dkjson")                               -- for reading what Find the TV found
 PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
@@ -1434,6 +1546,9 @@ function Settings()
   HEAD_PULL  = math.max(0, math.min(5, tonumber(Kept("head_pull", "3")) or 3))    -- and how hard the ring is drawn to the tile's middle, 0 to 5
   HEAD_PRESS = HEAD ~= "off" and HEAD_DWELL == 0                            -- then a press (a touch, a sound) chooses what the head points at
   if HEAD ~= "off" then DIRECT = true end              -- (what it points at is a tile, so tiles must answer)
+  TAPO_USER, TAPO_PASS = Kept("tapo_user", ""), Kept("tapo_pass", "")   -- the TP-Link account the smart plugs are set up on
+  PLUGS    = json.decode(Kept("plugs", ""))            -- the plugs found: { { name = "Fan", host = "192.168.1.60" }, ... }
+  if type(PLUGS) ~= "table" then PLUGS = {} end
   VOICE    = Kept("voice", "on") ~= "off"             -- say each tile as it lights
 end
 
@@ -1447,6 +1562,7 @@ LOOKS = {                                              -- background, writing
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
 TILES, Current = {}, nil
 Ears, FromSound, CogArmed, Trouble = false, false, false, ""
+PlugStep, PlugAgain = "", false                        -- the last plug step asked for; whether it has been tried twice
 NowTile, NowBoard = nil, nil                           -- the tile whose steps are being done, and the board it is on
 Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
 EditScript, EditLabel, EditStyle = nil, nil, nil        -- and its script, label and style
@@ -1466,6 +1582,7 @@ SETTINGS[#SETTINGS + 1] = "btnHelpS"
 HELP = { "lblHelp", "btnHelpBack" }
 for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
 HelpFrom = "settings"
+PLUGPAGE = { "lblPlugs", "lblPHow", "lblPUser", "txtPUser", "lblPPass", "txtPPass", "btnPFind", "lblPNote", "btnPBack" }
 HEADPAGE = { "lblHead", "btnHeadMode", "btnHeadHow", "btnHeadCentre", "lblHX", "btnHXless", "btnHXmore", "lblHY", "btnHYless", "btnHYmore", "lblHDwell", "btnHDless", "btnHDmore", "lblHReach", "btnHRless", "btnHRmore", "lblHPull", "btnHPless", "btnHPmore", "lblHeadNote", "btnHeadBack" }
 EDIT = { "btnHelpE", "btnColour", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
@@ -1476,6 +1593,7 @@ function Page(name)
   for _, control in ipairs(EDIT) do Vml("SetProperty", control, "IsVisible", name == "edit" and "true" or "false") end
   for _, control in ipairs(HELP) do Vml("SetProperty", control, "IsVisible", name == "help" and "true" or "false") end
   for _, control in ipairs(HEADPAGE) do Vml("SetProperty", control, "IsVisible", name == "head" and "true" or "false") end
+  for _, control in ipairs(PLUGPAGE) do Vml("SetProperty", control, "IsVisible", name == "plugs" and "true" or "false") end
   Shown = name
   if name == "main" then Show(Current) end             -- (which puts the blank places back to hidden)
 end
@@ -1627,6 +1745,14 @@ function Get(key) return Kept("my_" .. tostring(key), "") end
 function Put(key, value) Keep("my_" .. tostring(key), value) end
 function Refresh() if Shown == "main" then Show(Current) end end
 
+-- The plug someone means by a word: its name in the Tapo app (in any case), or its address. Nil if there's none.
+function PlugNamed(word)
+  word = word:lower():gsub("^%s+", ""):gsub("%s+$", "")
+  for _, plug in ipairs(PLUGS) do
+    if tostring(plug.name):lower() == word or plug.host == word then return plug end
+  end
+end
+
 -- What a tile does, as its steps: "tv:on; wait:3; tv:digits:702" is three, "tv:volume_down x5" is five.
 function Steps(ask)
   local out = {}
@@ -1662,6 +1788,16 @@ function DoStep(step)
     Show(dev)
     return 300
   end
+  local which, turn = step:match("^plug:(.+):(%a+)$")
+  if which then                                        -- a smart plug: on, off, or whichever it isn't
+    if TAPO_USER == "" then return trouble("No smart plugs yet: Settings, then Smart plugs") end
+    local plug = PlugNamed(which)
+    if not plug then return trouble("There's no plug called " .. which .. " (Settings, Smart plugs, Find the plugs)") end
+    if turn ~= "on" and turn ~= "off" and turn ~= "toggle" then return trouble("A plug goes on, off or toggle: " .. step) end
+    PlugStep, PlugAgain = step, false
+    Vml("TapoPlug", turn, plug.host, TAPO_USER, TAPO_PASS, "Plugged")
+    return 700
+  end
   local name = step:match("^run:(.+)$")
   if name then                                         -- a script: the tile's own (@), or one of its board's
     local src
@@ -1688,6 +1824,13 @@ function DoStep(step)
       Head(false)
       Editing = true
       BackToTiles()
+    elseif page == "plugs" then
+      Vml("WatchSound", "")
+      Head(false)
+      Vml("SetProperty", "txtPUser", "Text", TAPO_USER)
+      Vml("SetProperty", "txtPPass", "Text", TAPO_PASS)
+      ShowPlugs("")
+      Page("plugs")
     elseif page == "help" then
       HelpFrom = "main"
       Page("help")
@@ -1815,6 +1958,14 @@ function Head(on, mode)                                -- mode "point": the ring
   Vml("HeadMouse", "on")
 end
 
+-- The smart plugs page: what has been found, and anything to say about it.
+function ShowPlugs(say)
+  local names = {}
+  for _, plug in ipairs(PLUGS) do names[#names + 1] = tostring(plug.name) end
+  local have = #names == 0 and "No plugs found yet." or ("Plugs: " .. table.concat(names, ", ") .. ". A tile switches one with the step plug:" .. names[1]:lower() .. ":toggle (in the tile page: switch a smart plug).")
+  Vml("SetProperty", "lblPNote", "Text", say ~= "" and (say .. "  " .. have) or have)
+end
+
 -- The page for setting the head pointer up, as the settings now are.
 function ShowHead()
   Vml("SetProperty", "btnHeadMode", "Content", "Head pointer: " .. OnOff(HEAD ~= "off") .. "  (tap to switch " .. (HEAD == "off" and "on)" or "off)"))
@@ -1871,6 +2022,7 @@ KINDS = {                                              -- what the button says, 
   { "wait", "wait:", "How many seconds" },
   { "go to another board", "go:", "Which board: Home, TV, Talk... or a new name, to make one" },
   { "open an app on the TV", "tv:app:", "Which app: netflix, youtube, iplayer" },
+  { "switch a smart plug on or off", "plug:", "Which plug: its name in the Tapo app" },
   { "TV on (if it's off)", "tv:on" },
   { "TV off (if it's on)", "tv:off" },
   { "TV on / off", "tv:power" },
@@ -1898,6 +2050,9 @@ function Describe(step)
   elseif step:match("^go:") then local dev = Named(step:sub(4)); text = "go to " .. (dev and dev.name or step:sub(4))
   elseif step:match("^tv:digits:") then text = "TV channel " .. step:sub(11)
   elseif step:match("^tv:app:") then text = "open " .. step:sub(8) .. " on the TV"
+  elseif step:match("^plug:") then
+    local which, turn = step:match("^plug:(.+):(%a+)$")
+    text = which and ("switch the " .. which .. " plug" .. (turn == "toggle" and "" or (" " .. turn))) or step
   else for _, k in ipairs(KINDS) do if k[2] == step then text = k[1] end end end
   return text .. times
 end
@@ -1922,7 +2077,7 @@ local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
 function Valid(step)
   local body = step:match("^(.-)%s+x%d+$")
   if body and not step:match("^say:") then step = body end
-  if step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^open:%a+$") or step:match("^run:.+") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
+  if step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^open:%a+$") or step:match("^run:.+") or step:match("^plug:.+:%a+$") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
   if step:match("^wait:") then return tonumber(step:sub(6)) ~= nil end
   local key = step:match("^tv:(.+)$")
   return key ~= nil and (key == "on" or key == "off" or KEYS[key] ~= nil)
@@ -1958,6 +2113,7 @@ function Pending()
   if value == "" then return nil, "Fill in the box: " .. k[3]:lower() end
   if Kind == 1 and not value:match("^%d+$") then return nil, "The channel's number, in digits: 1, 14, 702..." end
   if Kind == 3 and not tonumber(value) then return nil, "How many seconds, as a number: 2, 3.5..." end
+  if k[2] == "plug:" then return "plug:" .. (value:gsub("[;:]", " ")) .. ":toggle" end
   if Kind == 4 then
     local dev = Named(value)
     if not dev then                                    -- a name there's no board for yet makes one
@@ -1995,7 +2151,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.30" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.31" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -2547,4 +2703,71 @@ EditStyle = EditStyle or {}
 EditStyle.bg = colour[2]
 if not next(EditStyle) then EditStyle = nil end
 ShowEdit()
+LUA
+
+@Script PlugsFind
+Interpreter=lua
+<<LUA
+-- Find the plugs: keep the account, and ask the phone to look for its devices on this network.
+local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+local user, pass = trim(Vml("GetProperty", "txtPUser", "Text")), Vml("GetProperty", "txtPPass", "Text") or ""
+if user == "" or pass == "" then return ShowPlugs("Fill in the email and the password first.") end
+Keep("tapo_user", user)
+Keep("tapo_pass", pass)
+Settings()
+Vml("SetProperty", "lblPNote", "Text", "Looking for plugs on this Wi-Fi (up to half a minute)...")
+Vml("TapoPlug", "find", "", user, pass, "PlugsFound")
+LUA
+
+@Script PlugsFound
+Interpreter=lua
+<<LUA
+-- What the search for plugs found (asked for from the plugs page, or because one had moved).
+local found = json.decode(args[1] or "")
+if type(found) == "table" then
+  local plugs = {}
+  for _, plug in ipairs(found) do
+    if type(plug) == "table" and plug.host then plugs[#plugs + 1] = { name = plug.name ~= "" and plug.name or plug.host, host = plug.host } end
+  end
+  if #plugs > 0 or Shown == "plugs" then Keep("plugs", json.encode(plugs)) end
+  Settings()
+end
+if Shown == "plugs" then
+  if type(found) ~= "table" then return ShowPlugs((args[2] or "") ~= "" and args[2] or "Couldn't look for plugs.") end
+  return ShowPlugs(#found == 0 and "None answered. Are they on this Wi-Fi, and is Third-Party Compatibility on in the Tapo app?" or (#found .. " found."))
+end
+if PlugAgain and PlugStep ~= "" then                    -- a plug had moved: ask again, now it has been looked for
+  local which, turn = PlugStep:match("^plug:(.+):(%a+)$")
+  local plug = which and PlugNamed(which)
+  if plug then return Vml("TapoPlug", turn, plug.host, TAPO_USER, TAPO_PASS, "Plugged") end
+  Trouble = "The plug couldn't be reached. Is it plugged in?"
+  Foot()
+end
+LUA
+
+@Script Plugged
+Interpreter=lua
+<<LUA
+-- What came of asking a plug. One that can't be reached may only have a new address: look once, and ask again.
+if args[1] == "on" or args[1] == "off" then
+  Trouble = ""
+elseif args[2] == "not yours" then
+  Trouble = "The plug doesn't know that TP-Link account (Settings, Smart plugs)"
+elseif not PlugAgain and PlugStep ~= "" then
+  PlugAgain = true
+  return Vml("TapoPlug", "find", "", TAPO_USER, TAPO_PASS, "PlugsFound")
+else
+  Trouble = (args[2] or "") ~= "" and args[2] or "The plug couldn't be reached."
+end
+Foot()
+LUA
+
+@Script PlugsBack
+Interpreter=lua
+<<LUA
+-- Back from the plugs page to the tiles.
+Page("main")
+Listen()
+Head(true)
+Rest()
 LUA

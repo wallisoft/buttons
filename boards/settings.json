@@ -63,6 +63,9 @@
    "name": "Sound needed, more",
    "do": "set:level:more"
   },
-  {}
+  {
+   "name": "Smart plugs",
+   "do": "open:plugs"
+  }
  ]
 }
