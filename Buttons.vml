@@ -41,7 +41,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.31
+Version=0.32
 Icon=buttons.png
 Width=360
 Height=640
@@ -1464,8 +1464,12 @@ function LoadDevices()
     end
   end
   DEVICES = {}
+  local fresh = Kept("boards_for", "") == VERSION
   for _, id in ipairs(order) do
     local kept = json.decode(Kept("dev_" .. id, ""))
+    -- A fetched copy of a board that comes with Buttons is only as new as the app that fetched it:
+    -- after an update the app's own copy is the newer one, unless the board was changed on this phone.
+    if came[id] and not fresh and Kept("mine_" .. id, "") ~= "1" then kept = nil end
     local dev = type(kept) == "table" and kept or came[id]
     if dev then dev.id = id; DEVICES[#DEVICES + 1] = Tidy(dev) end
   end
@@ -2151,7 +2155,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.31" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.32" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -2534,6 +2538,7 @@ if type(had) == "table" then
   for _, id in ipairs(had) do if type(id) == "string" and not seen[id] then ids[#ids + 1] = id; seen[id] = true end end
 end
 Keep("devs", json.encode(ids))
+Keep("boards_for", VERSION)
 local showing = Current.id
 LoadDevices()
 Current = Device(showing)
