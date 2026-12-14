@@ -35,7 +35,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.20
+Version=0.21
 Icon=buttons.png
 Width=360
 Height=640
@@ -1806,7 +1806,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.20" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.21" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -2060,7 +2060,7 @@ end
 for _, set in ipairs(sets) do if set.kind == "samsung" then other = set end end
 if not pick then
   if other then return Note("Found a Samsung TV at " .. other.host .. ", but Buttons can't drive those from the phone yet.") end
-  return Note("No TV answered. Is it on, and on the same Wi-Fi as this phone? (A TV in standby often isn't.)")
+  return Note("No TV answered. Is it on, and on the same Wi-Fi as this phone (or on this phone's hotspot)?")
 end
 Keep("tv_kind", pick.kind)
 Keep("tv_host", pick.host)
