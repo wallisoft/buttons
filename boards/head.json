@@ -1,66 +1,67 @@
 {
- "id": "head",
- "name": "Head pointer",
- "about": "Setting the head pointer up, as tiles: each shows how it now stands.",
- "bar": {
-  "name": "Settings",
-  "do": "go:settings"
- },
- "tiles": [
-  {
-   "name": "Head pointer",
-   "do": "set:head"
+  "id": "head",
+  "name": "Head pointer",
+  "about": "Setting the head pointer up, as tiles: each shows how it now stands.",
+  "bar": {
+    "name": "Settings",
+    "do": "go:settings"
   },
-  {
-   "name": "Chooses by",
-   "do": "set:head:how"
-  },
-  {
-   "name": "Centre it",
-   "do": "set:head:centre"
-  },
-  {
-   "name": "Side to side faster",
-   "do": "set:head:x:faster"
-  },
-  {
-   "name": "Side to side slower",
-   "do": "set:head:x:slower"
-  },
-  {
-   "name": "Up and down faster",
-   "do": "set:head:y:faster"
-  },
-  {
-   "name": "Up and down slower",
-   "do": "set:head:y:slower"
-  },
-  {},
-  {
-   "name": "Rest on a tile, shorter",
-   "do": "set:head:rest:shorter"
-  },
-  {
-   "name": "Rest on a tile, longer",
-   "do": "set:head:rest:longer"
-  },
-  {
-   "name": "Snap from nearer",
-   "do": "set:head:reach:less"
-  },
-  {
-   "name": "Snap from further",
-   "do": "set:head:reach:more"
-  },
-  {
-   "name": "Pull in less",
-   "do": "set:head:pull:less"
-  },
-  {
-   "name": "Pull in more",
-   "do": "set:head:pull:more"
-  },
-  {},
-  {}
- ]
+  "tiles": [
+    {
+      "name": "Head pointer",
+      "do": "set:head"
+    },
+    {
+      "name": "Chooses by",
+      "do": "set:head:how"
+    },
+    {
+      "name": "Centre it",
+      "do": "set:head:centre"
+    },
+    {
+      "name": "Side to side faster",
+      "do": "set:head:x:faster"
+    },
+    {
+      "name": "Side to side slower",
+      "do": "set:head:x:slower"
+    },
+    {
+      "name": "Up and down faster",
+      "do": "set:head:y:faster"
+    },
+    {
+      "name": "Up and down slower",
+      "do": "set:head:y:slower"
+    },
+    {},
+    {
+      "name": "Rest on a tile, shorter",
+      "do": "set:head:rest:shorter"
+    },
+    {
+      "name": "Rest on a tile, longer",
+      "do": "set:head:rest:longer"
+    },
+    {
+      "name": "Snap from nearer",
+      "do": "set:head:reach:less"
+    },
+    {
+      "name": "Snap from further",
+      "do": "set:head:reach:more"
+    },
+    {
+      "name": "Pull in less",
+      "do": "set:head:pull:less"
+    },
+    {
+      "name": "Pull in more",
+      "do": "set:head:pull:more"
+    },
+    {},
+    {}
+  ],
+  "helper": true
 }

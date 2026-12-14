@@ -17,7 +17,8 @@ sixteen places, filling the left column downwards and then the right. What a til
     go:talk           show another board's tiles
     set:voice         change a setting (set:sound, set:head, set:scan, set:touch, set:direct swap on and off;
                       set:step:faster, set:head:x:faster, set:head:rest:longer... move one along)
-    open:setup        one of the pages behind the cog (open:head, open:tiles, open:help)
+    open:tiles        one of the pages that need a keyboard, or are for reading (open:plugs, open:help)
+    tv:find  tv:pair  tv:code:7  tiles:fetch     setting up: find the TV, pair with it, fetch the latest boards
     run:name          run one of the board's scripts (see below)
     ""                nothing yet (the tile shows, greyed)
 
@@ -36,6 +37,11 @@ highlight) and "scripts": {"name": "Lua..."}, which its tiles run with the step 
 does steps, Speak(text) says something, Go("talk") shows a board, Get(key) and Put(key, value) keep things, and
 Refresh() shows the tiles again. A script can do anything the app can, so boards are only fetched from this
 repository, where what goes in is read first.
+
+A tile can be "always": true (a touch on it does it, whichever ways of pressing are switched on) and
+"twice": true (a touch has to be followed by another, so a stray one does nothing). The cog is such a tile: a board's
+"corner", which is Home's unless the board has its own. A board with "helper": true is one for setting up: after the
+cog, touching a tile there does it (Helper() in a script switches that on; leaving for any other board ends it).
 
 The bar along the top of a board is a tile too: "bar": {"name": "Home", "do": "go:home"} is what a board gets if
 its file doesn't say otherwise (and the home board's bar does nothing).

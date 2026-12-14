@@ -1,7 +1,7 @@
 # ============================================================================
 # Buttons: one big button to run the telly.
 #
-#   Three ways to press, each switched on or off in Settings (the cog):
+#   Three ways to press, each switched on or off on the Settings board (the cog goes there):
 #     - touch anywhere: the whole screen is the button;
 #     - a sound: a grunt or a call that stands out from the room;
 #     - touch a tile: like an ordinary remote, for someone who can aim.
@@ -41,7 +41,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.32
+Version=0.33
 Icon=buttons.png
 Width=360
 Height=640
@@ -80,7 +80,7 @@ CornerRadius=10
 Background=#111827
 Foreground=#9CA3AF
 Content=⚙
-OnClick=Cog
+OnClick=Press
 
 @Button t2
 Parent=c
@@ -331,252 +331,7 @@ TextAlignment=Center
 Foreground=#6B7280
 Text=Buttons
 
-# --- Settings: eight rows that say what they are set to, a box for the TV's code, and Done -------------------
-
-@TextBlock lblSet
-Parent=c
-Canvas.Left=12
-Canvas.Top=12
-Width=336
-Height=30
-FontSize=22
-FontWeight=Bold
-Foreground=#FFFFFF
-Text=Settings
-IsVisible=false
-
-@Button s1
-Parent=c
-Canvas.Left=6
-Canvas.Top=46
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s2
-Parent=c
-Canvas.Left=6
-Canvas.Top=81
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s3
-Parent=c
-Canvas.Left=6
-Canvas.Top=116
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s4
-Parent=c
-Canvas.Left=6
-Canvas.Top=151
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s5
-Parent=c
-Canvas.Left=6
-Canvas.Top=186
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s6
-Parent=c
-Canvas.Left=6
-Canvas.Top=221
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s7
-Parent=c
-Canvas.Left=6
-Canvas.Top=256
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s8
-Parent=c
-Canvas.Left=6
-Canvas.Top=291
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s9
-Parent=c
-Canvas.Left=6
-Canvas.Top=326
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s10
-Parent=c
-Canvas.Left=6
-Canvas.Top=361
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s11
-Parent=c
-Canvas.Left=6
-Canvas.Top=396
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@Button s12
-Parent=c
-Canvas.Left=6
-Canvas.Top=431
-Width=348
-Height=32
-FontSize=14
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=Set
-
-@TextBlock lblNote
-Parent=c
-Canvas.Left=12
-Canvas.Top=468
-Width=336
-Height=28
-FontSize=12
-TextWrapping=Wrap
-Foreground=#FACC15
-Text=
-IsVisible=false
-
-@TextBlock lblCode
-Parent=c
-Canvas.Left=12
-Canvas.Top=498
-Width=336
-Height=18
-FontSize=12
-Foreground=#9CA3AF
-Text=The code on the TV's screen, when pairing
-IsVisible=false
-
-@TextBox txtCode
-Parent=c
-Canvas.Left=6
-Canvas.Top=516
-Width=190
-Height=40
-FontSize=18
-Text=
-IsVisible=false
-
 # right beside the box, so it is still in sight with the keyboard up
-@Button btnSend
-Parent=c
-Canvas.Left=202
-Canvas.Top=516
-Width=152
-Height=40
-FontSize=15
-FontWeight=Bold
-CornerRadius=10
-Background=#FACC15
-Foreground=#111827
-Content=Send code
-IsVisible=false
-OnClick=SendCode
-
-@Button btnDone
-Parent=c
-Canvas.Left=6
-Canvas.Top=578
-Width=348
-Height=52
-FontSize=18
-FontWeight=Bold
-CornerRadius=10
-Background=#22C55E
-Foreground=#111827
-Content=Done
-IsVisible=false
-OnClick=Done
-
 # --- changing a tile: what it says, what it does -----------------------------------------------------------
 
 @TextBlock lblEdit
@@ -747,15 +502,29 @@ OnClick=ResetDevice
 Parent=c
 Canvas.Left=6
 Canvas.Top=518
-Width=348
+Width=170
 Height=44
-FontSize=15
+FontSize=14
 CornerRadius=10
 Background=#1F2937
 Foreground=#FFFFFF
 Content=Colour
 IsVisible=false
 OnClick=EditColour
+
+@Button btnAlways
+Parent=c
+Canvas.Left=182
+Canvas.Top=518
+Width=172
+Height=44
+FontSize=14
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Always touchable: off
+IsVisible=false
+OnClick=EditAlways
 
 @Button btnBack
 Parent=c
@@ -957,21 +726,6 @@ Content=Back
 IsVisible=false
 OnClick=HelpBack
 
-@Button btnHelpS
-Parent=c
-Canvas.Left=308
-Canvas.Top=8
-Width=46
-Height=34
-FontSize=18
-FontWeight=Bold
-CornerRadius=10
-Background=#111827
-Foreground=#9CA3AF
-Content=?
-IsVisible=false
-OnClick=Help
-
 @Button btnHelpE
 Parent=c
 Canvas.Left=308
@@ -986,286 +740,6 @@ Foreground=#9CA3AF
 Content=?
 IsVisible=false
 OnClick=Help
-
-# --- setting up the head pointer: how it chooses, its centre, how far the head has to move, how long to rest -----
-
-@TextBlock lblHead
-Parent=c
-Canvas.Left=12
-Canvas.Top=12
-Width=336
-Height=30
-FontSize=20
-FontWeight=Bold
-Foreground=#FFFFFF
-Text=Head pointer
-IsVisible=false
-
-@Button btnHeadMode
-Parent=c
-Canvas.Left=6
-Canvas.Top=44
-Width=348
-Height=38
-FontSize=15
-FontWeight=Bold
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=HeadMode
-
-@Button btnHeadHow
-Parent=c
-Canvas.Left=6
-Canvas.Top=86
-Width=348
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=
-IsVisible=false
-OnClick=HeadHow
-
-@Button btnHeadCentre
-Parent=c
-Canvas.Left=6
-Canvas.Top=128
-Width=348
-Height=44
-FontSize=14
-FontWeight=Bold
-CornerRadius=10
-Background=#FACC15
-Foreground=#111827
-Content=Recentre: face the middle of the screen, then tap
-IsVisible=false
-OnClick=HeadCentre
-
-@TextBlock lblHX
-Parent=c
-Canvas.Left=12
-Canvas.Top=178
-Width=336
-Height=18
-FontSize=14
-Foreground=#E5E7EB
-Text=
-IsVisible=false
-
-@Button btnHXless
-Parent=c
-Canvas.Left=6
-Canvas.Top=198
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Slower
-IsVisible=false
-OnClick=HeadAdjust
-
-@Button btnHXmore
-Parent=c
-Canvas.Left=184
-Canvas.Top=198
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Faster
-IsVisible=false
-OnClick=HeadAdjust
-
-@TextBlock lblHY
-Parent=c
-Canvas.Left=12
-Canvas.Top=238
-Width=336
-Height=18
-FontSize=14
-Foreground=#E5E7EB
-Text=
-IsVisible=false
-
-@Button btnHYless
-Parent=c
-Canvas.Left=6
-Canvas.Top=258
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Slower
-IsVisible=false
-OnClick=HeadAdjust
-
-@Button btnHYmore
-Parent=c
-Canvas.Left=184
-Canvas.Top=258
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Faster
-IsVisible=false
-OnClick=HeadAdjust
-
-@TextBlock lblHDwell
-Parent=c
-Canvas.Left=12
-Canvas.Top=298
-Width=336
-Height=18
-FontSize=14
-Foreground=#E5E7EB
-Text=
-IsVisible=false
-
-@Button btnHDless
-Parent=c
-Canvas.Left=6
-Canvas.Top=318
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Shorter
-IsVisible=false
-OnClick=HeadAdjust
-
-@Button btnHDmore
-Parent=c
-Canvas.Left=184
-Canvas.Top=318
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Longer
-IsVisible=false
-OnClick=HeadAdjust
-
-@TextBlock lblHReach
-Parent=c
-Canvas.Left=12
-Canvas.Top=358
-Width=336
-Height=18
-FontSize=14
-Foreground=#E5E7EB
-Text=
-IsVisible=false
-
-@Button btnHRless
-Parent=c
-Canvas.Left=6
-Canvas.Top=378
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Less
-IsVisible=false
-OnClick=HeadAdjust
-
-@Button btnHRmore
-Parent=c
-Canvas.Left=184
-Canvas.Top=378
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=More
-IsVisible=false
-OnClick=HeadAdjust
-
-@TextBlock lblHPull
-Parent=c
-Canvas.Left=12
-Canvas.Top=418
-Width=336
-Height=18
-FontSize=14
-Foreground=#E5E7EB
-Text=
-IsVisible=false
-
-@Button btnHPless
-Parent=c
-Canvas.Left=6
-Canvas.Top=438
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Less
-IsVisible=false
-OnClick=HeadAdjust
-
-@Button btnHPmore
-Parent=c
-Canvas.Left=184
-Canvas.Top=438
-Width=170
-Height=38
-FontSize=15
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=More
-IsVisible=false
-OnClick=HeadAdjust
-
-@TextBlock lblHeadNote
-Parent=c
-Canvas.Left=12
-Canvas.Top=482
-Width=336
-Height=92
-FontSize=12
-TextWrapping=Wrap
-Foreground=#9CA3AF
-Text=
-IsVisible=false
-
-@Button btnHeadBack
-Parent=c
-Canvas.Left=6
-Canvas.Top=578
-Width=348
-Height=52
-FontSize=18
-FontWeight=Bold
-CornerRadius=10
-Background=#1F2937
-Foreground=#FFFFFF
-Content=Back
-IsVisible=false
-OnClick=HeadBack
 
 # --- smart plugs: the account they belong to, and finding them ---------------------------------------------------
 
@@ -1400,11 +874,12 @@ Interpreter=lua
 --   set:voice, set:sound, set:head    a setting, on to off or off to on (the tile shows which)
 --   set:scan, set:touch, set:direct   the ways of pressing, on or off
 --   set:step:faster, set:step:slower, set:head:centre
---   open:setup, open:head, open:tiles, open:help    the pages behind the cog
+--   open:tiles, open:plugs, open:help    the pages that need a keyboard
+--   tv:find, tv:pair, tv:code:7, tiles:fetch    setting up: find the TV, pair with it, fetch the latest boards
 -- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
 -- DEVICES:BEGIN (made from boards/*.json by tools/boards.py: change those, not this)
 json = json or require("dkjson")
-PACKAGED = json.decode([==[[{"id": "home", "name": "Home", "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.", "tiles": [{"name": "TV", "do": "go:tv"}, {"name": "Radio", "do": "go:radio"}, {"name": "Talk", "do": "go:talk"}, {"name": "Fan", "do": "go:fan"}, {"name": "Photo frame", "do": "go:frame"}, {}, {}, {}, {"name": "What's the time?", "do": "", "script": "Speak(os.date('It is %H:%M'))", "style": {"bg": "#1D4ED8"}}, {}, {}, {}, {}, {}, {}, {"name": "Settings", "do": "go:settings"}]}, {"id": "tv", "name": "TV", "about": "A smart TV: the channel numbers are UK Freeview's. Change them to suit.", "tiles": [{"name": "TV on / off", "do": "tv:power", "style": {"bg": "#7F1D1D"}}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "BBC One", "do": "tv:digits:1"}, {"name": "BBC Two", "do": "tv:digits:2"}, {"name": "Mute", "do": "tv:mute"}, {}, {}, {}, {}, {"name": "Film 4", "do": "tv:digits:14"}, {"name": "Channel 5", "do": "tv:digits:5"}, {"name": "Channel 4", "do": "tv:digits:4"}, {"name": "ITV", "do": "tv:digits:3"}]}, {"id": "radio", "name": "Radio", "about": "The TV's own radio channels (UK Freeview numbers).", "tiles": [{"name": "BBC Radio 2", "do": "tv:digits:702"}, {"name": "BBC Radio 4", "do": "tv:digits:704"}, {"name": "Classic FM", "do": "tv:digits:731"}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "Radio off", "do": "tv:power"}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "talk", "name": "Talk", "about": "Things to say aloud to whoever is in the room.", "tiles": [{"name": "Yes", "do": "say:Yes", "style": {"bg": "#15803D"}}, {"name": "No", "do": "say:No"}, {"name": "Thank you", "do": "say:Thank you"}, {"name": "Please help me", "do": "say:Please help me", "style": {"bg": "#B91C1C"}}, {"name": "I'm thirsty", "do": "say:I'm thirsty"}, {"name": "I'm hungry", "do": "say:I'm hungry"}, {"name": "I'm in pain", "do": "say:I'm in pain", "style": {"bg": "#B91C1C"}}, {"name": "I need the toilet", "do": "say:I need the toilet"}, {"name": "I'm too hot", "do": "say:I'm too hot"}, {"name": "I'm too cold", "do": "say:I'm too cold"}, {"name": "Please move me", "do": "say:Please move me"}, {"name": "I'm tired", "do": "say:I'm tired"}, {"name": "Please wait", "do": "say:Please wait"}, {"name": "Come back later", "do": "say:Come back later"}, {"name": "I don't understand", "do": "say:I don't understand"}, {"name": "I'm fine", "do": "say:I'm fine"}]}, {"id": "fan", "name": "Fan", "about": "A fan on a smart plug: name the plug Fan in the Tapo app.", "tiles": [{"name": "Fan on / off", "do": "plug:fan:toggle"}, {"name": "Fan on", "do": "plug:fan:on"}, {"name": "Fan off", "do": "plug:fan:off"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "frame", "name": "Photo frame", "about": "Waiting for its recipe.", "tiles": [{"name": "Frame on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "settings", "name": "Settings", "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. (Switch off every way of pressing and it takes the cog to get back.)", "tiles": [{"name": "Say the names", "do": "set:voice"}, {"name": "Sound switch", "do": "set:sound"}, {"name": "Head pointer", "do": "set:head"}, {"name": "Centre the head pointer", "do": "set:head:centre"}, {"name": "Highlight faster", "do": "set:step:faster"}, {"name": "Highlight slower", "do": "set:step:slower"}, {"name": "Set up the head pointer", "do": "go:head"}, {"name": "Help", "do": "open:help"}, {"name": "Highlight steps", "do": "set:scan"}, {"name": "Touch anywhere", "do": "set:touch"}, {"name": "Touch a tile", "do": "set:direct"}, {"name": "Change the tiles", "do": "open:tiles"}, {"name": "The TV, and the rest", "do": "open:setup"}, {"name": "Sound needed, less", "do": "set:level:less"}, {"name": "Sound needed, more", "do": "set:level:more"}, {"name": "Smart plugs", "do": "open:plugs"}]}, {"id": "head", "name": "Head pointer", "about": "Setting the head pointer up, as tiles: each shows how it now stands.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Head pointer", "do": "set:head"}, {"name": "Chooses by", "do": "set:head:how"}, {"name": "Centre it", "do": "set:head:centre"}, {"name": "Side to side faster", "do": "set:head:x:faster"}, {"name": "Side to side slower", "do": "set:head:x:slower"}, {"name": "Up and down faster", "do": "set:head:y:faster"}, {"name": "Up and down slower", "do": "set:head:y:slower"}, {}, {"name": "Rest on a tile, shorter", "do": "set:head:rest:shorter"}, {"name": "Rest on a tile, longer", "do": "set:head:rest:longer"}, {"name": "Snap from nearer", "do": "set:head:reach:less"}, {"name": "Snap from further", "do": "set:head:reach:more"}, {"name": "Pull in less", "do": "set:head:pull:less"}, {"name": "Pull in more", "do": "set:head:pull:more"}, {}, {}]}]]==])
+PACKAGED = json.decode([==[[{"id": "home", "name": "Home", "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.", "tiles": [{"name": "TV", "do": "go:tv"}, {"name": "Radio", "do": "go:radio"}, {"name": "Talk", "do": "go:talk"}, {"name": "Fan", "do": "go:fan"}, {"name": "Photo frame", "do": "go:frame"}, {}, {}, {}, {"name": "What's the time?", "do": "", "script": "Speak(os.date('It is %H:%M'))", "style": {"bg": "#1D4ED8"}}, {}, {}, {}, {}, {}, {}, {"name": "Settings", "do": "go:settings"}], "corner": {"name": "⚙", "do": "", "script": "Go('settings'); Helper()", "always": true, "twice": true, "style": {"bg": "#111827", "fg": "#9CA3AF"}}}, {"id": "tv", "name": "TV", "about": "A smart TV: the channel numbers are UK Freeview's. Change them to suit.", "tiles": [{"name": "TV on / off", "do": "tv:power", "style": {"bg": "#7F1D1D"}}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "BBC One", "do": "tv:digits:1"}, {"name": "BBC Two", "do": "tv:digits:2"}, {"name": "Mute", "do": "tv:mute"}, {}, {}, {}, {}, {"name": "Film 4", "do": "tv:digits:14"}, {"name": "Channel 5", "do": "tv:digits:5"}, {"name": "Channel 4", "do": "tv:digits:4"}, {"name": "ITV", "do": "tv:digits:3"}]}, {"id": "radio", "name": "Radio", "about": "The TV's own radio channels (UK Freeview numbers).", "tiles": [{"name": "BBC Radio 2", "do": "tv:digits:702"}, {"name": "BBC Radio 4", "do": "tv:digits:704"}, {"name": "Classic FM", "do": "tv:digits:731"}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "Radio off", "do": "tv:power"}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "talk", "name": "Talk", "about": "Things to say aloud to whoever is in the room.", "tiles": [{"name": "Yes", "do": "say:Yes", "style": {"bg": "#15803D"}}, {"name": "No", "do": "say:No"}, {"name": "Thank you", "do": "say:Thank you"}, {"name": "Please help me", "do": "say:Please help me", "style": {"bg": "#B91C1C"}}, {"name": "I'm thirsty", "do": "say:I'm thirsty"}, {"name": "I'm hungry", "do": "say:I'm hungry"}, {"name": "I'm in pain", "do": "say:I'm in pain", "style": {"bg": "#B91C1C"}}, {"name": "I need the toilet", "do": "say:I need the toilet"}, {"name": "I'm too hot", "do": "say:I'm too hot"}, {"name": "I'm too cold", "do": "say:I'm too cold"}, {"name": "Please move me", "do": "say:Please move me"}, {"name": "I'm tired", "do": "say:I'm tired"}, {"name": "Please wait", "do": "say:Please wait"}, {"name": "Come back later", "do": "say:Come back later"}, {"name": "I don't understand", "do": "say:I don't understand"}, {"name": "I'm fine", "do": "say:I'm fine"}]}, {"id": "fan", "name": "Fan", "about": "A fan on a smart plug: name the plug Fan in the Tapo app.", "tiles": [{"name": "Fan on / off", "do": "plug:fan:toggle"}, {"name": "Fan on", "do": "plug:fan:on"}, {"name": "Fan off", "do": "plug:fan:off"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "frame", "name": "Photo frame", "about": "Waiting for its recipe.", "tiles": [{"name": "Frame on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "settings", "name": "Settings", "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. The cog (two taps) comes here with a helper's touch: touching a tile does it, whichever ways of pressing are on.", "tiles": [{"name": "Say the names", "do": "set:voice"}, {"name": "Sound switch", "do": "set:sound"}, {"name": "Head pointer", "do": "set:head"}, {"name": "Centre the head pointer", "do": "set:head:centre"}, {"name": "Highlight faster", "do": "set:step:faster"}, {"name": "Highlight slower", "do": "set:step:slower"}, {"name": "Set up the head pointer", "do": "go:head"}, {"name": "Help", "do": "open:help"}, {"name": "Highlight steps", "do": "set:scan"}, {"name": "Touch anywhere", "do": "set:touch"}, {"name": "Touch a tile", "do": "set:direct"}, {"name": "Change the tiles", "do": "open:tiles"}, {"name": "TV and tiles", "do": "go:setup"}, {"name": "Sound needed, less", "do": "set:level:less"}, {"name": "Sound needed, more", "do": "set:level:more"}, {"name": "Smart plugs", "do": "open:plugs"}], "helper": true}, {"id": "head", "name": "Head pointer", "about": "Setting the head pointer up, as tiles: each shows how it now stands.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Head pointer", "do": "set:head"}, {"name": "Chooses by", "do": "set:head:how"}, {"name": "Centre it", "do": "set:head:centre"}, {"name": "Side to side faster", "do": "set:head:x:faster"}, {"name": "Side to side slower", "do": "set:head:x:slower"}, {"name": "Up and down faster", "do": "set:head:y:faster"}, {"name": "Up and down slower", "do": "set:head:y:slower"}, {}, {"name": "Rest on a tile, shorter", "do": "set:head:rest:shorter"}, {"name": "Rest on a tile, longer", "do": "set:head:rest:longer"}, {"name": "Snap from nearer", "do": "set:head:reach:less"}, {"name": "Snap from further", "do": "set:head:reach:more"}, {"name": "Pull in less", "do": "set:head:pull:less"}, {"name": "Pull in more", "do": "set:head:pull:more"}, {}, {}], "helper": true}, {"id": "setup", "name": "TV and tiles", "helper": true, "about": "Setting up: finding the TV, pairing with it, and fetching the latest boards.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Find the TV", "do": "tv:find", "label": "TV_HOST == '' and 'Find the TV' or ('TV at ' .. TV_HOST)"}, {"name": "Pair with the TV", "do": "tv:pair"}, {"name": "Get the latest tiles", "do": "tiles:fetch"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "pair", "name": "The TV's code", "helper": true, "about": "The code an Android TV shows when it is paired: six characters, each a tile. The sixth sends it.", "bar": {"name": "TV and tiles", "do": "go:setup"}, "style": {"size": 24}, "tiles": [{"name": "0", "do": "tv:code:0"}, {"name": "1", "do": "tv:code:1"}, {"name": "2", "do": "tv:code:2"}, {"name": "3", "do": "tv:code:3"}, {"name": "4", "do": "tv:code:4"}, {"name": "5", "do": "tv:code:5"}, {"name": "6", "do": "tv:code:6"}, {"name": "7", "do": "tv:code:7"}, {"name": "8", "do": "tv:code:8"}, {"name": "9", "do": "tv:code:9"}, {"name": "A", "do": "tv:code:A"}, {"name": "B", "do": "tv:code:B"}, {"name": "C", "do": "tv:code:C"}, {"name": "D", "do": "tv:code:D"}, {"name": "E", "do": "tv:code:E"}, {"name": "F", "do": "tv:code:F"}]}]]==])
 -- DEVICES:END
 json = require("dkjson")                               -- for reading what Find the TV found
 PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
@@ -1428,10 +903,11 @@ end
 -- made from, the packaged one included, is left alone.) Volume and channel tiles take another press for more.
 -- A tile: what it says, the steps it does, and (any of them) its own script, label and style. What it is asked
 -- for when chosen is its steps and then its script.
-function Tile(name, does, script, label, style)
+-- always: a touch on it does it, whichever ways of pressing are on. twice: a touch has to be followed by another.
+function Tile(name, does, script, label, style, always, twice)
   script = type(script) == "string" and script ~= "" and script or nil
   return { name = name, does = does, script = script, label = type(label) == "string" and label ~= "" and label or nil,
-           style = type(style) == "table" and next(style) and style or nil,
+           style = type(style) == "table" and next(style) and style or nil, always = always == true, twice = twice == true,
            ask = script and (does ~= "" and (does .. "; run:@") or "run:@") or does, again = not script and More(does) }
 end
 
@@ -1441,10 +917,13 @@ function Tidy(dev)
   local bar = type(dev.bar) == "table" and dev.bar or nil  -- the bar is a tile too: as the board says, or the way Home
   out.bar = bar and { name = bar.name or "Home", ask = bar["do"] or bar.ask or "", style = type(bar.style) == "table" and bar.style or nil }
             or (dev.id == "home" and { name = out.name, ask = "" } or { name = "Home", ask = "go:home" })
+  out.helper = dev.helper == true                       -- a board for setting up: a helper's touch stays on here
+  local c = type(dev.corner) == "table" and dev.corner or nil   -- the tile in the corner (the cog), if it has its own
+  if c and c.name then out.corner = Tile(c.name, c["do"] or "", c.script, c.label, c.style, c.always ~= false, c.twice ~= false) end
   for i = 1, PLACES - 1 do
     local t = (dev.tiles or {})[i] or {}
     if type(t) == "table" and t.name and t.name ~= "" then
-      out.tiles[i] = Tile(t.name, t["do"] or "", t.script, t.label, t.style)
+      out.tiles[i] = Tile(t.name, t["do"] or "", t.script, t.label, t.style, t.always, t.twice)
     else
       out.tiles[i] = {}
     end
@@ -1478,6 +957,17 @@ end
 function Device(id)
   for _, dev in ipairs(DEVICES) do if dev.id == id then return dev end end
   return DEVICES[1]
+end
+
+-- The tile in the corner of a board: its own, or Home's (the cog: two taps for Settings, always touchable).
+CORNER = Tile("⚙", "", "Go('settings'); Helper()", nil, nil, true, true)
+function Corner(dev) return dev.corner or Device("home").corner or CORNER end
+
+-- A helper's touch: while it is on, touching a tile does that tile, whichever ways of pressing are on. The cog
+-- switches it on; it lasts while the boards for setting up are showing, and no longer.
+function Helper(on)
+  HELPER = on ~= false
+  if State == "rest" and Shown == "main" then Status(Resting()) end
 end
 
 -- The device someone means by a word: its id or its name, in any case. Nil if there's none.
@@ -1515,9 +1005,12 @@ function SaveDevice(dev)
   local tiles = {}
   for i = 1, PLACES - 1 do
     local t = dev.tiles[i]
-    tiles[i] = t.name and { name = t.name, ["do"] = t.does, script = t.script, label = t.label, style = t.style } or {}
+    tiles[i] = t.name and { name = t.name, ["do"] = t.does, script = t.script, label = t.label, style = t.style,
+                            always = t.always or nil, twice = t.twice or nil } or {}
   end
-  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, tiles = tiles,
+  local c = dev.corner
+  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, tiles = tiles, helper = dev.helper or nil,
+       corner = c and { name = c.name, ["do"] = c.does, script = c.script, label = c.label, style = c.style, always = c.always, twice = c.twice } or nil,
        bar = { name = dev.bar.name, ["do"] = dev.bar.ask, style = dev.bar.style },
        style = next(dev.style) and dev.style or nil, scripts = next(dev.scripts) and dev.scripts or nil }))
   Keep("mine_" .. dev.id, "1")
@@ -1565,38 +1058,34 @@ LOOKS = {                                              -- background, writing
 
 State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
 TILES, Current = {}, nil
-Ears, FromSound, CogArmed, Trouble = false, false, false, ""
+Ears, FromSound, Armed, Trouble = false, false, nil, ""     -- (Armed: the tile waiting for its second tap)
+HELPER, Notice, Code = false, "", ""                   -- a helper's touch; what setting up last said; the TV's code so far
 PlugStep, PlugAgain = "", false                        -- the last plug step asked for; whether it has been tried twice
 NowTile, NowBoard = nil, nil                           -- the tile whose steps are being done, and the board it is on
 Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
 EditScript, EditLabel, EditStyle = nil, nil, nil        -- and its script, label and style
 EditSteps = {}                                         -- the steps of the tile being changed
 HeadClick = false                                      -- the next touch is the head pointer's own (asked for by a press)
-CogLeft = 0                                            -- how long the cog stays ready for its second tap (with the head pointer on)
+CogLeft = 0                                            -- how long such a tile stays ready for its second tap (with the head pointer on)
 Editing, EditAt, Kind = false, 0, 1                     -- changing the tiles; which place; which kind of thing it does
 Again, Pairing = false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
 ORDER, At = { 1 }, 0                                   -- the order tiles light in: the bar (the way back) first, then the sixteen
 for i = 2, PLACES do ORDER[#ORDER + 1] = i end
 
--- ---- the two pages: the remote, and Settings
-MAIN, SETTINGS = { "t1", "btnCog", "btnStatus", "lblFoot" }, { "lblSet", "lblNote", "lblCode", "txtCode", "btnSend", "btnDone" }
+-- ---- the pages: the boards, and the three that need a keyboard (changing a tile, smart plugs) or are for reading (help)
+MAIN = { "t1", "btnCog", "btnStatus", "lblFoot" }
 for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
-for i = 1, 12 do SETTINGS[#SETTINGS + 1] = "s" .. i end
-SETTINGS[#SETTINGS + 1] = "btnHelpS"
 HELP = { "lblHelp", "btnHelpBack" }
 for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
-HelpFrom = "settings"
+HelpFrom = "main"
 PLUGPAGE = { "lblPlugs", "lblPHow", "lblPUser", "txtPUser", "lblPPass", "txtPPass", "btnPFind", "lblPNote", "btnPBack" }
-HEADPAGE = { "lblHead", "btnHeadMode", "btnHeadHow", "btnHeadCentre", "lblHX", "btnHXless", "btnHXmore", "lblHY", "btnHYless", "btnHYmore", "lblHDwell", "btnHDless", "btnHDmore", "lblHReach", "btnHRless", "btnHRmore", "lblHPull", "btnHPless", "btnHPmore", "lblHeadNote", "btnHeadBack" }
-EDIT = { "btnHelpE", "btnColour", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
+EDIT = { "btnHelpE", "btnColour", "btnAlways", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
 function Page(name)
   for _, control in ipairs(MAIN) do Vml("SetProperty", control, "IsVisible", name == "main" and "true" or "false") end
-  for _, control in ipairs(SETTINGS) do Vml("SetProperty", control, "IsVisible", name == "settings" and "true" or "false") end
   for _, control in ipairs(EDIT) do Vml("SetProperty", control, "IsVisible", name == "edit" and "true" or "false") end
   for _, control in ipairs(HELP) do Vml("SetProperty", control, "IsVisible", name == "help" and "true" or "false") end
-  for _, control in ipairs(HEADPAGE) do Vml("SetProperty", control, "IsVisible", name == "head" and "true" or "false") end
   for _, control in ipairs(PLUGPAGE) do Vml("SetProperty", control, "IsVisible", name == "plugs" and "true" or "false") end
   Shown = name
   if name == "main" then Show(Current) end             -- (which puts the blank places back to hidden)
@@ -1646,6 +1135,7 @@ end
 -- Put a board's tiles on the screen, and its bar: on Home just its name; elsewhere the way back, and where this is.
 function Show(dev)
   Current = dev
+  if not dev.helper then HELPER = false end
   if not Editing then Keep("last", dev.id) end
   local bar = dev.bar
   TILES = { { name = bar.ask == "" and bar.name or ("‹ " .. bar.name .. "    ·    " .. dev.name), ask = bar.ask, say = bar.name, style = bar.style } }
@@ -1658,6 +1148,10 @@ function Show(dev)
     Vml("SetProperty", "t" .. i, "FontSize", tostring(tonumber(tile.style and tile.style.size or dev.style.size) or 18))
   end
   Vml("SetProperty", "t1", "Content", TILES[1].name)
+  local corner = Corner(dev)
+  Vml("SetProperty", "btnCog", "Content", Label(corner))
+  Vml("SetProperty", "btnCog", "Background", corner.style and corner.style.bg or "#111827")
+  Vml("SetProperty", "btnCog", "Foreground", corner.style and corner.style.fg or "#9CA3AF")
   for i = 1, PLACES do
     Paint(i, "plain")
     if not TILES[i].name then                            -- (an empty place, on show while the tiles are being changed)
@@ -1685,12 +1179,14 @@ function Foot()
 end
 
 function Resting()
+  if Notice ~= "" then return Notice end                 -- (what setting up last said stays until the next press)
+  if HELPER then return "Touch a tile" end
   if HEAD_PRESS then return Ears and "Look at a tile, then touch or make a sound" or "Look at a tile, then touch anywhere" end
   if not SCAN then return "Touch a tile" end
   if TOUCH and Ears then return "Touch, or make a sound, to start" end
   if TOUCH then return "Touch anywhere to start" end
   if Ears then return "Make a sound to start" end
-  return DIRECT and "Touch a tile" or "Every way of pressing is off: tap the cog"
+  return DIRECT and "Touch a tile" or "Every way of pressing is off: tap the cog twice"
 end
 
 function Rest()
@@ -1813,20 +1309,13 @@ function DoStep(step)
     return tonumber(got) or 300
   end
   local page = step:match("^open:(.+)$")
-  if page then                                         -- one of the pages behind the cog
+  if page then                                         -- one of the pages that isn't tiles
     Routine = nil
-    if page == "setup" then
-      CogArmed, CogLeft = true, 0                      -- (as the cog's second tap)
-      Vml("RunScript", "Cog")
-    elseif page == "head" then
-      Vml("WatchSound", "")
-      Page("head")
-      ShowHead()
-      Head(true, "point")
-    elseif page == "tiles" then
+    if page == "tiles" then
       Vml("WatchSound", "")
       Head(false)
       Editing = true
+      if Current.helper then Current = Device("home") end   -- (changing starts on Home, not among the settings: the bar goes on to the others)
       BackToTiles()
     elseif page == "plugs" then
       Vml("WatchSound", "")
@@ -1866,7 +1355,7 @@ function DoStep(step)
       local how = After({ "dwell", "blink", "mouth" }, HEAD_HOW)
       Keep("head_how", how)
       if HEAD ~= "off" then Keep("head", how) end
-    elseif set == "scan" then                          -- (one of the highlight and touch-a-tile is always on, as on the cog's page)
+    elseif set == "scan" then                          -- (one of the highlight and touch-a-tile is always on)
       Keep("scan", OnOff(not SCAN))
       if SCAN then Keep("direct", "on") end
     elseif set == "direct" then
@@ -1886,9 +1375,35 @@ function DoStep(step)
     end
     return 400
   end
+  if step == "tiles:fetch" then                        -- the latest boards, from where Buttons keeps them
+    Note("Fetching the latest tiles...")
+    Vml("Fetch", TILES_URL, "", "Tiles")
+    return 400
+  end
   local ask = step:match("^tv:(.+)$")
   if not ask then return trouble("Buttons doesn't know how to: " .. step) end
-  if TV_HOST == "" then return trouble("No TV yet: tap the cog, then Find the TV") end
+  if ask == "find" then                                -- setting up: look for a TV on this network
+    Pairing = false
+    Note("Looking for a TV on this Wi-Fi (about ten seconds)...")
+    Vml("AndroidTv", "find", "", "", "Found")
+    return 400
+  elseif ask == "pair" then                            -- ask the TV to show its code (the Pair board is for choosing it)
+    if TV_HOST == "" then Note("Find the TV first.") return 400 end
+    if TV_KIND ~= "androidtv" then Note("This TV doesn't need pairing.") return 400 end
+    Pairing, Code = false, ""
+    Note("Asking the TV for a code...")
+    Vml("AndroidTv", "pair", TV_HOST, "Buttons", "Paired")
+    return 400
+  elseif ask:match("^code:%w$") then                   -- one character of the TV's code; the sixth sends it
+    if not Pairing then Note("Choose Pair with the TV first: the TV will show a code.") return 400 end
+    Code = Code .. ask:sub(-1):upper()
+    if #Code < 6 then Note("The TV's code:  " .. Code .. string.rep(" _", 6 - #Code)) return 300 end
+    Note("Sending " .. Code .. "...")
+    Vml("AndroidTv", "code", Code, "", "Paired")
+    Code = ""
+    return 400
+  end
+  if TV_HOST == "" then return trouble("No TV yet: Settings, TV and tiles, Find the TV") end
   LastStep, Again = step, false
   local digits, app = ask:match("^digits:(%d+)$"), ask:match("^app:(.+)$")
   if TV_KIND == "roku" then
@@ -1970,22 +1485,6 @@ function ShowPlugs(say)
   Vml("SetProperty", "lblPNote", "Text", say ~= "" and (say .. "  " .. have) or have)
 end
 
--- The page for setting the head pointer up, as the settings now are.
-function ShowHead()
-  Vml("SetProperty", "btnHeadMode", "Content", "Head pointer: " .. OnOff(HEAD ~= "off") .. "  (tap to switch " .. (HEAD == "off" and "on)" or "off)"))
-  Vml("SetProperty", "btnHeadMode", "Background", HEAD == "off" and "#1F2937" or "#22C55E")
-  Vml("SetProperty", "btnHeadMode", "Foreground", HEAD == "off" and "#FFFFFF" or "#111827")
-  Vml("SetProperty", "btnHeadHow", "Content", "Chooses by: " .. HOWS[HEAD_HOW] .. "  (tap to change)")
-  Vml("SetProperty", "lblHX", "Text", "Side to side: " .. HEAD_X .. " of " .. #SENS)
-  Vml("SetProperty", "lblHY", "Text", "Up and down: " .. HEAD_Y .. " of " .. #SENS)
-  Vml("SetProperty", "lblHDwell", "Text", HEAD_DWELL == 0 and "Resting on a tile: disabled (a touch or a sound chooses it)"
-      or ("Rests on a tile for: " .. (HEAD_DWELL / 1000) .. " seconds"))
-  Vml("SetProperty", "lblHReach", "Text", HEAD_REACH == 0 and "Snap to tiles: off" or ("Snap to tiles, from how near: " .. HEAD_REACH .. " of 5"))
-  Vml("SetProperty", "lblHPull", "Text", "Snap, how hard the ring is pulled in: " .. HEAD_PULL .. " of 5")
-  Vml("SetProperty", "lblHeadNote", "Text", HEAD == "off" and "Switch it on to set it up: the phone will ask to use the camera."
-      or "The ring follows the head on this page, and chooses nothing here. Faster: a smaller movement goes further. Snap: the nearest tile takes the ring when it is close. If the ring drifts, Recentre.")
-end
-
 -- Start (or stop) listening for a sound, as the settings say.
 function Listen()
   Vml("WatchSound", "")
@@ -1993,31 +1492,18 @@ function Listen()
   if Ears then Vml("WatchSound", "Heard", LEVEL) end
 end
 
--- ---- Settings: eight rows, each a button that says what it is set to
+-- ---- settings: what they can be set to
 STEPS, LEVELS = { 500, 1000, 1500, 2000, 3000 }, { "3", "5", "7", "9" }
 function OnOff(on) return on and "on" or "off" end
 function After(list, value)                            -- the one after value in a list, round to the first
   for i, v in ipairs(list) do if tostring(v) == tostring(value) then return list[i % #list + 1] end end
   return list[1]
 end
-function Rows()
-  local rows = {
-    "The highlight steps through the tiles: " .. OnOff(SCAN),
-    "Touch anywhere to press: " .. OnOff(TOUCH),
-    "Touch a tile to choose it: " .. OnOff(DIRECT),
-    "A sound to press: " .. OnOff(SOUND),
-    "Sound needed: " .. ({ ["3"] = "a loud one", ["5"] = "a clear one", ["7"] = "a quiet one", ["9"] = "barely any" })[LEVEL],
-    "Head pointer: " .. OnOff(HEAD ~= "off"),
-    "Say the names: " .. OnOff(VOICE),
-    "Each tile stays lit: " .. (STEP_MS / 1000) .. " seconds",
-    TV_HOST == "" and "Find the TV" or ("The TV: " .. (MAKES[TV_KIND] or TV_KIND):gsub("^an? ", "") .. " at " .. TV_HOST),
-    Pairing and "Pairing: type the TV's code below" or "Pair with the TV",
-    "Change the tiles",
-    "Get the latest tiles",
-  }
-  for i, text in ipairs(rows) do Vml("SetProperty", "s" .. i, "Content", text) end
+-- Say something about setting up (finding the TV, pairing, fetching): on the status line, until the next press.
+function Note(text)
+  Notice = text
+  if Shown == "main" and not Editing then Status(text) end
 end
-function Note(text) Vml("SetProperty", "lblNote", "Text", text) end
 
 -- ---- changing a tile: the steps it can be given, and the page that asks
 KINDS = {                                              -- what the button says, the step, what else to fill in
@@ -2067,7 +1553,8 @@ function ShowEdit()
   if EditScript then lines[#lines + 1] = (#lines + 1) .. ". its script" end
   local colour = COLOURS[1]
   for _, c in ipairs(COLOURS) do if EditStyle and c[2] == EditStyle.bg then colour = c end end
-  Vml("SetProperty", "btnColour", "Content", "Colour: " .. colour[1] .. "  (tap to change)")
+  Vml("SetProperty", "btnColour", "Content", "Colour: " .. colour[1])
+  Vml("SetProperty", "btnAlways", "Content", "Always touchable: " .. OnOff(EditAlways))
   Vml("SetProperty", "btnColour", "Background", colour[2] or "#1F2937")
   Vml("SetProperty", "lblSteps", "Text", #lines == 0 and "Does nothing yet. Choose what it should do below."
       or ("Does:  " .. table.concat(lines, "   ")))
@@ -2081,7 +1568,7 @@ local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
 function Valid(step)
   local body = step:match("^(.-)%s+x%d+$")
   if body and not step:match("^say:") then step = body end
-  if step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^open:%a+$") or step:match("^run:.+") or step:match("^plug:.+:%a+$") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
+  if step == "tiles:fetch" or step == "tv:find" or step == "tv:pair" or step:match("^tv:code:%w$") or step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^open:%a+$") or step:match("^run:.+") or step:match("^plug:.+:%a+$") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
   if step:match("^wait:") then return tonumber(step:sub(6)) ~= nil end
   local key = step:match("^tv:(.+)$")
   return key ~= nil and (key == "on" or key == "off" or KEYS[key] ~= nil)
@@ -2134,7 +1621,7 @@ end
 function OpenEdit(at)
   local tile = TILES[at]
   EditAt, Kind, EditSteps, Made = at, 1, {}, nil       -- (Made: a board this tile's steps have just made)
-  EditScript, EditLabel = tile.script, tile.label
+  EditScript, EditLabel, EditAlways, EditTwice = tile.script, tile.label, tile.always == true, tile.twice == true
   EditStyle = tile.style and { bg = tile.style.bg, fg = tile.style.fg, size = tile.style.size } or nil
   for part in (tile.does or ""):gmatch("[^;]+") do
     if trim(part) ~= "" then EditSteps[#EditSteps + 1] = trim(part) end
@@ -2155,7 +1642,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.32" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.33" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -2177,8 +1664,14 @@ Interpreter=lua
 local who = FromSound and "" or (Vml("GetSetting", "event_control") or "")
 local sound = FromSound
 FromSound = false
-if CogArmed then CogArmed = false; if State == "rest" then Status(Resting()) end end
 if Shown ~= "main" then return end
+local at = tonumber(who:match("^t(%d+)$") or "")
+local tile = who == "btnCog" and Corner(Current) or (at and TILES[at]) or nil   -- the tile touched, if it was one
+if Armed and Armed ~= tile then                        -- a tile waiting for its second tap stands down at any other press
+  Armed, CogLeft = nil, 0
+  if State == "rest" then Status(Resting()) end
+end
+Notice = ""
 
 -- a press while a tile's steps are still being done stops them: one switch must always be able to
 if Routine and not Editing then
@@ -2191,8 +1684,14 @@ end
 
 -- while the tiles are being changed, a touch on one opens it, and the bar goes on to the next device
 if Editing then
-  local place = tonumber(who:match("^t(%d+)$") or "")
-  if place == 1 then
+  local place = at
+  if who == "btnCog" then                              -- the cog: that's the changing done
+    Editing = false
+    Show(Current)
+    Listen()
+    Head(true)
+    return Rest()
+  elseif place == 1 then
     local i = 1
     for k, dev in ipairs(DEVICES) do if dev == Current then i = k end end
     Show(DEVICES[i % #DEVICES + 1])
@@ -2204,23 +1703,30 @@ end
 
 -- the head points and a press chooses (resting on a tile is disabled): the press is passed to whatever the head is
 -- pointing at, which then arrives here as a touch on that tile
+local always = tile ~= nil and not sound and (tile.always or HELPER)   -- this touch does its tile, whatever is switched on
 if HeadClick then
   HeadClick = false
-elseif HEAD_PRESS then
+elseif HEAD_PRESS and not always then
   if Vml("HeadMouseClick") == "1" then HeadClick = true end
   return
 end
 
 -- touching a tile, when that is on, does that tile at once: an ordinary remote
-local at = tonumber(who:match("^t(%d+)$") or "")
-if DIRECT and at and not sound then
-  if TILES[at].name and TILES[at].ask ~= "" then       -- (the bar is a tile like the rest)
+if (DIRECT or always) and tile and not sound then
+  if tile.name and tile.ask ~= "" then                 -- (the bar and the cog are tiles like the rest)
+    if tile.twice and Armed ~= tile then               -- one that wants two taps: this was the first
+      Armed, CogLeft = tile, HEAD ~= "off" and 900 or 0   -- (with the head pointer on, the second must be quick: a finger's)
+      if State ~= "rest" then Rest() else Clock(Ticking) end
+      Status("Tap " .. (tile.say or tile.name) .. " again" .. (HEAD ~= "off" and ", quickly" or ""))
+      return
+    end
+    Armed, CogLeft = nil, 0
     if Lit > 0 then Paint(Lit, "plain") end
-    Lit = at
-    Paint(at, "chosen")
-    Status(TILES[at].name)
-    if not TILES[at].ask:match("^say:") and not TILES[at].ask:match("^set:") then Say(TILES[at].say or TILES[at].name) end
-    Ask(TILES[at])
+    Lit = at or 0
+    if at then Paint(at, "chosen") end
+    Status(tile.name)
+    if at and not tile.ask:match("^say:") and not tile.ask:match("^set:") then Say(tile.say or tile.name) end
+    Ask(tile)
     if Shown ~= "main" or Editing then                 -- (the tile opened another page)
       State, Lit = "rest", 0
       return Status(Editing and EDITING or Resting())
@@ -2266,10 +1772,10 @@ LUA
 Interpreter=lua
 <<LUA
 -- Ten times a second while anything is happening.
-if CogLeft > 0 then                                    -- the cog's second tap didn't come in time: it stands down
+if CogLeft > 0 then                                    -- the second tap didn't come in time: the tile stands down
   CogLeft = CogLeft - 100
   if CogLeft <= 0 then
-    CogArmed = false
+    Armed = nil
     if State == "rest" then Status(Resting()) end
     Clock(Ticking)
   end
@@ -2311,7 +1817,7 @@ Interpreter=lua
 if args[1] == "ok" then
   Trouble = ""
 elseif args[2] == "not paired" then
-  Trouble = "The TV doesn't know this phone yet: tap the cog, then Pair with the TV"
+  Trouble = "The TV doesn't know this phone yet: Settings, TV and tiles, Pair with the TV"
 elseif not Again and LastStep ~= "" then
   Again = true
   Vml("AndroidTv", "find", "", "", "Moved")
@@ -2320,85 +1826,6 @@ else
   Trouble = (args[2] or "") ~= "" and args[2] or "The TV couldn't be reached."
 end
 Foot()
-LUA
-
-@Script Cog
-Interpreter=lua
-<<LUA
--- The cog never presses anything. The first tap asks for a second, so a stray touch can't open Settings. With the
--- head pointer on, the second has to come within a second: a finger can, a pointer resting on the cog can't.
-Routine = nil
-if Editing then                                        -- the tiles were being changed: that's done
-  Editing = false
-  Show(Current)
-  Listen()
-  Head(true)
-  return Rest()
-end
-if not CogArmed then
-  CogArmed = true
-  if HEAD ~= "off" then CogLeft = 900 end
-  if State ~= "rest" then Rest() else Clock(Ticking) end
-  Status(HEAD ~= "off" and "Tap the cog again, quickly, for Settings" or "Tap the cog again for Settings")
-  return
-end
-CogArmed, CogLeft = false, 0
-Rest()
-Vml("WatchSound", "")                                  -- nothing presses while Settings is open
-Head(false)
-Pairing = false
-Vml("SetProperty", "txtCode", "Text", "")
-Rows()
-Note("")
-Page("settings")
-LUA
-
-@Script Set
-Interpreter=lua
-<<LUA
--- A row in Settings was tapped: change it, keep it, and show it.
-local row = tonumber((Vml("GetSetting", "event_control") or ""):match("^s(%d+)$") or "")
-if row == 1 then
-  Keep("scan", OnOff(not SCAN))
-  if SCAN then Keep("direct", "on") end                -- (switching it off: the tiles must then answer to a touch)
-elseif row == 2 then Keep("touch", OnOff(not TOUCH))
-elseif row == 3 then
-  Keep("direct", OnOff(not DIRECT))
-  if DIRECT and not SCAN then Keep("scan", "on") end   -- (and the other way: one of the two has to be on)
-elseif row == 4 then Keep("sound", OnOff(not SOUND))
-elseif row == 5 then Keep("sound_level", After(LEVELS, LEVEL))
-elseif row == 6 then                                   -- the head pointer has a page of its own
-  Page("head")
-  ShowHead()
-  return Head(true, "point")
-elseif row == 7 then Keep("voice", OnOff(not VOICE))
-elseif row == 8 then Keep("step", After(STEPS, STEP_MS))
-elseif row == 9 then
-  Pairing = false
-  Note("Looking for a TV on this Wi-Fi (about ten seconds)...")
-  Vml("AndroidTv", "find", "", "", "Found")
-  return Rows()
-elseif row == 10 then
-  if TV_HOST == "" then return Note("Find the TV first.") end
-  if TV_KIND ~= "androidtv" then return Note("This TV doesn't need pairing.") end
-  if Pairing then
-    Vml("RunScript", "SendCode")
-  else
-    Note("Asking the TV for a code...")
-    Vml("SetProperty", "txtCode", "Text", "")
-    Vml("AndroidTv", "pair", TV_HOST, "Buttons", "Paired")
-  end
-  return
-elseif row == 11 then
-  Editing = true
-  return BackToTiles()
-elseif row == 12 then
-  Note("Fetching the latest tiles...")
-  Vml("Fetch", TILES_URL, "", "Tiles")
-  return
-end
-Settings()
-Rows()
 LUA
 
 @Script Found
@@ -2413,33 +1840,19 @@ for _, kind in ipairs({ "androidtv", "roku" }) do
 end
 for _, set in ipairs(sets) do if set.kind == "samsung" then other = set end end
 if not pick then
-  if other then return Note("Found a Samsung TV at " .. other.host .. ", but Buttons can't drive those from the phone yet.") end
-  return Note("No TV answered. Is it on, and on the same Wi-Fi as this phone (or on this phone's hotspot)?")
+  if other then return Note("Found a Samsung TV at " .. other.host .. ". Buttons can't drive those yet.") end
+  return Note("No TV answered. Is it on, and on this Wi-Fi (or this phone's hotspot)?")
 end
 Keep("tv_kind", pick.kind)
 Keep("tv_host", pick.host)
 Settings()
-Rows()
+Refresh()
 if pick.kind == "roku" then
-  Note("Found a Roku TV at " .. pick.host .. ". Tap Done and try a tile.")
+  Note("Found a Roku TV at " .. pick.host .. ". Try a tile.")
 else
-  Note("Found an Android TV at " .. pick.host .. ". Asking whether it knows this phone...")
+  Note("Found an Android TV at " .. pick.host .. ". Asking if it knows this phone...")
   Vml("AndroidTv", "key", pick.host, "", "Known")
 end
-LUA
-
-@Script Done
-Interpreter=lua
-<<LUA
--- Settings closes: read everything again, and go back to the remote.
-Pairing, Editing = false, false
-Settings()
-Trouble = ""
-Page("main")
-Listen()
-Head(true)
-Foot()
-Rest()
 LUA
 
 @Script SentWeb
@@ -2476,9 +1889,9 @@ Interpreter=lua
 <<LUA
 -- An Android TV, just found, was asked whether it knows this phone.
 if args[1] == "ok" then
-  Note("Found your Android TV at " .. TV_HOST .. ", and it knows this phone. Tap Done and try a tile.")
+  Note("Found your Android TV, and it knows this phone. Try a tile.")
 elseif args[2] == "not paired" then
-  Note("Found an Android TV at " .. TV_HOST .. ". It hasn't met this phone: tap Pair with the TV, and it will show a code.")
+  Note("Found an Android TV. It hasn't met this phone: choose Pair with the TV.")
 else
   Note("Found an Android TV at " .. TV_HOST .. ", but: " .. tostring(args[2]))
 end
@@ -2488,28 +1901,25 @@ LUA
 Interpreter=lua
 <<LUA
 -- Pairing, in two steps: the TV shows a code ("code"), and the code is sent back ("paired").
+local function board(id)                               -- on to a board, with nothing lit
+  local dev = Named(id)
+  if dev and Shown == "main" and not Editing then Show(dev); Rest() end
+end
 if args[1] == "code" then
-  Pairing = true
-  Note("The TV is showing a code. Type it in the box below, then tap Send code.")
+  Pairing, Code = true, ""
+  board("pair")
+  Note("The TV is showing a code. Choose its six characters.")
 elseif args[1] == "paired" then
   Pairing = false
-  Note("Paired. Tap Done and try a tile.")
+  board("setup")
+  Note("Paired. Try a tile.")
 elseif Pairing and (args[2] or ""):find("isn't the code") and not (args[2] or ""):find("refused") then
+  Code = ""
   Note(args[2] .. " Try it again.")
 else
   Pairing = false
   Note((args[2] or "") ~= "" and args[2] or "The TV didn't answer.")
 end
-Rows()
-LUA
-
-@Script SendCode
-Interpreter=lua
-<<LUA
--- Send code, beside the box: the code typed in goes to the TV.
-if not Pairing then return Note("Tap Pair with the TV first: the TV will show a code.") end
-Note("Sending the code...")
-Vml("AndroidTv", "code", Vml("GetProperty", "txtCode", "Text") or "", "", "Paired")
 LUA
 
 @Script Tiles
@@ -2542,6 +1952,7 @@ Keep("boards_for", VERSION)
 local showing = Current.id
 LoadDevices()
 Current = Device(showing)
+if Shown == "main" and not Editing then Show(Current) end
 Note(took .. " boards fetched" .. (kept > 0 and ("; " .. kept .. " changed on this phone left alone") or "") .. ".")
 LUA
 
@@ -2568,7 +1979,7 @@ if #EditSteps == 0 and not EditScript then
     return Vml("SetProperty", "lblEditNote", "Text", why)   -- (written out, with something that isn't known: say so)
   end
 end
-Current.tiles[EditAt - 1] = Tile(name, table.concat(EditSteps, "; "), EditScript, EditLabel, EditStyle)
+Current.tiles[EditAt - 1] = Tile(name, table.concat(EditSteps, "; "), EditScript, EditLabel, EditStyle, EditAlways, EditTwice)
 SaveDevice(Current)
 if Made then Current, Made = Made, nil end            -- a board was made for this tile: on to it, to give it tiles
 BackToTiles()
@@ -2625,7 +2036,7 @@ LUA
 Interpreter=lua
 <<LUA
 -- The ? on Settings and on the page for changing a tile: what a tile's steps can be, with examples.
-HelpFrom = (Vml("GetSetting", "event_control") or "") == "btnHelpE" and "edit" or "settings"
+HelpFrom = (Vml("GetSetting", "event_control") or "") == "btnHelpE" and "edit" or "main"
 Page("help")
 LUA
 
@@ -2635,66 +2046,12 @@ Interpreter=lua
 Page(HelpFrom)
 LUA
 
-@Script HeadMode
+@Script EditAlways
 Interpreter=lua
 <<LUA
--- The head pointer, on or off. (How it chooses is kept for when it is next on.)
-Keep("head", HEAD == "off" and HEAD_HOW or "off")
-Settings()
-ShowHead()
-Head(true, "point")
-LUA
-
-@Script HeadHow
-Interpreter=lua
-<<LUA
--- How the head pointer chooses: rest on a tile, blink, open the mouth.
-local hows = { "dwell", "blink", "mouth" }
-Keep("head_how", After(hows, HEAD_HOW))
-if HEAD ~= "off" then Keep("head", After(hows, HEAD_HOW)) end
-Settings()
-ShowHead()
-Head(true, "point")
-LUA
-
-@Script HeadCentre
-Interpreter=lua
-<<LUA
--- Recentre: wherever the head is facing now is the middle of the screen.
-Vml("Recentre")
-LUA
-
-@Script HeadAdjust
-Interpreter=lua
-<<LUA
--- Slower / Faster, Shorter / Longer: one step along, kept, and felt at once.
-local which = Vml("GetSetting", "event_control") or ""
-local function step(value, by, most) return math.max(1, math.min(most, value + by)) end
-if which == "btnHXless" then Keep("head_x", step(HEAD_X, -1, #SENS))
-elseif which == "btnHXmore" then Keep("head_x", step(HEAD_X, 1, #SENS))
-elseif which == "btnHYless" then Keep("head_y", step(HEAD_Y, -1, #SENS))
-elseif which == "btnHYmore" then Keep("head_y", step(HEAD_Y, 1, #SENS))
-elseif which == "btnHRless" then Keep("head_reach", math.max(0, HEAD_REACH - 1))
-elseif which == "btnHRmore" then Keep("head_reach", math.min(5, HEAD_REACH + 1))
-elseif which == "btnHPless" then Keep("head_pull", math.max(0, HEAD_PULL - 1))
-elseif which == "btnHPmore" then Keep("head_pull", math.min(5, HEAD_PULL + 1))
-else
-  local at = 4
-  for i, ms in ipairs(DWELLS) do if ms == HEAD_DWELL then at = i end end
-  Keep("head_dwell", DWELLS[step(at, which == "btnHDmore" and 1 or -1, #DWELLS)])
-end
-Settings()
-ShowHead()
-Head(true, "point")
-LUA
-
-@Script HeadBack
-Interpreter=lua
-<<LUA
--- Back to Settings (where the head pointer is off).
-Head(false)
-Rows()
-Page("settings")
+-- Always touchable: a touch on this tile does it, even when touching a tile is otherwise off.
+EditAlways = not EditAlways
+ShowEdit()
 LUA
 
 @Script EditColour

@@ -75,9 +75,16 @@ highlight) and `"scripts": {"name": "..."}`, which its tiles run with the step `
 does steps, `Speak(text)` says something, `Go("talk")` shows a board, `Get(key)` and `Put(key, value)` keep things
 between presses, and `Refresh()` shows the tiles again.
 
-The settings are tiles (`set:voice`, `set:head:x:faster`...) on boards of their own, Settings and Head pointer,
-and the pages behind the cog open from tiles (`open:setup`, `open:tiles`, `open:help`). The cog stays, as the way
-back for a carer when every way of pressing has been switched off.
+Everything is a tile. The settings are tiles (`set:voice`, `set:head:x:faster`...) on boards of their own; so is
+setting up (`tv:find`, `tv:pair`, `tiles:fetch`), and the TV's pairing code is chosen on a board of sixteen tiles,
+one for each character it can have. Only what needs a keyboard is a page: changing a tile, the smart plugs'
+account, and the help (`open:tiles`, `open:plugs`, `open:help`).
+
+The cog is a tile too: the board's `"corner"` (Home's, unless a board has its own). It is `"always": true`, so a
+touch on it does it whichever ways of pressing are switched on, and `"twice": true`, so it takes two taps. Any tile
+can be given either. The cog's script goes to Settings and calls `Helper()`: on boards marked `"helper": true`,
+touching a tile then does that tile, so a carer can change things in the ordinary way, and can always get back
+in. It ends on leaving for any other board.
 
 A script can do anything the app can. So Buttons fetches boards only from this repository, and what is offered
 to it is read before it goes in: send boards as pull requests.

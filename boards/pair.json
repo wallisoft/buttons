@@ -1,0 +1,79 @@
+{
+  "id": "pair",
+  "name": "The TV's code",
+  "helper": true,
+  "about": "The code an Android TV shows when it is paired: six characters, each a tile. The sixth sends it.",
+  "bar": {
+    "name": "TV and tiles",
+    "do": "go:setup"
+  },
+  "style": {
+    "size": 24
+  },
+  "tiles": [
+    {
+      "name": "0",
+      "do": "tv:code:0"
+    },
+    {
+      "name": "1",
+      "do": "tv:code:1"
+    },
+    {
+      "name": "2",
+      "do": "tv:code:2"
+    },
+    {
+      "name": "3",
+      "do": "tv:code:3"
+    },
+    {
+      "name": "4",
+      "do": "tv:code:4"
+    },
+    {
+      "name": "5",
+      "do": "tv:code:5"
+    },
+    {
+      "name": "6",
+      "do": "tv:code:6"
+    },
+    {
+      "name": "7",
+      "do": "tv:code:7"
+    },
+    {
+      "name": "8",
+      "do": "tv:code:8"
+    },
+    {
+      "name": "9",
+      "do": "tv:code:9"
+    },
+    {
+      "name": "A",
+      "do": "tv:code:A"
+    },
+    {
+      "name": "B",
+      "do": "tv:code:B"
+    },
+    {
+      "name": "C",
+      "do": "tv:code:C"
+    },
+    {
+      "name": "D",
+      "do": "tv:code:D"
+    },
+    {
+      "name": "E",
+      "do": "tv:code:E"
+    },
+    {
+      "name": "F",
+      "do": "tv:code:F"
+    }
+  ]
+}

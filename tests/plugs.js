@@ -1,5 +1,5 @@
 // Smart plugs: the account, finding them, a tile that switches one, a tile made in the tile page.
-const steps = [() => tap("⚙"), () => tap("⚙"), () => tap("Touch a tile to choose"), () => tap("Done"),
+const steps = [() => tap("⚙"), () => tap("⚙"), () => tap("Touch a tile:"), () => tap("‹"),
   () => tap("Fan"), () => tap("Fan on / off"), () => note("no account yet: " + vis().slice(-1)[0]), () => tap("‹"),
   () => tap("Settings"), () => tap("Smart plugs"), () => snap("plugs page"), () => tap("Find the plugs"), () => note("empty: " + vis().slice(-2, -1)[0]),
   () => type(0, "me@example.com"), () => type(1, "wrong"), () => tap("Find the plugs"), null, () => note("wrong password: " + vis().slice(-2, -1)[0]),

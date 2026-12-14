@@ -1,0 +1,38 @@
+{
+  "id": "setup",
+  "name": "TV and tiles",
+  "helper": true,
+  "about": "Setting up: finding the TV, pairing with it, and fetching the latest boards.",
+  "bar": {
+    "name": "Settings",
+    "do": "go:settings"
+  },
+  "tiles": [
+    {
+      "name": "Find the TV",
+      "do": "tv:find",
+      "label": "TV_HOST == '' and 'Find the TV' or ('TV at ' .. TV_HOST)"
+    },
+    {
+      "name": "Pair with the TV",
+      "do": "tv:pair"
+    },
+    {
+      "name": "Get the latest tiles",
+      "do": "tiles:fetch"
+    },
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+  ]
+}
