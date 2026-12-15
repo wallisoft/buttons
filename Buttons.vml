@@ -44,7 +44,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.40
+Version=0.41
 Icon=buttons.png
 Width=360
 Height=640
@@ -807,11 +807,25 @@ IsVisible=false
 Parent=c
 Canvas.Left=6
 Canvas.Top=212
-Width=348
+Width=292
 Height=44
 FontSize=16
 IsPassword=true
 Text=
+IsVisible=false
+
+@Button btnPEye
+Parent=c
+Canvas.Left=304
+Canvas.Top=212
+Width=50
+Height=44
+FontSize=18
+CornerRadius=10
+Background=#1F2937
+Foreground=#9CA3AF
+Content=👁
+OnClick=PlugsEye
 IsVisible=false
 
 @Button btnPFind
@@ -1129,7 +1143,7 @@ for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
 HELP = { "lblHelp", "btnHelpBack" }
 for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
 HelpFrom = "main"
-PLUGPAGE = { "lblPlugs", "lblPHow", "lblPUser", "txtPUser", "lblPPass", "txtPPass", "btnPFind", "lblPNote", "btnPBack" }
+PLUGPAGE = { "lblPlugs", "lblPHow", "lblPUser", "txtPUser", "lblPPass", "txtPPass", "btnPEye", "btnPFind", "lblPNote", "btnPBack" }
 EDIT = { "btnHelpE", "btnColour", "btnAlways", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
 Shown = "main"
 
@@ -1508,6 +1522,9 @@ function DoStep(step)
       Head(false)
       Vml("SetProperty", "txtPUser", "Text", TAPO_USER)
       Vml("SetProperty", "txtPPass", "Text", TAPO_PASS)
+      PassShown = false                                -- (the page always opens with the password hidden)
+      Vml("SetProperty", "txtPPass", "IsPassword", "true")
+      Vml("SetProperty", "btnPEye", "Foreground", "#9CA3AF")
       ShowPlugs("")
       Page("plugs")
     elseif page == "help" then
@@ -1839,7 +1856,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.40" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.41" end              -- (a phone page may not know its window's Version)
 LoadDrivers()
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
@@ -2375,6 +2392,15 @@ else
 end
 LightRest = {}
 Foot()
+LUA
+
+@Script PlugsEye
+Interpreter=lua
+<<LUA
+-- The eye: show the password as it is typed, or hide it again.
+PassShown = not PassShown
+Vml("SetProperty", "txtPPass", "IsPassword", PassShown and "false" or "true")
+Vml("SetProperty", "btnPEye", "Foreground", PassShown and "#FACC15" or "#9CA3AF")
 LUA
 
 @Script PlugsBack
