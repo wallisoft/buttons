@@ -103,5 +103,11 @@ phone: the plug checks it on every connection) and finds them. In the Tapo app, 
 Third-Party Compatibility has to be on. TP-Link doesn't support this way in, and a firmware update can close it;
 plugs that answer plain web requests (Shelly) will be the ones to recommend, once they are in.
 
+A bulb does more: `light:lamp:toggle` (`:on`, `:off`), `:up` and `:down` (a fifth brighter or dimmer), `:50` (a
+brightness, 1 to 100), a colour (`:red :orange :yellow :green :cyan :blue :purple :pink`), a white (`:warm :white
+:cool`) and `:party` (a new colour every second and a half, until the light is asked anything else).
+`light:all:...` is every bulb at once. The Lights board has them as tiles: name the bulbs Lamp and Main in the
+Tapo app, or change the tiles to your names.
+
 `tools/fake_tapo.py PORT` is a pretend plug for trying a client against (it needs python-kasa, whose own client
 it has been checked with).

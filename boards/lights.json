@@ -1,0 +1,104 @@
+{
+ "id": "lights",
+ "name": "Lights",
+ "about": "Tapo bulbs: name them Lamp and Main in the Tapo app (or change these tiles to your names). The colours, brighter, dimmer and party are for every bulb.",
+ "tiles": [
+  {
+   "name": "Lamp",
+   "do": "light:lamp:toggle"
+  },
+  {
+   "name": "Main light",
+   "do": "light:main:toggle"
+  },
+  {
+   "name": "All on",
+   "do": "light:all:on"
+  },
+  {
+   "name": "All off",
+   "do": "light:all:off",
+   "style": {
+    "bg": "#111827",
+    "fg": "#9CA3AF"
+   }
+  },
+  {
+   "name": "Brighter",
+   "do": "light:all:up"
+  },
+  {
+   "name": "Dimmer",
+   "do": "light:all:down"
+  },
+  {
+   "name": "Warm",
+   "do": "light:all:warm",
+   "style": {
+    "bg": "#FDE68A",
+    "fg": "#111827"
+   }
+  },
+  {
+   "name": "Bright white",
+   "do": "light:all:cool",
+   "style": {
+    "bg": "#F8FAFC",
+    "fg": "#111827"
+   }
+  },
+  {
+   "name": "Red",
+   "do": "light:all:red",
+   "style": {
+    "bg": "#DC2626"
+   }
+  },
+  {
+   "name": "Orange",
+   "do": "light:all:orange",
+   "style": {
+    "bg": "#EA580C"
+   }
+  },
+  {
+   "name": "Green",
+   "do": "light:all:green",
+   "style": {
+    "bg": "#16A34A"
+   }
+  },
+  {
+   "name": "Blue",
+   "do": "light:all:blue",
+   "style": {
+    "bg": "#2563EB"
+   }
+  },
+  {
+   "name": "Purple",
+   "do": "light:all:purple",
+   "style": {
+    "bg": "#7C3AED"
+   }
+  },
+  {
+   "name": "Pink",
+   "do": "light:all:pink",
+   "style": {
+    "bg": "#DB2777"
+   }
+  },
+  {
+   "name": "Low",
+   "do": "light:all:10"
+  },
+  {
+   "name": "Party",
+   "do": "light:all:party",
+   "style": {
+    "bg": "#C026D3"
+   }
+  }
+ ]
+}

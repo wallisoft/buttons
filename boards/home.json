@@ -1,59 +1,62 @@
 {
-  "id": "home",
-  "name": "Home",
-  "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.",
-  "tiles": [
-    {
-      "name": "TV",
-      "do": "go:tv"
-    },
-    {
-      "name": "Radio",
-      "do": "go:radio"
-    },
-    {
-      "name": "Talk",
-      "do": "go:talk"
-    },
-    {
-      "name": "Fan",
-      "do": "go:fan"
-    },
-    {
-      "name": "Photo frame",
-      "do": "go:frame"
-    },
-    {},
-    {},
-    {},
-    {
-      "name": "What's the time?",
-      "do": "",
-      "script": "Speak(os.date('It is %H:%M'))",
-      "style": {
-        "bg": "#1D4ED8"
-      }
-    },
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {
-      "name": "Settings",
-      "do": "go:settings"
-    }
-  ],
-  "corner": {
-    "name": "⚙",
-    "do": "",
-    "script": "Go('settings'); Helper()",
-    "always": true,
-    "twice": true,
-    "style": {
-      "bg": "#111827",
-      "fg": "#9CA3AF"
-    }
+ "id": "home",
+ "name": "Home",
+ "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.",
+ "tiles": [
+  {
+   "name": "TV",
+   "do": "go:tv"
+  },
+  {
+   "name": "Radio",
+   "do": "go:radio"
+  },
+  {
+   "name": "Talk",
+   "do": "go:talk"
+  },
+  {
+   "name": "Fan",
+   "do": "go:fan"
+  },
+  {
+   "name": "Photo frame",
+   "do": "go:frame"
+  },
+  {
+   "name": "Lights",
+   "do": "go:lights"
+  },
+  {},
+  {},
+  {
+   "name": "What's the time?",
+   "do": "",
+   "script": "Speak(os.date('It is %H:%M'))",
+   "style": {
+    "bg": "#1D4ED8"
+   }
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {
+   "name": "Settings",
+   "do": "go:settings"
   }
+ ],
+ "corner": {
+  "name": "⚙",
+  "do": "",
+  "script": "Go('settings'); Helper()",
+  "always": true,
+  "twice": true,
+  "style": {
+   "bg": "#111827",
+   "fg": "#9CA3AF"
+  }
+ }
 }

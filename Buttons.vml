@@ -42,7 +42,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.35
+Version=0.36
 Icon=buttons.png
 Width=360
 Height=640
@@ -686,7 +686,7 @@ Height=36
 FontSize=12
 TextWrapping=Wrap
 Foreground=#FACC15
-Text=plug:fan:toggle    a smart plug, by its name in the Tapo app (also :on, :off)
+Text=plug:fan:toggle    a smart plug, by its name in the Tapo app (also :on, :off). light:lamp:toggle a bulb (or light:all:), and :up :down :50 :red :warm :party
 IsVisible=false
 
 @TextBlock h12
@@ -873,6 +873,8 @@ Interpreter=lua
 --   say:I'm thirsty             said aloud               wait:3   wait that many seconds
 --   go:talk                     show another device's tiles
 --   plug:fan:toggle, plug:fan:on, plug:fan:off    a smart plug, by the name it has in the Tapo app
+--   light:lamp:toggle (:on, :off), light:lamp:up, :down, :50 (percent), :red :orange :yellow :green :cyan :blue
+--     :purple :pink :warm :white :cool, :party    a bulb, by its name in the Tapo app; light:all:... is every bulb
 --   set:voice, set:sound, set:head    a setting, on to off or off to on (the tile shows which)
 --   set:scan, set:touch, set:direct   the ways of pressing, on or off
 --   set:step:faster, set:step:slower, set:head:centre
@@ -881,7 +883,7 @@ Interpreter=lua
 -- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
 -- DEVICES:BEGIN (made from boards/*.json by tools/boards.py: change those, not this)
 json = json or require("dkjson")
-PACKAGED = json.decode([==[[{"id": "home", "name": "Home", "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.", "tiles": [{"name": "TV", "do": "go:tv"}, {"name": "Radio", "do": "go:radio"}, {"name": "Talk", "do": "go:talk"}, {"name": "Fan", "do": "go:fan"}, {"name": "Photo frame", "do": "go:frame"}, {}, {}, {}, {"name": "What's the time?", "do": "", "script": "Speak(os.date('It is %H:%M'))", "style": {"bg": "#1D4ED8"}}, {}, {}, {}, {}, {}, {}, {"name": "Settings", "do": "go:settings"}], "corner": {"name": "⚙", "do": "", "script": "Go('settings'); Helper()", "always": true, "twice": true, "style": {"bg": "#111827", "fg": "#9CA3AF"}}}, {"id": "tv", "name": "TV", "about": "A smart TV: the channel numbers are UK Freeview's. Change them to suit.", "tiles": [{"name": "TV on / off", "do": "tv:power", "style": {"bg": "#7F1D1D"}}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "BBC One", "do": "tv:digits:1"}, {"name": "BBC Two", "do": "tv:digits:2"}, {"name": "Mute", "do": "tv:mute"}, {}, {}, {}, {}, {"name": "Film 4", "do": "tv:digits:14"}, {"name": "Channel 5", "do": "tv:digits:5"}, {"name": "Channel 4", "do": "tv:digits:4"}, {"name": "ITV", "do": "tv:digits:3"}]}, {"id": "radio", "name": "Radio", "about": "The TV's own radio channels (UK Freeview numbers).", "tiles": [{"name": "BBC Radio 2", "do": "tv:digits:702"}, {"name": "BBC Radio 4", "do": "tv:digits:704"}, {"name": "Classic FM", "do": "tv:digits:731"}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "Radio off", "do": "tv:power"}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "talk", "name": "Talk", "about": "Things to say aloud to whoever is in the room.", "tiles": [{"name": "Yes", "do": "say:Yes", "style": {"bg": "#15803D"}}, {"name": "No", "do": "say:No"}, {"name": "Thank you", "do": "say:Thank you"}, {"name": "Please help me", "do": "say:Please help me", "style": {"bg": "#B91C1C"}}, {"name": "I'm thirsty", "do": "say:I'm thirsty"}, {"name": "I'm hungry", "do": "say:I'm hungry"}, {"name": "I'm in pain", "do": "say:I'm in pain", "style": {"bg": "#B91C1C"}}, {"name": "I need the toilet", "do": "say:I need the toilet"}, {"name": "I'm too hot", "do": "say:I'm too hot"}, {"name": "I'm too cold", "do": "say:I'm too cold"}, {"name": "Please move me", "do": "say:Please move me"}, {"name": "I'm tired", "do": "say:I'm tired"}, {"name": "Please wait", "do": "say:Please wait"}, {"name": "Come back later", "do": "say:Come back later"}, {"name": "I don't understand", "do": "say:I don't understand"}, {"name": "I'm fine", "do": "say:I'm fine"}]}, {"id": "fan", "name": "Fan", "about": "A fan on a smart plug: name the plug Fan in the Tapo app.", "tiles": [{"name": "Fan on / off", "do": "plug:fan:toggle"}, {"name": "Fan on", "do": "plug:fan:on"}, {"name": "Fan off", "do": "plug:fan:off"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "frame", "name": "Photo frame", "about": "Waiting for its recipe.", "tiles": [{"name": "Frame on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "settings", "name": "Settings", "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. The cog (two taps) comes here with a helper's touch: touching a tile does it, whichever ways of pressing are on.", "tiles": [{"name": "Say the names", "do": "set:voice"}, {"name": "Sound switch", "do": "set:sound"}, {"name": "Head pointer", "do": "set:head"}, {"name": "Centre the head pointer", "do": "set:head:centre"}, {"name": "Highlight faster", "do": "set:step:faster"}, {"name": "Highlight slower", "do": "set:step:slower"}, {"name": "Set up the head pointer", "do": "go:head"}, {"name": "Help", "do": "open:help"}, {"name": "Highlight steps", "do": "set:scan"}, {"name": "Touch anywhere", "do": "set:touch"}, {"name": "Touch a tile", "do": "set:direct"}, {"name": "Change the tiles", "do": "open:tiles"}, {"name": "TV and tiles", "do": "go:setup"}, {"name": "Sound needed, less", "do": "set:level:less"}, {"name": "Sound needed, more", "do": "set:level:more"}, {"name": "Smart plugs", "do": "open:plugs"}], "helper": true}, {"id": "head", "name": "Head pointer", "about": "Setting the head pointer up, as tiles: each shows how it now stands.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Head pointer", "do": "set:head"}, {"name": "Chooses by", "do": "set:head:how"}, {"name": "Centre it", "do": "set:head:centre"}, {"name": "Side to side faster", "do": "set:head:x:faster"}, {"name": "Side to side slower", "do": "set:head:x:slower"}, {"name": "Up and down faster", "do": "set:head:y:faster"}, {"name": "Up and down slower", "do": "set:head:y:slower"}, {}, {"name": "Rest on a tile, shorter", "do": "set:head:rest:shorter"}, {"name": "Rest on a tile, longer", "do": "set:head:rest:longer"}, {"name": "Snap from nearer", "do": "set:head:reach:less"}, {"name": "Snap from further", "do": "set:head:reach:more"}, {"name": "Pull in less", "do": "set:head:pull:less"}, {"name": "Pull in more", "do": "set:head:pull:more"}, {}, {}], "helper": true}, {"id": "setup", "name": "TV and tiles", "helper": true, "about": "Setting up: finding the TV, pairing with it, and fetching the latest boards.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Find the TV", "do": "tv:find", "label": "TV_HOST == '' and 'Find the TV' or ('TV at ' .. TV_HOST)"}, {"name": "Pair with the TV", "do": "tv:pair"}, {"name": "Get the latest tiles", "do": "tiles:fetch"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "pair", "name": "The TV's code", "helper": true, "about": "The code an Android TV shows when it is paired: six characters, each a tile. The sixth sends it.", "bar": {"name": "TV and tiles", "do": "go:setup"}, "style": {"size": 24}, "tiles": [{"name": "0", "do": "tv:code:0"}, {"name": "1", "do": "tv:code:1"}, {"name": "2", "do": "tv:code:2"}, {"name": "3", "do": "tv:code:3"}, {"name": "4", "do": "tv:code:4"}, {"name": "5", "do": "tv:code:5"}, {"name": "6", "do": "tv:code:6"}, {"name": "7", "do": "tv:code:7"}, {"name": "8", "do": "tv:code:8"}, {"name": "9", "do": "tv:code:9"}, {"name": "A", "do": "tv:code:A"}, {"name": "B", "do": "tv:code:B"}, {"name": "C", "do": "tv:code:C"}, {"name": "D", "do": "tv:code:D"}, {"name": "E", "do": "tv:code:E"}, {"name": "F", "do": "tv:code:F"}]}]]==])
+PACKAGED = json.decode([==[[{"id": "home", "name": "Home", "about": "Where Buttons opens: a tile for each board. Put anything here that should be one press away.", "tiles": [{"name": "TV", "do": "go:tv"}, {"name": "Radio", "do": "go:radio"}, {"name": "Talk", "do": "go:talk"}, {"name": "Fan", "do": "go:fan"}, {"name": "Photo frame", "do": "go:frame"}, {"name": "Lights", "do": "go:lights"}, {}, {}, {"name": "What's the time?", "do": "", "script": "Speak(os.date('It is %H:%M'))", "style": {"bg": "#1D4ED8"}}, {}, {}, {}, {}, {}, {}, {"name": "Settings", "do": "go:settings"}], "corner": {"name": "⚙", "do": "", "script": "Go('settings'); Helper()", "always": true, "twice": true, "style": {"bg": "#111827", "fg": "#9CA3AF"}}}, {"id": "tv", "name": "TV", "about": "A smart TV: the channel numbers are UK Freeview's. Change them to suit.", "tiles": [{"name": "TV on / off", "do": "tv:power", "style": {"bg": "#7F1D1D"}}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "BBC One", "do": "tv:digits:1"}, {"name": "BBC Two", "do": "tv:digits:2"}, {"name": "Mute", "do": "tv:mute"}, {}, {}, {}, {}, {"name": "Film 4", "do": "tv:digits:14"}, {"name": "Channel 5", "do": "tv:digits:5"}, {"name": "Channel 4", "do": "tv:digits:4"}, {"name": "ITV", "do": "tv:digits:3"}]}, {"id": "radio", "name": "Radio", "about": "The TV's own radio channels (UK Freeview numbers).", "tiles": [{"name": "BBC Radio 2", "do": "tv:digits:702"}, {"name": "BBC Radio 4", "do": "tv:digits:704"}, {"name": "Classic FM", "do": "tv:digits:731"}, {"name": "Volume up", "do": "tv:volume_up"}, {"name": "Volume down", "do": "tv:volume_down"}, {"name": "Channel up", "do": "tv:channel_up"}, {"name": "Channel down", "do": "tv:channel_down"}, {"name": "Radio off", "do": "tv:power"}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "talk", "name": "Talk", "about": "Things to say aloud to whoever is in the room.", "tiles": [{"name": "Yes", "do": "say:Yes", "style": {"bg": "#15803D"}}, {"name": "No", "do": "say:No"}, {"name": "Thank you", "do": "say:Thank you"}, {"name": "Please help me", "do": "say:Please help me", "style": {"bg": "#B91C1C"}}, {"name": "I'm thirsty", "do": "say:I'm thirsty"}, {"name": "I'm hungry", "do": "say:I'm hungry"}, {"name": "I'm in pain", "do": "say:I'm in pain", "style": {"bg": "#B91C1C"}}, {"name": "I need the toilet", "do": "say:I need the toilet"}, {"name": "I'm too hot", "do": "say:I'm too hot"}, {"name": "I'm too cold", "do": "say:I'm too cold"}, {"name": "Please move me", "do": "say:Please move me"}, {"name": "I'm tired", "do": "say:I'm tired"}, {"name": "Please wait", "do": "say:Please wait"}, {"name": "Come back later", "do": "say:Come back later"}, {"name": "I don't understand", "do": "say:I don't understand"}, {"name": "I'm fine", "do": "say:I'm fine"}]}, {"id": "fan", "name": "Fan", "about": "A fan on a smart plug: name the plug Fan in the Tapo app.", "tiles": [{"name": "Fan on / off", "do": "plug:fan:toggle"}, {"name": "Fan on", "do": "plug:fan:on"}, {"name": "Fan off", "do": "plug:fan:off"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "lights", "name": "Lights", "about": "Tapo bulbs: name them Lamp and Main in the Tapo app (or change these tiles to your names). The colours, brighter, dimmer and party are for every bulb.", "tiles": [{"name": "Lamp", "do": "light:lamp:toggle"}, {"name": "Main light", "do": "light:main:toggle"}, {"name": "All on", "do": "light:all:on"}, {"name": "All off", "do": "light:all:off", "style": {"bg": "#111827", "fg": "#9CA3AF"}}, {"name": "Brighter", "do": "light:all:up"}, {"name": "Dimmer", "do": "light:all:down"}, {"name": "Warm", "do": "light:all:warm", "style": {"bg": "#FDE68A", "fg": "#111827"}}, {"name": "Bright white", "do": "light:all:cool", "style": {"bg": "#F8FAFC", "fg": "#111827"}}, {"name": "Red", "do": "light:all:red", "style": {"bg": "#DC2626"}}, {"name": "Orange", "do": "light:all:orange", "style": {"bg": "#EA580C"}}, {"name": "Green", "do": "light:all:green", "style": {"bg": "#16A34A"}}, {"name": "Blue", "do": "light:all:blue", "style": {"bg": "#2563EB"}}, {"name": "Purple", "do": "light:all:purple", "style": {"bg": "#7C3AED"}}, {"name": "Pink", "do": "light:all:pink", "style": {"bg": "#DB2777"}}, {"name": "Low", "do": "light:all:10"}, {"name": "Party", "do": "light:all:party", "style": {"bg": "#C026D3"}}]}, {"id": "frame", "name": "Photo frame", "about": "Waiting for its recipe.", "tiles": [{"name": "Frame on / off", "do": ""}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "settings", "name": "Settings", "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. The cog (two taps) comes here with a helper's touch: touching a tile does it, whichever ways of pressing are on.", "tiles": [{"name": "Say the names", "do": "set:voice"}, {"name": "Sound switch", "do": "set:sound"}, {"name": "Head pointer", "do": "set:head"}, {"name": "Centre the head pointer", "do": "set:head:centre"}, {"name": "Highlight faster", "do": "set:step:faster"}, {"name": "Highlight slower", "do": "set:step:slower"}, {"name": "Set up the head pointer", "do": "go:head"}, {"name": "Help", "do": "open:help"}, {"name": "Highlight steps", "do": "set:scan"}, {"name": "Touch anywhere", "do": "set:touch"}, {"name": "Touch a tile", "do": "set:direct"}, {"name": "Change the tiles", "do": "open:tiles"}, {"name": "TV and tiles", "do": "go:setup"}, {"name": "Sound needed, less", "do": "set:level:less"}, {"name": "Sound needed, more", "do": "set:level:more"}, {"name": "Smart plugs", "do": "open:plugs"}], "helper": true}, {"id": "head", "name": "Head pointer", "about": "Setting the head pointer up, as tiles: each shows how it now stands.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Head pointer", "do": "set:head"}, {"name": "Chooses by", "do": "set:head:how"}, {"name": "Centre it", "do": "set:head:centre"}, {"name": "Side to side faster", "do": "set:head:x:faster"}, {"name": "Side to side slower", "do": "set:head:x:slower"}, {"name": "Up and down faster", "do": "set:head:y:faster"}, {"name": "Up and down slower", "do": "set:head:y:slower"}, {}, {"name": "Rest on a tile, shorter", "do": "set:head:rest:shorter"}, {"name": "Rest on a tile, longer", "do": "set:head:rest:longer"}, {"name": "Snap from nearer", "do": "set:head:reach:less"}, {"name": "Snap from further", "do": "set:head:reach:more"}, {"name": "Pull in less", "do": "set:head:pull:less"}, {"name": "Pull in more", "do": "set:head:pull:more"}, {}, {}], "helper": true}, {"id": "setup", "name": "TV and tiles", "helper": true, "about": "Setting up: finding the TV, pairing with it, and fetching the latest boards.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Find the TV", "do": "tv:find", "label": "TV_HOST == '' and 'Find the TV' or ('TV at ' .. TV_HOST)"}, {"name": "Pair with the TV", "do": "tv:pair"}, {"name": "Get the latest tiles", "do": "tiles:fetch"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "pair", "name": "The TV's code", "helper": true, "about": "The code an Android TV shows when it is paired: six characters, each a tile. The sixth sends it.", "bar": {"name": "TV and tiles", "do": "go:setup"}, "style": {"size": 24}, "tiles": [{"name": "0", "do": "tv:code:0"}, {"name": "1", "do": "tv:code:1"}, {"name": "2", "do": "tv:code:2"}, {"name": "3", "do": "tv:code:3"}, {"name": "4", "do": "tv:code:4"}, {"name": "5", "do": "tv:code:5"}, {"name": "6", "do": "tv:code:6"}, {"name": "7", "do": "tv:code:7"}, {"name": "8", "do": "tv:code:8"}, {"name": "9", "do": "tv:code:9"}, {"name": "A", "do": "tv:code:A"}, {"name": "B", "do": "tv:code:B"}, {"name": "C", "do": "tv:code:C"}, {"name": "D", "do": "tv:code:D"}, {"name": "E", "do": "tv:code:E"}, {"name": "F", "do": "tv:code:F"}]}]]==])
 -- DEVICES:END
 json = require("dkjson")                               -- for reading what Find the TV found
 PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
@@ -1063,7 +1065,7 @@ State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
 TILES, Current = {}, nil
 Ears, FromSound, Armed, Trouble = false, false, nil, ""     -- (Armed: the tile waiting for its second tap)
 HELPER, Notice, Code = false, "", ""                   -- a helper's touch; what setting up last said; the TV's code so far
-PlugStep, PlugAgain = "", false                        -- the last plug step asked for; whether it has been tried twice
+PlugStep, PlugAsk, PlugAgain, LightRest, PARTY = "", "", false, {}, nil   -- (the plug last asked, by name, and what of it; lights still to follow the first; a party going on)
 NowTile, NowBoard = nil, nil                           -- the tile whose steps are being done, and the board it is on
 Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
 EditScript, EditLabel, EditStyle = nil, nil, nil        -- and its script, label and style
@@ -1167,7 +1169,7 @@ end
 function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
 function Clock(on)                                     -- on while the highlight is moving, or a tile's steps are being done
   Ticking = on
-  Vml("SetProperty", "tmr", "IsEnabled", (on or Routine ~= nil or CogLeft > 0) and "true" or "false")
+  Vml("SetProperty", "tmr", "IsEnabled", (on or Routine ~= nil or CogLeft > 0 or PARTY ~= nil) and "true" or "false")
 end
 function Say(text)
   if not VOICE then return end
@@ -1249,6 +1251,17 @@ function Get(key) return Kept("my_" .. tostring(key), "") end
 function Put(key, value) Keep("my_" .. tostring(key), value) end
 function Refresh() if Shown == "main" then Show(Current) end end
 
+-- What the last word of a plug: or light: step asks of the device, in the phone's words: on, off, toggle; and for a
+-- bulb up, down, a brightness (1 to 100) or a colour by name. Nil if it's none of them.
+SHADES = { red = "colour:0:100", orange = "colour:28:100", yellow = "colour:55:100", green = "colour:120:100", cyan = "colour:180:100",
+            blue = "colour:240:100", purple = "colour:275:100", pink = "colour:320:75", warm = "white:2700", white = "white:4000", cool = "white:6500" }
+function PlugWhat(turn)
+  if turn == "on" or turn == "off" or turn == "toggle" or turn == "up" or turn == "down" then return turn end
+  local n = tonumber(turn)
+  if n then return n >= 1 and n <= 100 and ("bright:" .. math.floor(n)) or nil end
+  return SHADES[turn]
+end
+
 -- The plug someone means by a word: its name in the Tapo app (in any case), or its address. Nil if there's none.
 function PlugNamed(word)
   word = word:lower():gsub("^%s+", ""):gsub("%s+$", "")
@@ -1292,14 +1305,41 @@ function DoStep(step)
     Show(dev)
     return 300
   end
-  local which, turn = step:match("^plug:(.+):(%a+)$")
-  if which then                                        -- a smart plug: on, off, or whichever it isn't
-    if TAPO_USER == "" then return trouble("No smart plugs yet: Settings, then Smart plugs") end
-    local plug = PlugNamed(which)
-    if not plug then return trouble("There's no plug called " .. which .. " (Settings, Smart plugs, Find the plugs)") end
-    if turn ~= "on" and turn ~= "off" and turn ~= "toggle" then return trouble("A plug goes on, off or toggle: " .. step) end
-    PlugStep, PlugAgain = step, false
-    Vml("TapoPlug", turn, plug.host, TAPO_USER, TAPO_PASS, "Plugged")
+  local kind, which, turn = step:match("^(%a+):(.+):(%w+)$")
+  if kind == "plug" or kind == "light" then            -- a smart plug or a bulb, by name; or every bulb: all
+    if TAPO_USER == "" then return trouble("No smart plugs or lights yet: Settings, then Smart plugs") end
+    local those = {}
+    if which:lower() == "all" then
+      for _, plug in ipairs(PLUGS) do if tostring(plug.model or ""):match("^L") then those[#those + 1] = plug end end
+      if #those == 0 then return trouble("No lights found yet (Settings, Smart plugs, Find the plugs)") end
+    else
+      local plug = PlugNamed(which)
+      if not plug then return trouble("There's no plug or light called " .. which .. " (Settings, Smart plugs, Find the plugs)") end
+      those[1] = plug
+    end
+    if turn == "party" then                            -- every second and a half, each of them a new colour: see Tick
+      PARTY = { hosts = {}, hue = 0, left = 0 }
+      for i, plug in ipairs(those) do PARTY.hosts[i] = plug.host end
+      Trouble = ""
+      Foot()
+      Clock(Ticking)
+      return 300
+    end
+    local what = PlugWhat(turn)
+    if not what then return trouble("A plug or a light can't do that: " .. step) end
+    PARTY = nil
+    if #those == 1 then
+      PlugStep, PlugAsk, PlugAgain = which, what, false
+      Vml("TapoPlug", what, those[1].host, TAPO_USER, TAPO_PASS, "Plugged")
+    else
+      PlugStep, PlugAgain, LightRest = "", false, {}
+      if what == "toggle" then                         -- together: the first is switched, and the rest go the way it went
+        for i = 2, #those do LightRest[#LightRest + 1] = those[i].host end
+        Vml("TapoPlug", "toggle", those[1].host, TAPO_USER, TAPO_PASS, "LightsFollow")
+      else
+        for _, plug in ipairs(those) do Vml("TapoPlug", what, plug.host, TAPO_USER, TAPO_PASS, "Plugged") end
+      end
+    end
     return 700
   end
   local name = step:match("^run:(.+)$")
@@ -1547,6 +1587,16 @@ function Describe(step)
   elseif step:match("^plug:") then
     local which, turn = step:match("^plug:(.+):(%a+)$")
     text = which and ("switch the " .. which .. " plug" .. (turn == "toggle" and "" or (" " .. turn))) or step
+  elseif step:match("^light:") then
+    local which, turn = step:match("^light:(.+):(%w+)$")
+    local whose = which and (which:lower() == "all" and "the lights" or ("the " .. which .. " light"))
+    if not which then text = step
+    elseif turn == "toggle" then text = whose .. " on / off"
+    elseif turn == "up" then text = whose .. " brighter"
+    elseif turn == "down" then text = whose .. " dimmer"
+    elseif turn == "party" then text = whose .. ": party"
+    elseif tonumber(turn) then text = whose .. " at " .. turn .. "%"
+    else text = whose .. " " .. turn end
   else for _, k in ipairs(KINDS) do if k[2] == step then text = k[1] end end end
   return text .. times
 end
@@ -1646,7 +1696,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.35" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.36" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -1789,6 +1839,15 @@ LUA
 Interpreter=lua
 <<LUA
 -- Ten times a second while anything is happening.
+if PARTY then                                          -- a party: each light a new colour, every second and a half
+  PARTY.left = PARTY.left - 100
+  if PARTY.left <= 0 then
+    PARTY.left, PARTY.hue = 1500, (PARTY.hue + 67) % 360
+    for i, host in ipairs(PARTY.hosts) do
+      Vml("TapoPlug", "colour:" .. ((PARTY.hue + (i - 1) * 120) % 360) .. ":100", host, TAPO_USER, TAPO_PASS, "")
+    end
+  end
+end
 if CogLeft > 0 then                                    -- the second tap didn't come in time: the tile stands down
   CogLeft = CogLeft - 100
   if CogLeft <= 0 then
@@ -2106,7 +2165,7 @@ local found = json.decode(args[1] or "")
 if type(found) == "table" then
   local plugs = {}
   for _, plug in ipairs(found) do
-    if type(plug) == "table" and plug.host then plugs[#plugs + 1] = { name = plug.name ~= "" and plug.name or plug.host, host = plug.host } end
+    if type(plug) == "table" and plug.host then plugs[#plugs + 1] = { name = plug.name ~= "" and plug.name or plug.host, host = plug.host, model = plug.model } end
   end
   if #plugs > 0 or Shown == "plugs" then Keep("plugs", json.encode(plugs)) end
   Settings()
@@ -2116,9 +2175,8 @@ if Shown == "plugs" then
   return ShowPlugs(#found == 0 and "None answered. Are they on this Wi-Fi, and is Third-Party Compatibility on in the Tapo app?" or (#found .. " found."))
 end
 if PlugAgain and PlugStep ~= "" then                    -- a plug had moved: ask again, now it has been looked for
-  local which, turn = PlugStep:match("^plug:(.+):(%a+)$")
-  local plug = which and PlugNamed(which)
-  if plug then return Vml("TapoPlug", turn, plug.host, TAPO_USER, TAPO_PASS, "Plugged") end
+  local plug = PlugNamed(PlugStep)
+  if plug then return Vml("TapoPlug", PlugAsk, plug.host, TAPO_USER, TAPO_PASS, "Plugged") end
   Trouble = "The plug couldn't be reached. Is it plugged in?"
   Foot()
 end
@@ -2138,6 +2196,20 @@ elseif not PlugAgain and PlugStep ~= "" then
 else
   Trouble = (args[2] or "") ~= "" and args[2] or "The plug couldn't be reached."
 end
+Foot()
+LUA
+
+@Script LightsFollow
+Interpreter=lua
+<<LUA
+-- All the lights together: the first has been switched, and the rest go the way it went.
+if args[1] == "on" or args[1] == "off" then
+  for _, host in ipairs(LightRest or {}) do Vml("TapoPlug", args[1], host, TAPO_USER, TAPO_PASS, "Plugged") end
+  Trouble = ""
+else
+  Trouble = (args[2] or "") ~= "" and args[2] or "The light couldn't be reached."
+end
+LightRest = {}
 Foot()
 LUA
 
