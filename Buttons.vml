@@ -901,6 +901,7 @@ function Keep(key, value) Vml("SetSetting", key, tostring(value)) end
 -- ---- the devices as this phone has them: as they came, as fetched since, or as changed here
 TILES_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/boards/all.json"
 DRIVERS_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/drivers/all.json"
+if PACK and PACK.tiles then TILES_URL = PACK.tiles end   -- (a pack fetches its own boards; the drivers are everyone's)
 
 -- The drivers: how each kind of device is talked to, in Lua (drivers/*.lua in the repo). They come with the app
 -- and, like the boards, newer ones are fetched (Get the latest tiles), so a new kind of device needs no new app.

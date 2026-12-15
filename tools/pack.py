@@ -14,8 +14,10 @@ A pack is a folder, packs/NAME/, with pack.json:
     touch            (optional) true: touching a tile does that tile, from the start (there may be no Settings to say so)
     site             (optional) its name at vml.onl, for the Website card
 
-and this writes packs/NAME/NAME.vml (the whole app: Buttons.vml as it is, with those boards), which the pack's
-recipe.vml gives to Bob. Nothing of Buttons is copied by hand, so a pack is as new as the Buttons it was made from:
+and this writes packs/NAME/NAME.vml (the whole app: Buttons.vml as it is, with those boards, and the boards for
+setting up behind a cog: a pack can do all that Buttons can, it only doesn't show it), which the pack's recipe.vml
+gives to Bob; and packs/NAME/all.json, which is what the pack fetches as its latest tiles (the drivers it fetches are
+everyone's: a new kind of device needs no new app). Nothing of Buttons is copied by hand, so a pack is as new as the Buttons it was made from:
 tools/boards.py makes the packs again whenever it runs. The app's Android name and key, once Bob has made it one,
 are kept in the made file and carried over.
 """
@@ -53,11 +55,19 @@ def make(folder):
         if len(board["tiles"]) != 16:
             sys.exit(f"{folder.name}: {board_id} has {len(board['tiles'])} tiles; there are 16 places")
         boards.append(board)
+    # everything else Buttons can do comes too, out of the way: the boards for setting up (Settings and what it
+    # leads to: smart plugs, the TV, changing the tiles, the latest tiles and drivers), reached from a cog
+    for file in json.loads((HERE / "boards" / "index.json").read_text()):
+        board = json.loads((HERE / "boards" / file).read_text(encoding="utf-8"))
+        if board.get("helper") and board["id"] not in pack["boards"]:
+            boards.append(steps(board, start))
+    (folder / "all.json").write_text(json.dumps(boards, ensure_ascii=False), encoding="utf-8")   # what this pack fetches as its latest tiles
     text = (HERE / "Buttons.vml").read_text(encoding="utf-8")
     engine = re.search(r"^Version=(\S+)", text, re.M).group(1)
     a, b = text.index(BEGIN), text.index(END)
     drivers = next(line for line in text[a:b].splitlines() if line.startswith("DRIVERSRC = "))
-    says = {"name": name, "engine": engine, "setup": pack.get("setup", ""), "touch": pack.get("touch") is True}
+    says = {"name": name, "engine": engine, "setup": pack.get("setup", ""), "touch": pack.get("touch") is True,
+            "tiles": f"https://raw.githubusercontent.com/wallisoft/buttons/main/packs/{folder.name}/all.json"}
     packed, said = json.dumps(boards, ensure_ascii=False), json.dumps(says, ensure_ascii=False)
     if "]==]" in packed + said:
         sys.exit(f"{folder.name}: a board has ]==] in it, which can't be carried")

@@ -17,7 +17,8 @@
    },
    "corner": {
     "name": "⚙",
-    "do": "open:plugs",
+    "do": "",
+    "script": "Go('settings'); Helper()",
     "always": true,
     "twice": true,
     "style": {

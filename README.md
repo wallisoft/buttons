@@ -120,4 +120,5 @@ being where it opens) and a `recipe.vml` for Bob. `python3 tools/pack.py` makes 
 `Buttons.vml` as it stands, so a pack is never a copy to keep up: it is as new as the Buttons it was made from.
 
 `packs/lights/` is the first: two big tiles, a lamp and a light, on and off, with the dimmer, the colours and a
-party behind the sun. It has no Home, no cog and no changing of tiles: only what it is for.
+party behind the sun. Everything else Buttons can do is still there, out of the way: a cog on the second board leads to Settings, and from
+there to smart plugs, changing the tiles, and the latest tiles and drivers (so a new kind of device needs no new app).
