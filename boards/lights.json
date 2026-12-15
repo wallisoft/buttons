@@ -100,5 +100,9 @@
     "bg": "#C026D3"
    }
   }
- ]
+ ],
+ "bar": {
+  "name": "Lamp and light",
+  "do": "go:lamp"
+ }
 }

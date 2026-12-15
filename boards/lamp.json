@@ -1,0 +1,42 @@
+{
+ "id": "lamp",
+ "name": "Lamp and light",
+ "big": true,
+ "about": "Two big tiles and nothing else: a lamp and the main light, on and off. Each comes on the way it was left (how bright, what colour, a party). The corner goes to the Lights board, to change that. Name the bulbs Lamp and Main in the Tapo app, or change the tiles to your names.",
+ "corner": {
+  "name": "☀",
+  "do": "go:lights",
+  "always": true,
+  "style": {
+   "bg": "#111827",
+   "fg": "#FACC15"
+  },
+  "twice": false
+ },
+ "tiles": [
+  {
+   "name": "Lamp",
+   "do": "light:lamp:toggle",
+   "always": true
+  },
+  {
+   "name": "Light",
+   "do": "light:main:toggle",
+   "always": true
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
+}
