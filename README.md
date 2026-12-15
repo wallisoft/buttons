@@ -111,3 +111,13 @@ Tapo app, or change the tiles to your names.
 
 `tools/fake_tapo.py PORT` is a pretend plug for trying a client against (it needs python-kasa, whose own client
 it has been checked with).
+
+## Packs: a few boards as an app of their own
+
+Buttons runs whatever boards it is given, so a set of boards can be an app in its own right, with its own name and
+icon. A pack is a folder, `packs/NAME/`, with a `pack.json` (its name, version, icon, the boards it has, the first
+being where it opens) and a `recipe.vml` for Bob. `python3 tools/pack.py` makes the pack's app (`NAME.vml`) from
+`Buttons.vml` as it stands, so a pack is never a copy to keep up: it is as new as the Buttons it was made from.
+
+`packs/lights/` is the first: two big tiles, a lamp and a light, on and off, with the dimmer, the colours and a
+party behind the sun. It has no Home, no cog and no changing of tiles: only what it is for.

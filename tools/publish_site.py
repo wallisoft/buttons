@@ -19,10 +19,17 @@ APK = Path.home() / ".cache/bob/Buttons/Android/Buttons.apk"
 
 
 def main(argv):
-    if len(argv) != 1:
+    if len(argv) not in (1, 2):
         print(__doc__)
         return 2
     version = argv[0]
+    global SITE, APK
+    name, pages_from = "Buttons", HERE / "site"
+    if len(argv) == 2:                                   # a pack: python3 tools/publish_site.py VERSION lights
+        import json
+        pack = json.loads((HERE / "packs" / argv[1] / "pack.json").read_text(encoding="utf-8"))
+        name, SITE, pages_from = pack["name"], pack["site"], HERE / "packs" / argv[1] / "site"
+        APK = Path.home() / f".cache/bob/{name}/Android/{name}.apk"
     try:
         import vml  # noqa: F401
     except ImportError:
@@ -40,7 +47,7 @@ def main(argv):
     with tempfile.TemporaryDirectory() as tmp:
         pages = Path(tmp) / "site.zip"
         with zipfile.ZipFile(pages, "w", zipfile.ZIP_DEFLATED) as z:
-            for f in sorted((HERE / "site").iterdir()):
+            for f in sorted(pages_from.iterdir()):
                 if f.name == "index.html":
                     text = re.sub(r"version [0-9][0-9.]*[0-9]", "version " + version, f.read_text(encoding="utf-8"))
                     z.writestr("index.html", text)
@@ -50,7 +57,7 @@ def main(argv):
     if not got.get("ok"):
         print("vml.onl said no: " + str(got.get("error") or got))
         return 1
-    print(f"Buttons {version} is at {got.get('url')}: {got.get('files')} pages, and the app ({got.get('apk_bytes', 0) // 1024} KB) at {got.get('apk')}")
+    print(f"{name} {version} is at {got.get('url')}: {got.get('files')} pages, and the app ({got.get('apk_bytes', 0) // 1024} KB) at {got.get('apk')}")
     return 0
 
 

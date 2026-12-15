@@ -11,6 +11,8 @@
 #   channel tiles stay lit for a few seconds so another press gives one more.
 #   Left alone for two laps, it goes back to rest.
 #
+#   A pack (packs/NAME/) is this same app with a few of the boards and a name and an icon of its
+#   own: an app in its own right, made by tools/pack.py. PACK is what a pack says of itself (nil here).
 #   The tiles are on boards. Buttons opens on the Home board, whose tiles
 #   lead to the others (TV, Radio, Talk...); the bar along the top of those
 #   leads back. None of that is built in: a board is a file of tiles, the
@@ -42,7 +44,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.39
+Version=0.40
 Icon=buttons.png
 Width=360
 Height=640
@@ -1077,7 +1079,7 @@ function Settings()
   STEP_MS  = tonumber(Kept("step", "1500")) or 1500   -- how long each tile stays lit
   SCAN     = Kept("scan", "on") ~= "off"              -- a press starts the highlight stepping through the tiles
   TOUCH    = Kept("touch", "on") ~= "off"             -- a touch anywhere is a press
-  DIRECT   = Kept("direct", "off") == "on"            -- touching a tile does that tile, like an ordinary remote
+  DIRECT   = Kept("direct", (PACK and PACK.touch) and "on" or "off") == "on"            -- touching a tile does that tile, like an ordinary remote
   SOUND    = Kept("sound", "off") == "on"             -- a sound is a press
   LEVEL    = Kept("sound_level", "5")                 -- how readily: 1 (only a loud one) to 10 (a quiet one will do)
   HEAD_HOW = Kept("head_how", "dwell")                -- how the head pointer chooses: dwell (rest on a tile), blink, mouth
@@ -1273,7 +1275,7 @@ end
 -- The footer: which Buttons this is; or, in amber, what went wrong with the last thing asked for.
 function Foot()
   Vml("SetProperty", "lblFoot", "Foreground", Trouble ~= "" and "#F59E0B" or "#6B7280")
-  Vml("SetProperty", "lblFoot", "Text", Trouble ~= "" and Trouble or ("Buttons " .. VERSION .. "  ·  made with Visualised"))
+  Vml("SetProperty", "lblFoot", "Text", Trouble ~= "" and Trouble or (PACK and (PACK.name .. " " .. VERSION .. "  ·  Buttons " .. tostring(PACK.engine)) or ("Buttons " .. VERSION .. "  ·  made with Visualised")))
 end
 
 function Resting()
@@ -1438,6 +1440,7 @@ function DoStep(step)
   end
   local kind, which, turn = step:match("^(%a+):(.+):(%w+)$")
   if kind == "plug" or kind == "light" then            -- a smart plug or a bulb, by name; or every bulb: all
+    if TAPO_USER == "" and PACK and PACK.setup == "plugs" then return DoStep("open:plugs") end   -- (a pack: straight to setting up)
     if TAPO_USER == "" then return trouble("No smart plugs or lights yet: Settings, then Smart plugs") end
     local those = {}
     if which:lower() == "all" then
@@ -1835,7 +1838,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.39" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.40" end              -- (a phone page may not know its window's Version)
 LoadDrivers()
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
@@ -1848,6 +1851,7 @@ Listen()
 Head(true)
 Foot()
 Rest()
+if PACK and PACK.setup == "plugs" and TAPO_USER == "" then DoStep("open:plugs") end   -- a pack's first run: its account
 LUA
 
 @Script Press

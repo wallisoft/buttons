@@ -1,0 +1,2389 @@
+# Lights: a pack of Buttons 0.40 (made by tools/pack.py from packs/lights/pack.json: change that, or Buttons.vml, not this)
+# ============================================================================
+# Buttons: one big button to run the telly.
+#
+#   A switch plugged in through a switch interface (it types a key) is always a press. And
+#   Three ways to press, each switched on or off on the Settings board (the cog goes there):
+#     - touch anywhere: the whole screen is the button;
+#     - a sound: a grunt or a call that stands out from the room;
+#     - touch a tile: like an ordinary remote, for someone who can aim.
+#   With the first two, a press starts a highlight stepping from tile to tile,
+#   saying each one; press again when the one you want is lit. Volume and
+#   channel tiles stay lit for a few seconds so another press gives one more.
+#   Left alone for two laps, it goes back to rest.
+#
+#   A pack (packs/NAME/) is this same app with a few of the boards and a name and an icon of its
+#   own: an app in its own right, made by tools/pack.py. PACK is what a pack says of itself (nil here).
+#   The tiles are on boards. Buttons opens on the Home board, whose tiles
+#   lead to the others (TV, Radio, Talk...); the bar along the top of those
+#   leads back. None of that is built in: a board is a file of tiles, the
+#   bar is a tile like any other, and any tile can do anything, so Home can
+#   be whatever suits. It reopens on the board it was left on. The bar
+#   lights first, so the way back is always one press away.
+#
+#   What the tiles are comes from devices/ (a file for each device: TV, Radio,
+#   Talk...). The app carries a copy; Settings can fetch newer ones, and any
+#   tile can be changed on the phone: its name, and what it does (a TV key, a
+#   channel number, something to say aloud).
+#
+#   Nothing about a tile is built in. Beside its name and its steps, a tile
+#   can have a style (its colours, the size of its writing), a script (Lua,
+#   run when it is chosen) and a label (Lua, for what it says on it); a board
+#   can have a style for all its tiles and scripts for them to run. The
+#   settings are tiles too, on boards of their own.
+#
+#   The cog never starts anything: tap it once and it asks to be tapped
+#   again, so it can't be opened by a stray touch.
+#
+#   The phone drives the telly itself, over the Wi-Fi: nothing else is needed.
+#   Settings finds the TV and, for an Android TV, pairs with it once (the TV
+#   shows a code; it is typed in here). If something goes wrong the footer
+#   says what.
+#
+#   Made with Visualised.
+# ============================================================================
+
+@Window Buttons
+Title=Lights
+Version=1.0
+Icon=icon.png
+Width=360
+Height=640
+OnOpened=Start
+OnKeyDown=Key
+AndroidPackage=io.visualised.made.lights.k7b1ce6cd
+AndroidKey=7b1ce6cd
+
+@Canvas c
+Parent=Buttons
+Background=#0B1220
+
+# --- the remote: the device along the top with the cog beside it, sixteen tiles, the status line, the footer ---
+
+@Button t1
+Parent=c
+Canvas.Left=6
+Canvas.Top=6
+Width=296
+Height=44
+FontSize=17
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Home
+OnClick=Press
+
+@Button btnCog
+Parent=c
+Canvas.Left=308
+Canvas.Top=6
+Width=46
+Height=44
+FontSize=20
+CornerRadius=10
+Background=#111827
+Foreground=#9CA3AF
+Content=⚙
+OnClick=Press
+
+@Button t2
+Parent=c
+Canvas.Left=6
+Canvas.Top=56
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t3
+Parent=c
+Canvas.Left=6
+Canvas.Top=120
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t4
+Parent=c
+Canvas.Left=6
+Canvas.Top=184
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t5
+Parent=c
+Canvas.Left=6
+Canvas.Top=248
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t6
+Parent=c
+Canvas.Left=6
+Canvas.Top=312
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t7
+Parent=c
+Canvas.Left=6
+Canvas.Top=376
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t8
+Parent=c
+Canvas.Left=6
+Canvas.Top=440
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t9
+Parent=c
+Canvas.Left=6
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t10
+Parent=c
+Canvas.Left=182
+Canvas.Top=56
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t11
+Parent=c
+Canvas.Left=182
+Canvas.Top=120
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t12
+Parent=c
+Canvas.Left=182
+Canvas.Top=184
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t13
+Parent=c
+Canvas.Left=182
+Canvas.Top=248
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t14
+Parent=c
+Canvas.Left=182
+Canvas.Top=312
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t15
+Parent=c
+Canvas.Left=182
+Canvas.Top=376
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t16
+Parent=c
+Canvas.Left=182
+Canvas.Top=440
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t17
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button btnStatus
+Parent=c
+Canvas.Left=6
+Canvas.Top=568
+Width=348
+Height=50
+FontSize=16
+CornerRadius=10
+Background=#0B1220
+Foreground=#9CA3AF
+Content=Touch anywhere to start
+OnClick=Press
+
+# the footer: which Buttons this is, so there's no doubt which build is on the phone (or, in amber, what went wrong)
+@TextBlock lblFoot
+Parent=c
+Canvas.Left=6
+Canvas.Top=621
+Width=348
+Height=16
+FontSize=11
+TextAlignment=Center
+Foreground=#6B7280
+Text=Buttons
+
+# right beside the box, so it is still in sight with the keyboard up
+# --- changing a tile: what it says, what it does -----------------------------------------------------------
+
+@TextBlock lblEdit
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=290
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=Tile
+IsVisible=false
+
+@TextBlock lblName
+Parent=c
+Canvas.Left=12
+Canvas.Top=54
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=What the tile says
+IsVisible=false
+
+@TextBox txtName
+Parent=c
+Canvas.Left=6
+Canvas.Top=74
+Width=348
+Height=44
+FontSize=18
+Text=
+IsVisible=false
+
+@TextBlock lblSteps
+Parent=c
+Canvas.Left=12
+Canvas.Top=122
+Width=336
+Height=50
+FontSize=13
+TextWrapping=Wrap
+Foreground=#FFFFFF
+Text=
+IsVisible=false
+
+@Button btnKind
+Parent=c
+Canvas.Left=6
+Canvas.Top=176
+Width=348
+Height=44
+FontSize=14
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Does: nothing yet
+IsVisible=false
+OnClick=EditKind
+
+@TextBlock lblValue
+Parent=c
+Canvas.Left=12
+Canvas.Top=224
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=
+IsVisible=false
+
+@TextBox txtValue
+Parent=c
+Canvas.Left=6
+Canvas.Top=242
+Width=348
+Height=40
+FontSize=18
+Text=
+IsVisible=false
+
+@Button btnAdd
+Parent=c
+Canvas.Left=6
+Canvas.Top=288
+Width=170
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Add this step
+IsVisible=false
+OnClick=AddStep
+
+@Button btnUndo
+Parent=c
+Canvas.Left=182
+Canvas.Top=288
+Width=172
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Remove last step
+IsVisible=false
+OnClick=UndoStep
+
+@TextBlock lblEditNote
+Parent=c
+Canvas.Left=12
+Canvas.Top=332
+Width=336
+Height=30
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=
+IsVisible=false
+
+@Button btnSave
+Parent=c
+Canvas.Left=6
+Canvas.Top=366
+Width=348
+Height=50
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#22C55E
+Foreground=#111827
+Content=Save
+IsVisible=false
+OnClick=SaveTile
+
+@Button btnClear
+Parent=c
+Canvas.Left=6
+Canvas.Top=422
+Width=348
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Leave this place empty
+IsVisible=false
+OnClick=ClearTile
+
+@Button btnReset
+Parent=c
+Canvas.Left=6
+Canvas.Top=468
+Width=348
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Put this whole board back as it came
+IsVisible=false
+OnClick=ResetDevice
+
+@Button btnColour
+Parent=c
+Canvas.Left=6
+Canvas.Top=518
+Width=170
+Height=44
+FontSize=14
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Colour
+IsVisible=false
+OnClick=EditColour
+
+@Button btnAlways
+Parent=c
+Canvas.Left=182
+Canvas.Top=518
+Width=172
+Height=44
+FontSize=14
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Always touchable: off
+IsVisible=false
+OnClick=EditAlways
+
+@Button btnBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=BackEdit
+
+# --- help: what a tile's steps can be, with examples ------------------------------------------------------
+
+@TextBlock lblHelp
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=336
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=What a tile can do
+IsVisible=false
+
+@TextBlock h1
+Parent=c
+Canvas.Left=12
+Canvas.Top=48
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=A tile does one or more steps, in order. Written out, steps have a semicolon between them.
+IsVisible=false
+
+@TextBlock h2
+Parent=c
+Canvas.Left=12
+Canvas.Top=87
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:digits:14    the TV channel numbered 14
+IsVisible=false
+
+@TextBlock h3
+Parent=c
+Canvas.Left=12
+Canvas.Top=126
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:volume_up   tv:volume_down   tv:mute   tv:channel_up   tv:channel_down
+IsVisible=false
+
+@TextBlock h4
+Parent=c
+Canvas.Left=12
+Canvas.Top=165
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:power  swaps on and off.   tv:on  and  tv:off  only act if it isn't so already
+IsVisible=false
+
+@TextBlock h5
+Parent=c
+Canvas.Left=12
+Canvas.Top=204
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:app:netflix    open an app on the TV (netflix, youtube, iplayer)
+IsVisible=false
+
+@TextBlock h6
+Parent=c
+Canvas.Left=12
+Canvas.Top=243
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=say:I'm thirsty    said aloud
+IsVisible=false
+
+@TextBlock h7
+Parent=c
+Canvas.Left=12
+Canvas.Top=282
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=wait:3    wait 3 seconds
+IsVisible=false
+
+@TextBlock h8
+Parent=c
+Canvas.Left=12
+Canvas.Top=321
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=go:talk    show another board. A name there's no board for makes one
+IsVisible=false
+
+@TextBlock h9
+Parent=c
+Canvas.Left=12
+Canvas.Top=360
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=x5 after a step does it 5 times:    tv:volume_down x5
+IsVisible=false
+
+@TextBlock h10
+Parent=c
+Canvas.Left=12
+Canvas.Top=399
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=Radio 2:    tv:on; wait:3; tv:digits:702
+IsVisible=false
+
+@TextBlock h11
+Parent=c
+Canvas.Left=12
+Canvas.Top=438
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=plug:fan:toggle    a smart plug, by its name in the Tapo app (also :on, :off). light:lamp:toggle a bulb (or light:all:), and :up :down :50 :red :warm :party
+IsVisible=false
+
+@TextBlock h12
+Parent=c
+Canvas.Left=12
+Canvas.Top=477
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=Quieter, and say so:    tv:volume_down x5; say:Quieter; go:talk
+IsVisible=false
+
+@TextBlock h13
+Parent=c
+Canvas.Left=12
+Canvas.Top=516
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=A press while a tile's steps are running stops them.
+IsVisible=false
+
+@Button btnHelpBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=HelpBack
+
+@Button btnHelpE
+Parent=c
+Canvas.Left=308
+Canvas.Top=8
+Width=46
+Height=34
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#111827
+Foreground=#9CA3AF
+Content=?
+IsVisible=false
+OnClick=Help
+
+# --- smart plugs: the account they belong to, and finding them ---------------------------------------------------
+
+@TextBlock lblPlugs
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=336
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=Smart plugs
+IsVisible=false
+
+@TextBlock lblPHow
+Parent=c
+Canvas.Left=12
+Canvas.Top=48
+Width=336
+Height=66
+FontSize=12
+TextWrapping=Wrap
+Foreground=#9CA3AF
+Text=For TP-Link Tapo plugs and bulbs. In the Tapo app, tap your picture (top left) or Me, then Third-Party Services, and switch on Third-Party Compatibility. Then give Buttons the account they are set up on: it stays on this phone.
+IsVisible=false
+
+@TextBlock lblPUser
+Parent=c
+Canvas.Left=12
+Canvas.Top=120
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=The TP-Link account's email
+IsVisible=false
+
+@TextBox txtPUser
+Parent=c
+Canvas.Left=6
+Canvas.Top=140
+Width=348
+Height=44
+FontSize=16
+Text=
+IsVisible=false
+
+@TextBlock lblPPass
+Parent=c
+Canvas.Left=12
+Canvas.Top=192
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=Its password
+IsVisible=false
+
+@TextBox txtPPass
+Parent=c
+Canvas.Left=6
+Canvas.Top=212
+Width=348
+Height=44
+FontSize=16
+IsPassword=true
+Text=
+IsVisible=false
+
+@Button btnPFind
+Parent=c
+Canvas.Left=6
+Canvas.Top=268
+Width=348
+Height=50
+FontSize=17
+FontWeight=Bold
+CornerRadius=10
+Background=#FACC15
+Foreground=#111827
+Content=Find the plugs
+IsVisible=false
+OnClick=PlugsFind
+
+@TextBlock lblPNote
+Parent=c
+Canvas.Left=12
+Canvas.Top=328
+Width=336
+Height=200
+FontSize=13
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=
+IsVisible=false
+
+@Button btnPBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=PlugsBack
+
+@Timer tmr
+Parent=c
+Interval=100
+IsEnabled=false
+OnTick=Tick
+
+# ============================================================================
+# Scripts. Start runs when the form opens and holds everything the others share.
+# ============================================================================
+
+@Script Start
+Interpreter=lua
+<<LUA
+-- The boards Buttons comes with: sixteen tiles each, and a bar. (In here a board is still called a device.) Each tile: its name and what it does ("" = Buttons can't do it yet; {} = an empty place):
+--   tv:power, tv:volume_up...   a key on the TV          tv:digits:14   a TV channel, by number
+--   tv:on, tv:off               on, or off, whichever it is now      tv:app:netflix   open an app on the TV
+--   say:I'm thirsty             said aloud               wait:3   wait that many seconds
+--   go:talk                     show another device's tiles
+--   plug:fan:toggle, plug:fan:on, plug:fan:off    a smart plug, by the name it has in the Tapo app
+--   light:lamp:toggle (:on, :off), light:lamp:up, :down, :50 (percent), :red :orange :yellow :green :cyan :blue
+--     :purple :pink :warm :white :cool, :party    a bulb, by its name in the Tapo app; light:all:... is every bulb
+--   set:voice, set:sound, set:head    a setting, on to off or off to on (the tile shows which)
+--   set:scan, set:touch, set:direct   the ways of pressing, on or off
+--   set:step:faster, set:step:slower, set:head:centre
+--   open:tiles, open:plugs, open:help    the pages that need a keyboard
+--   tv:find, tv:pair, tv:code:7, tiles:fetch    setting up: find the TV, pair with it, fetch the latest boards
+-- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
+-- DEVICES:BEGIN (the Lights pack: made from packs/lights/pack.json by tools/pack.py)
+json = json or require("dkjson")
+PACKAGED = json.decode([==[[{"id": "home", "name": "Lamp and light", "big": true, "about": "Two big tiles and nothing else: a lamp and the main light, on and off. Each comes on the way it was left (how bright, what colour, a party). The corner goes to the Lights board, to change that. Name the bulbs Lamp and Main in the Tapo app, or change the tiles to your names.", "corner": {"name": "☀", "do": "go:lights", "always": true, "style": {"bg": "#111827", "fg": "#FACC15"}, "twice": false}, "tiles": [{"name": "Lamp", "do": "light:lamp:toggle", "always": true}, {"name": "Light", "do": "light:main:toggle", "always": true}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "lights", "name": "Dimmer and colours", "about": "Tapo bulbs: name them Lamp and Main in the Tapo app (or change these tiles to your names). The colours, brighter, dimmer and party are for every bulb.", "tiles": [{"name": "Lamp", "do": "light:lamp:toggle"}, {"name": "Main light", "do": "light:main:toggle"}, {"name": "All on", "do": "light:all:on"}, {"name": "All off", "do": "light:all:off", "style": {"bg": "#111827", "fg": "#9CA3AF"}}, {"name": "Brighter", "do": "light:all:up"}, {"name": "Dimmer", "do": "light:all:down"}, {"name": "Warm", "do": "light:all:warm", "style": {"bg": "#FDE68A", "fg": "#111827"}}, {"name": "Bright white", "do": "light:all:cool", "style": {"bg": "#F8FAFC", "fg": "#111827"}}, {"name": "Red", "do": "light:all:red", "style": {"bg": "#DC2626"}}, {"name": "Orange", "do": "light:all:orange", "style": {"bg": "#EA580C"}}, {"name": "Green", "do": "light:all:green", "style": {"bg": "#16A34A"}}, {"name": "Blue", "do": "light:all:blue", "style": {"bg": "#2563EB"}}, {"name": "Purple", "do": "light:all:purple", "style": {"bg": "#7C3AED"}}, {"name": "Pink", "do": "light:all:pink", "style": {"bg": "#DB2777"}}, {"name": "Low", "do": "light:all:10"}, {"name": "Party", "do": "light:all:party", "style": {"bg": "#C026D3"}}], "bar": {"name": "Lamp and light", "do": "go:home"}, "corner": {"name": "⚙", "do": "open:plugs", "always": true, "twice": true, "style": {"bg": "#111827", "fg": "#9CA3AF"}}}]]==])
+DRIVERSRC = json.decode([==[{"lan": "-- Lan: what every driver of a device needs. A driver is Lua, fetched from the repo like the boards are, so a new\n-- kind of device is a file here and not a new build of the app. The app gives it three things and no more:\n--   Vml(\"LanRequest\", ...)   one web request to a device on the local network (bytes as hex)\n--   Vml(\"LanScan\", ...)      what on the network has a port open\n--   Vml(\"Crypt\", ...)        hashes, AES and random bytes (hex)\n-- and this wraps them so that a driver can say what to do next as a function.\nLan = {}\nlocal waiting, asked = {}, 0\n\nlocal function later(done)\n  asked = asked + 1\n  waiting[tostring(asked)] = done\n  return tostring(asked)\nend\n\n-- (The app runs this, by name, with each answer: the tag says whose it is.)\nfunction LanBack(tag, a, b, c, d)\n  local done = waiting[tostring(tag)]\n  waiting[tostring(tag)] = nil\n  if done then done(a or \"\", b or \"\", c or \"\", d or \"\") end\nend\n\nfunction Lan.hex(text) return (tostring(text):gsub(\".\", function(ch) return string.format(\"%02x\", ch:byte()) end)) end\nfunction Lan.text(hex) return (tostring(hex):gsub(\"%x%x\", function(h) return string.char(tonumber(h, 16)) end)) end\nfunction Lan.hash(how, hex) return Vml(\"Crypt\", how, hex) end\nfunction Lan.works() return Vml(\"Crypt\", \"random\", \"1\") ~= \"\" end   -- (an older app hasn't these: it has its own way)\n\n-- done(status, body as hex, the answer's headers as lines, what went wrong or \"\")\nfunction Lan.request(method, url, headers, body, done)\n  Vml(\"LanRequest\", method, url, headers or \"\", body or \"\", \"LanBack\", later(done))\nend\n\n-- done(a list of { host = \"192.168.1.60\", port = 80 }, what went wrong or \"\")\nfunction Lan.scan(ports, done)\n  Vml(\"LanScan\", ports, \"LanBack\", later(function(found, problem)\n    local list = found ~= \"\" and json.decode(found) or nil\n    done(type(list) == \"table\" and list or {}, problem)\n  end))\nend\n\nlocal B64 = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\"\nfunction Lan.unbase64(text)\n  local bits, out = \"\", {}\n  for ch in tostring(text):gsub(\"[^%w%+/]\", \"\"):gmatch(\".\") do\n    local n = B64:find(ch, 1, true) - 1\n    for i = 5, 0, -1 do bits = bits .. ((n >> i) & 1) end\n  end\n  for byte in bits:gmatch(\"%d%d%d%d%d%d%d%d\") do out[#out + 1] = string.char(tonumber(byte, 2)) end\n  return table.concat(out)\nend\n", "tapo": "-- TP-Link Tapo plugs and bulbs (P100, P110, L510, L530...), over the home Wi-Fi. The owner must have switched on\n-- Third-Party Compatibility in the Tapo app. The account (its email and password) is checked by the device itself:\n-- it never leaves the network. TP-Link doesn't support this way in, and a firmware update can close it.\nlocal T = { name = \"tapo\", about = \"TP-Link Tapo plugs and bulbs\" }\nlocal sessions = {}                                    -- host -> what a handshake agreed\n\nlocal function sha256(hex) return Lan.hash(\"sha256\", hex) end\nlocal function clamp(n, low, high) return math.max(low, math.min(high, math.floor(tonumber(n) or low))) end\nlocal function post(host, path, body, cookie, done)\n  Lan.request(\"POST\", \"http://\" .. host .. path, \"Content-Type: application/octet-stream\" .. (cookie and (\"\\nCookie: \" .. cookie) or \"\"), body, done)\nend\n\n-- The handshake: both ends show they know the account, and agree a key. done(session) or done(nil, why not):\n-- \"not yours\" if the device doesn't know that account.\nlocal function handshake(host, account, done)\n  local mine = Lan.hash(\"random\", \"16\")\n  post(host, \"/app/handshake1\", mine, nil, function(status, body, headers, problem)\n    if problem ~= \"\" then return done(nil, problem) end\n    if status ~= \"200\" or #body ~= 96 then return done(nil, \"That isn't a Tapo device.\") end\n    local theirs, shown = body:sub(1, 32), body:sub(33)\n    local cookie = (\"\\n\" .. headers):match(\"\\nset%-cookie: ([^;\\n]+)\")\n    local user, pass = Lan.hex(account.user), Lan.hex(account.pass)\n    -- how the account is hashed: the way newer devices do, then the way older ones did\n    local newer = sha256(Lan.hash(\"sha1\", user) .. Lan.hash(\"sha1\", pass))\n    local older = Lan.hash(\"md5\", Lan.hash(\"md5\", user) .. Lan.hash(\"md5\", pass))\n    local known, proof\n    if sha256(mine .. theirs .. newer) == shown then known, proof = newer, sha256(theirs .. mine .. newer)\n    elseif sha256(mine .. older) == shown then known, proof = older, sha256(theirs .. older)\n    else return done(nil, \"not yours\") end\n    post(host, \"/app/handshake2\", proof, cookie, function(status2, _, _, problem2)\n      if problem2 ~= \"\" then return done(nil, problem2) end\n      if status2 ~= \"200\" then return done(nil, \"The device said \" .. status2 .. \".\") end\n      local iv = sha256(Lan.hex(\"iv\") .. mine .. theirs .. known)\n      local seq = tonumber(iv:sub(57, 64), 16)\n      if seq > 0x7fffffff then seq = seq - 0x100000000 end\n      done({ cookie = cookie, seq = seq, iv = iv:sub(1, 24),\n             key = sha256(Lan.hex(\"lsk\") .. mine .. theirs .. known):sub(1, 32),\n             sig = sha256(Lan.hex(\"ldk\") .. mine .. theirs .. known):sub(1, 56) })\n    end)\n  end)\nend\n\n-- One request, encrypted, and its answer: done(the result) or done(nil, why not, whether a new handshake might help).\nlocal function ask(host, s, text, done)\n  s.seq = s.seq + 1\n  if s.seq > 0x7fffffff then s.seq = s.seq - 0x100000000 end\n  local seq = string.format(\"%08x\", s.seq & 0xffffffff)\n  local iv = s.iv .. seq\n  local secret = Vml(\"Crypt\", \"aes-cbc-encrypt\", s.key, iv, Lan.hex(text))\n  post(host, \"/app/request?seq=\" .. math.tointeger(s.seq), sha256(s.sig .. seq .. secret) .. secret, s.cookie, function(status, body, _, problem)\n    if problem ~= \"\" then return done(nil, problem, true) end\n    if status ~= \"200\" or #body <= 64 then return done(nil, \"The device's answer couldn't be read.\", true) end\n    local got = json.decode(Lan.text(Vml(\"Crypt\", \"aes-cbc-decrypt\", s.key, iv, body:sub(65))))\n    if type(got) ~= \"table\" then return done(nil, \"The device's answer couldn't be read.\", true) end\n    if (tonumber(got.error_code) or 0) ~= 0 then return done(nil, \"The device refused (\" .. tostring(got.error_code) .. \").\") end\n    done(type(got.result) == \"table\" and got.result or {})\n  end)\nend\n\n-- (once more with a new handshake: a session only lasts so long)\nlocal function request(host, account, text, done, again)\n  local function go(s)\n    ask(host, s, text, function(got, problem, lost)\n      if lost and not again then\n        sessions[host] = nil\n        return request(host, account, text, done, true)\n      end\n      done(got, problem or \"\")\n    end)\n  end\n  if sessions[host] then return go(sessions[host]) end\n  handshake(host, account, function(s, problem)\n    if not s then return done(nil, problem) end\n    sessions[host] = s\n    go(s)\n  end)\nend\n\n-- Ask the device at host. what: \"on\", \"off\", \"toggle\", \"state\"; and for a bulb (each of these turns it on)\n-- \"bright:60\" (1 to 100), \"up\", \"down\" (a fifth brighter or dimmer), \"colour:240:100\" (hue 0 to 359, then how\n-- strong, 0 to 100), \"white:2700\" (2500 warm to 6500 cool). done(\"on\" or \"off\") or done(nil, why not).\nfunction T.ask(host, what, account, done)\n  local function info(next)\n    request(host, account, '{\"method\":\"get_device_info\"}', function(d, problem)\n      if not d then return done(nil, problem) end\n      next(d)\n    end)\n  end\n  local function set(on, more)\n    request(host, account, '{\"method\":\"set_device_info\",\"params\":{\"device_on\":' .. tostring(on) .. (more or \"\") .. '}}', function(got, problem)\n      if not got then return done(nil, problem) end\n      done(on and \"on\" or \"off\", \"\")\n    end)\n  end\n  local word, a, b = what:match(\"^(%a+):?(%d*):?(%d*)$\")\n  if what == \"state\" then info(function(d) done(d.device_on and \"on\" or \"off\", \"\") end)\n  elseif what == \"toggle\" then info(function(d) set(not d.device_on) end)\n  elseif what == \"on\" or what == \"off\" then set(what == \"on\")\n  elseif what == \"up\" or what == \"down\" then\n    info(function(d)\n      if d.brightness == nil then return done(nil, \"That one can't be dimmed.\") end\n      local now = tonumber(d.brightness) or 100\n      if d.device_on then now = now + (what == \"up\" and 20 or -20) end   -- (one that is off comes on as bright as it was)\n      set(true, ',\"brightness\":' .. clamp(now, 5, 100))\n    end)\n  elseif word == \"bright\" and a ~= \"\" then set(true, ',\"brightness\":' .. clamp(a, 1, 100))\n  elseif word == \"colour\" and a ~= \"\" and b ~= \"\" then set(true, ',\"hue\":' .. clamp(a, 0, 359) .. ',\"saturation\":' .. clamp(b, 0, 100) .. ',\"color_temp\":0')\n  elseif word == \"white\" and a ~= \"\" then set(true, ',\"color_temp\":' .. clamp(a, 2500, 6500))\n  else done(nil, \"A plug or a bulb can't do that: \" .. what) end\nend\n\n-- The owner's Tapo devices on this network: done(a list of { host, name, model, on }, what went wrong or \"\").\nfunction T.find(account, done)\n  Lan.scan(\"80\", function(found, problem)\n    if problem ~= \"\" then return done({}, problem) end\n    local list, left, others = {}, #found, 0\n    if left == 0 then return done(list, \"\") end\n    for _, one in ipairs(found) do\n      request(one.host, account, '{\"method\":\"get_device_info\"}', function(d, why)\n        if d then\n          list[#list + 1] = { host = one.host, name = Lan.unbase64(d.nickname or \"\"), model = tostring(d.model or \"\"), on = d.device_on == true }\n        elseif why == \"not yours\" then\n          others = others + 1\n        end\n        left = left - 1\n        if left == 0 then\n          table.sort(list, function(x, y) return x.host < y.host end)\n          done(list, (#list == 0 and others > 0) and \"A Tapo device answered, but not to this email and password.\" or \"\")\n        end\n      end)\n    end\n  end)\nend\n\nreturn T\n"}]==])
+PACK = json.decode([==[{"name": "Lights", "engine": "0.40", "setup": "plugs", "touch": true}]==])
+-- DEVICES:END
+json = require("dkjson")                               -- for reading what Find the TV found
+PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
+
+function Kept(key, otherwise)
+  local v = Vml("GetSetting", key)
+  if v == nil or v == "" then return otherwise end
+  return v
+end
+function Keep(key, value) Vml("SetSetting", key, tostring(value)) end
+
+-- ---- the devices as this phone has them: as they came, as fetched since, or as changed here
+TILES_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/boards/all.json"
+DRIVERS_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/drivers/all.json"
+
+-- The drivers: how each kind of device is talked to, in Lua (drivers/*.lua in the repo). They come with the app
+-- and, like the boards, newer ones are fetched (Get the latest tiles), so a new kind of device needs no new app.
+-- Only ever from the repo: a board can't bring one. Fetched ones are for the app they were fetched by: after an
+-- update the app's own are the newer.
+DRIVERS = {}
+function LoadDrivers()
+  local function take(src)
+    if type(src) ~= "table" or type(src.lan) ~= "string" then return false end
+    local got = {}
+    local ok = pcall(function()
+      load(src.lan, "lan")()
+      for name, text in pairs(src) do
+        if name ~= "lan" then
+          local driver = load(text, name)()
+          if type(driver) == "table" then got[name] = driver end
+        end
+      end
+    end)
+    if ok then DRIVERS = got end
+    return ok
+  end
+  local fetched = Kept("drivers_for", "") == VERSION and json.decode(Kept("drivers", "")) or nil
+  if not (fetched and take(fetched)) then take(DRIVERSRC) end
+end
+
+-- Ask a Tapo plug or bulb (what: on, off, toggle, state, bright:60, up, down, colour:240:100, white:2700), or find
+-- them (what: find). handler is a script, run with the answer and, if there is none, why not. By the driver; or,
+-- in an app from before drivers, the way that app has built in.
+function Tapo(what, host, handler)
+  local driver = DRIVERS.tapo
+  if not (driver and Lan and Lan.works()) then return Vml("TapoPlug", what, host, TAPO_USER, TAPO_PASS, handler) end
+  local account = { user = TAPO_USER, pass = TAPO_PASS }
+  local function back(answer, problem) if handler ~= "" then Vml("RunScript", handler, answer or "", problem or "") end end
+  if what == "find" then
+    driver.find(account, function(list, problem) back((#list > 0 or problem == "") and json.encode(list) or "", problem) end)
+  else
+    driver.ask(host, what, account, back)
+  end
+end
+
+-- Whether another press straight after should give one more: a volume or channel key on its own.
+function More(ask)
+  return (not ask:find(";") and (ask:match("^tv:volume_") or ask:match("^tv:channel_"))) and true or false
+end
+
+-- A device in the shape the rest of Buttons uses: sixteen places, each a tile or empty. (A copy: what it was
+-- made from, the packaged one included, is left alone.) Volume and channel tiles take another press for more.
+-- A tile: what it says, the steps it does, and (any of them) its own script, label and style. What it is asked
+-- for when chosen is its steps and then its script.
+-- always: a touch on it does it, whichever ways of pressing are on. twice: a touch has to be followed by another.
+function Tile(name, does, script, label, style, always, twice)
+  script = type(script) == "string" and script ~= "" and script or nil
+  return { name = name, does = does, script = script, label = type(label) == "string" and label ~= "" and label or nil,
+           style = type(style) == "table" and next(style) and style or nil, always = always == true, twice = twice == true,
+           ask = script and (does ~= "" and (does .. "; run:@") or "run:@") or does, again = not script and More(does) }
+end
+
+function Tidy(dev)
+  local out = { id = dev.id, name = dev.name or dev.id, tiles = {},
+                style = type(dev.style) == "table" and dev.style or {}, scripts = type(dev.scripts) == "table" and dev.scripts or {} }
+  local bar = type(dev.bar) == "table" and dev.bar or nil  -- the bar is a tile too: as the board says, or the way Home
+  out.bar = bar and { name = bar.name or "Home", ask = bar["do"] or bar.ask or "", style = type(bar.style) == "table" and bar.style or nil }
+            or (dev.id == "home" and { name = out.name, ask = "" } or { name = "Home", ask = "go:home" })
+  out.big = dev.big == true                             -- a few big tiles, one under another, filling the screen
+  out.helper = dev.helper == true                       -- a board for setting up: a helper's touch stays on here
+  local c = type(dev.corner) == "table" and dev.corner or nil   -- the tile in the corner (the cog), if it has its own
+  if c and c.name then out.corner = Tile(c.name, c["do"] or "", c.script, c.label, c.style, c.always ~= false, c.twice ~= false) end
+  for i = 1, PLACES - 1 do
+    local t = (dev.tiles or {})[i] or {}
+    if type(t) == "table" and t.name and t.name ~= "" then
+      out.tiles[i] = Tile(t.name, t["do"] or "", t.script, t.label, t.style, t.always, t.twice)
+    else
+      out.tiles[i] = {}
+    end
+  end
+  return out
+end
+
+-- DEVICES: the packaged ones in their order, then any fetched since; each as kept on this phone if it has been
+-- fetched or changed, otherwise as it came.
+function LoadDevices()
+  local came, order = {}, {}
+  for _, dev in ipairs(PACKAGED) do came[dev.id] = dev; order[#order + 1] = dev.id end
+  local more = json.decode(Kept("devs", ""))
+  if type(more) == "table" then
+    for _, id in ipairs(more) do
+      if type(id) == "string" and not came[id] then came[id] = false; order[#order + 1] = id end
+    end
+  end
+  DEVICES = {}
+  local fresh = Kept("boards_for", "") == VERSION
+  for _, id in ipairs(order) do
+    local kept = json.decode(Kept("dev_" .. id, ""))
+    -- A fetched copy of a board that comes with Buttons is only as new as the app that fetched it:
+    -- after an update the app's own copy is the newer one, unless the board was changed on this phone.
+    if came[id] and not fresh and Kept("mine_" .. id, "") ~= "1" then kept = nil end
+    local dev = type(kept) == "table" and kept or came[id]
+    if dev then dev.id = id; DEVICES[#DEVICES + 1] = Tidy(dev) end
+  end
+end
+
+function Device(id)
+  for _, dev in ipairs(DEVICES) do if dev.id == id then return dev end end
+  return DEVICES[1]
+end
+
+-- The tile in the corner of a board: its own, or Home's (the cog: two taps for Settings, always touchable).
+CORNER = Tile("⚙", "", "Go('settings'); Helper()", nil, nil, true, true)
+function Corner(dev) return dev.corner or Device("home").corner or CORNER end
+
+-- A helper's touch: while it is on, touching a tile does that tile, whichever ways of pressing are on. The cog
+-- switches it on; it lasts while the boards for setting up are showing, and no longer.
+function Helper(on)
+  HELPER = on ~= false
+  if State == "rest" and Shown == "main" then Status(Resting()) end
+end
+
+-- The device someone means by a word: its id or its name, in any case. Nil if there's none.
+function Named(word)
+  word = word:lower():gsub("^%s+", ""):gsub("%s+$", "")
+  for _, dev in ipairs(DEVICES) do
+    if dev.id:lower() == word or dev.name:lower() == word then return dev end
+  end
+end
+
+-- Whether a board came with Buttons (the others were made on this phone, or fetched since).
+function Packaged(id)
+  for _, dev in ipairs(PACKAGED) do if dev.id == id then return true end end
+  return false
+end
+
+-- A new, empty board with this name, made on this phone: kept, and added to the boards there are.
+function NewBoard(name)
+  local id = name:lower():gsub("[^%w]+", "-"):gsub("^%-+", ""):gsub("%-+$", "")
+  if id == "" then id = "board" end
+  local base, n = id, 1
+  while Device(id).id == id do n = n + 1; id = base .. "-" .. n end
+  local dev = Tidy({ id = id, name = name, tiles = {} })
+  DEVICES[#DEVICES + 1] = dev
+  SaveDevice(dev)
+  local more = json.decode(Kept("devs", ""))
+  if type(more) ~= "table" then more = {} end
+  more[#more + 1] = id
+  Keep("devs", json.encode(more))
+  return dev
+end
+
+-- Keep a device as it now is on this phone, and mark it as changed here (so fetching leaves it alone).
+function SaveDevice(dev)
+  local tiles = {}
+  for i = 1, PLACES - 1 do
+    local t = dev.tiles[i]
+    tiles[i] = t.name and { name = t.name, ["do"] = t.does, script = t.script, label = t.label, style = t.style,
+                            always = t.always or nil, twice = t.twice or nil } or {}
+  end
+  local c = dev.corner
+  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, tiles = tiles, helper = dev.helper or nil, big = dev.big or nil,
+       corner = c and { name = c.name, ["do"] = c.does, script = c.script, label = c.label, style = c.style, always = c.always, twice = c.twice } or nil,
+       bar = { name = dev.bar.name, ["do"] = dev.bar.ask, style = dev.bar.style },
+       style = next(dev.style) and dev.style or nil, scripts = next(dev.scripts) and dev.scripts or nil }))
+  Keep("mine_" .. dev.id, "1")
+end
+
+AGAIN_MS = 3000                                        -- how long a tile waits for another press (volume, device)
+SHOW_MS  = 1200                                        -- how long a choice stays green
+FLASH_MS = 300                                         -- and how long when a tile is touched directly
+HOLD_MS  = 600                                         -- after a press, further presses are ignored this long
+LAPS     = 2                                           -- left alone for this many laps, it rests
+
+-- The settings, as kept on this device. Read again whenever Settings closes.
+function Settings()
+  TV_KIND  = Kept("tv_kind", "")                        -- "androidtv" or "roku": what Find the TV found
+  TV_HOST  = Kept("tv_host", "")                        -- and where
+  START_MS = tonumber(Kept("start", "500")) or 500    -- from the first press to the first tile lighting
+  STEP_MS  = tonumber(Kept("step", "1500")) or 1500   -- how long each tile stays lit
+  SCAN     = Kept("scan", "on") ~= "off"              -- a press starts the highlight stepping through the tiles
+  TOUCH    = Kept("touch", "on") ~= "off"             -- a touch anywhere is a press
+  DIRECT   = Kept("direct", (PACK and PACK.touch) and "on" or "off") == "on"            -- touching a tile does that tile, like an ordinary remote
+  SOUND    = Kept("sound", "off") == "on"             -- a sound is a press
+  LEVEL    = Kept("sound_level", "5")                 -- how readily: 1 (only a loud one) to 10 (a quiet one will do)
+  HEAD_HOW = Kept("head_how", "dwell")                -- how the head pointer chooses: dwell (rest on a tile), blink, mouth
+  HEAD     = Kept("head", "off")                      -- the head pointer: off, or on as one of those
+  if HEAD ~= "off" then HEAD_HOW = HEAD end
+  HEAD_X   = math.max(1, math.min(10, tonumber(Kept("head_x", "3")) or 3))  -- how readily it moves side to side, 1 to 10
+  HEAD_Y   = math.max(1, math.min(10, tonumber(Kept("head_y", "4")) or 4))  -- and up and down (most people nod less far than they turn)
+  HEAD_DWELL = tonumber(Kept("head_dwell", "1100")) or 1100                 -- how long it rests on a tile to choose it; 0: resting chooses nothing
+  HEAD_REACH = math.max(0, math.min(5, tonumber(Kept("head_reach", "3")) or 3))   -- snap: how near a tile counts as on it, 0 (off) to 5
+  HEAD_PULL  = math.max(0, math.min(5, tonumber(Kept("head_pull", "3")) or 3))    -- and how hard the ring is drawn to the tile's middle, 0 to 5
+  HEAD_PRESS = HEAD ~= "off" and HEAD_DWELL == 0                            -- then a press (a touch, a sound) chooses what the head points at
+  if HEAD ~= "off" then DIRECT = true end              -- (what it points at is a tile, so tiles must answer)
+  TAPO_USER, TAPO_PASS = Kept("tapo_user", ""), Kept("tapo_pass", "")   -- the TP-Link account the smart plugs are set up on
+  PLUGS    = json.decode(Kept("plugs", ""))            -- the plugs found: { { name = "Fan", host = "192.168.1.60" }, ... }
+  if type(PLUGS) ~= "table" then PLUGS = {} end
+  VOICE    = Kept("voice", "on") ~= "off"             -- say each tile as it lights
+  KEYED    = Kept("keyed", "off") == "on"             -- a key has been a press here before: there's a switch (or a keyboard)
+end
+
+LOOKS = {                                              -- background, writing
+  plain  = { "#1F2937", "#FFFFFF" },
+  absent = { "#111827", "#4B5563" },
+  lit    = { "#FACC15", "#111827" },
+  chosen = { "#22C55E", "#111827" },
+}
+
+State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
+TILES, Current = {}, nil
+Ears, FromSound, Armed, Trouble = false, false, nil, ""     -- (Armed: the tile waiting for its second tap)
+HELPER, Notice, Code = false, "", ""                   -- a helper's touch; what setting up last said; the TV's code so far
+PlugStep, PlugAsk, PlugAgain, LightRest, PARTY, PlugHosts = "", "", false, {}, nil, {}   -- (the plug last asked, by name, and what of it; lights still to follow the first; a party going on)
+NowTile, NowBoard = nil, nil                           -- the tile whose steps are being done, and the board it is on
+Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
+EditScript, EditLabel, EditStyle = nil, nil, nil        -- and its script, label and style
+EditSteps = {}                                         -- the steps of the tile being changed
+HeadClick = false                                      -- the next touch is the head pointer's own (asked for by a press)
+CogLeft = 0                                            -- how long such a tile stays ready for its second tap (with the head pointer on)
+Editing, EditAt, Kind = false, 0, 1                     -- changing the tiles; which place; which kind of thing it does
+Again, Pairing = false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
+ORDER, At = { 1 }, 0                                   -- the order tiles light in: the bar (the way back) first, then the sixteen
+for i = 2, PLACES do ORDER[#ORDER + 1] = i end
+
+-- ---- the pages: the boards, and the three that need a keyboard (changing a tile, smart plugs) or are for reading (help)
+MAIN = { "t1", "btnCog", "btnStatus", "lblFoot" }
+for i = 2, PLACES do MAIN[#MAIN + 1] = "t" .. i end
+HELP = { "lblHelp", "btnHelpBack" }
+for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
+HelpFrom = "main"
+PLUGPAGE = { "lblPlugs", "lblPHow", "lblPUser", "txtPUser", "lblPPass", "txtPPass", "btnPFind", "lblPNote", "btnPBack" }
+EDIT = { "btnHelpE", "btnColour", "btnAlways", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
+Shown = "main"
+
+function Page(name)
+  for _, control in ipairs(MAIN) do Vml("SetProperty", control, "IsVisible", name == "main" and "true" or "false") end
+  for _, control in ipairs(EDIT) do Vml("SetProperty", control, "IsVisible", name == "edit" and "true" or "false") end
+  for _, control in ipairs(HELP) do Vml("SetProperty", control, "IsVisible", name == "help" and "true" or "false") end
+  for _, control in ipairs(PLUGPAGE) do Vml("SetProperty", control, "IsVisible", name == "plugs" and "true" or "false") end
+  Shown = name
+  if name == "main" then Show(Current) end             -- (which puts the blank places back to hidden)
+end
+
+function Paint(i, look)
+  local tile = TILES[i]
+  if not tile.name then return end
+  if look == "plain" and tile.ask == "" then look = "absent" end
+  local bg, fg = LOOKS[look][1], LOOKS[look][2]
+  local board, own = Current and Current.style or {}, tile.style or {}
+  if look == "plain" then
+    bg, fg = own.bg or board.bg or bg, own.fg or board.fg or fg            -- a tile's own, or its board's
+    local host = Switches(tile)
+    if host and ON[host] then fg = board.onfg or "#FACC15" end             -- a tile that switches something that is on
+  elseif look == "lit" then bg, fg = board.lit or bg, board.litfg or fg
+  elseif look == "chosen" then bg, fg = board.chosen or bg, board.chosenfg or fg end
+  Vml("SetProperty", "t" .. i, "Background", bg)
+  Vml("SetProperty", "t" .. i, "Foreground", fg)
+end
+
+-- The device a tile switches on and off (its one step is plug:NAME:toggle or light:NAME:toggle): its address, or nil.
+-- Such a tile's writing is yellow while the device is on: ON is what each was last known to be.
+ON = {}
+function Switches(tile)
+  local kind, which = tostring(tile.ask or ""):match("^(%a+):(.+):toggle$")
+  if (kind ~= "plug" and kind ~= "light") or which:find(";") or which:lower() == "all" then return nil end
+  local plug = PlugNamed(which)
+  return plug and plug.host or nil
+end
+
+-- These devices are now on (or off): their tiles say so. (Not while the highlight is going round: it paints as it goes.)
+function NowOn(hosts, on)
+  for _, host in ipairs(hosts or {}) do ON[host] = on end
+  if Shown ~= "main" or Editing or State ~= "rest" then return end
+  for i = 2, PLACES do
+    local host = TILES[i] and TILES[i].name and Switches(TILES[i])
+    if host then for _, h in ipairs(hosts or {}) do if h == host then Paint(i, "plain") end end end
+  end
+end
+
+-- Ask each device this board has a switch for how it is (someone may have used the wall switch, or the Tapo app).
+function AskOn()
+  local driver = DRIVERS.tapo
+  if not (driver and Lan and Lan.works()) or TAPO_USER == "" then return end
+  local asked = {}
+  for i = 2, PLACES do
+    local host = TILES[i] and TILES[i].name and Switches(TILES[i])
+    if host and not asked[host] then
+      asked[host] = true
+      driver.ask(host, "state", { user = TAPO_USER, pass = TAPO_PASS }, function(answer)
+        if answer == "on" or answer == "off" then NowOn({ host }, answer == "on") end
+      end)
+    end
+  end
+end
+
+-- What a tile says on it: its name, and for a tile that changes a setting, how the setting stands.
+function Label(tile)
+  if tile.label then                                   -- the tile says what it says, in Lua
+    local ok, text = Run("return " .. tile.label, tile)
+    if ok and text ~= nil then return tostring(text) end
+  end
+  local does = tile.does or tile.ask or ""
+  local what = does:match("^set:(.+)$")
+  if not what or does:find(";") then return tile.name end
+  local now
+  if what == "voice" then now = OnOff(VOICE)
+  elseif what == "sound" then now = OnOff(SOUND)
+  elseif what == "head" then now = OnOff(HEAD ~= "off")
+  elseif what == "scan" then now = OnOff(SCAN)
+  elseif what == "touch" then now = OnOff(TOUCH)
+  elseif what == "direct" then now = OnOff(DIRECT)
+  elseif what:match("^step:") then now = (STEP_MS / 1000) .. " seconds"
+  elseif what == "head:how" then now = HOWS[HEAD_HOW]
+  elseif what:match("^head:x:") then now = HEAD_X .. " of " .. #SENS
+  elseif what:match("^head:y:") then now = HEAD_Y .. " of " .. #SENS
+  elseif what:match("^head:rest:") then now = HEAD_DWELL == 0 and "disabled" or ((HEAD_DWELL / 1000) .. " seconds")
+  elseif what:match("^head:reach:") then now = HEAD_REACH == 0 and "off" or (HEAD_REACH .. " of 5")
+  elseif what:match("^head:pull:") then now = HEAD_PULL .. " of 5"
+  elseif what:match("^level:") then now = ({ ["3"] = "a loud one", ["5"] = "a clear one", ["7"] = "a quiet one", ["9"] = "barely any" })[LEVEL]
+  end
+  return now and (tile.name .. ": " .. now) or tile.name
+end
+
+-- Put a board's tiles on the screen, and its bar: on Home just its name; elsewhere the way back, and where this is.
+function Show(dev)
+  Current = dev
+  if not dev.helper then HELPER = false end
+  if not Editing then Keep("last", dev.id) end
+  local bar = dev.bar
+  TILES = { { name = bar.ask == "" and bar.name or ("‹ " .. bar.name .. "    ·    " .. dev.name), ask = bar.ask, say = bar.name, style = bar.style } }
+  Vml("SetProperty", "c", "Background", dev.style.page or "#0B1220")
+  local big, named, at = dev.big and not Editing, 0, 0   -- a big board: the tiles it has share the screen, one under another
+  for i = 2, PLACES do if (dev.tiles[i - 1] or {}).name then named = named + 1 end end
+  if named == 0 then big = false end
+  local high = big and (math.floor(512 / named) - 4) or 60
+  for i = 2, PLACES do
+    local tile = dev.tiles[i - 1] or {}
+    TILES[i] = tile
+    local x, y, w, h = 6 + math.floor((i - 2) / 8) * 176, 56 + ((i - 2) % 8) * 64, 172, 60
+    if big and tile.name then x, y, w, h, at = 6, 56 + at * (high + 4), 348, high, at + 1 end
+    Vml("SetProperty", "t" .. i, "Canvas.Left", tostring(x))
+    Vml("SetProperty", "t" .. i, "Canvas.Top", tostring(y))
+    Vml("SetProperty", "t" .. i, "Width", tostring(w))
+    Vml("SetProperty", "t" .. i, "Height", tostring(h))
+    Vml("SetProperty", "t" .. i, "IsVisible", (tile.name or Editing) and "true" or "false")
+    Vml("SetProperty", "t" .. i, "Content", tile.name and Label(tile) or "+")
+    Vml("SetProperty", "t" .. i, "FontSize", tostring(tonumber(tile.style and tile.style.size or dev.style.size) or (big and 34 or 18)))
+  end
+  Vml("SetProperty", "t1", "Content", TILES[1].name)
+  local corner = Corner(dev)
+  Vml("SetProperty", "btnCog", "Content", Label(corner))
+  Vml("SetProperty", "btnCog", "Background", corner.style and corner.style.bg or "#111827")
+  Vml("SetProperty", "btnCog", "Foreground", corner.style and corner.style.fg or "#9CA3AF")
+  for i = 1, PLACES do
+    Paint(i, "plain")
+    if not TILES[i].name then                            -- (an empty place, on show while the tiles are being changed)
+      Vml("SetProperty", "t" .. i, "Background", LOOKS.absent[1])
+      Vml("SetProperty", "t" .. i, "Foreground", LOOKS.absent[2])
+    end
+  end
+  if not Editing then AskOn() end
+end
+
+function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
+function Clock(on)                                     -- on while the highlight is moving, or a tile's steps are being done
+  Ticking = on
+  Vml("SetProperty", "tmr", "IsEnabled", (on or Routine ~= nil or CogLeft > 0 or PARTY ~= nil) and "true" or "false")
+end
+function Say(text)
+  if not VOICE then return end
+  Vml("HushSound", tostring(200 + 55 * #text))        -- so its own voice isn't heard as a press
+  Vml("Speak", text)
+end
+
+-- The footer: which Buttons this is; or, in amber, what went wrong with the last thing asked for.
+function Foot()
+  Vml("SetProperty", "lblFoot", "Foreground", Trouble ~= "" and "#F59E0B" or "#6B7280")
+  Vml("SetProperty", "lblFoot", "Text", Trouble ~= "" and Trouble or (PACK and (PACK.name .. " " .. VERSION .. "  ·  Buttons " .. tostring(PACK.engine)) or ("Buttons " .. VERSION .. "  ·  made with Visualised")))
+end
+
+function Resting()
+  if Notice ~= "" then return Notice end                 -- (what setting up last said stays until the next press)
+  if HELPER then return "Touch a tile" end
+  if HEAD_PRESS then return Ears and "Look at a tile, then touch or make a sound" or "Look at a tile, then touch anywhere" end
+  if not SCAN then return "Touch a tile" end
+  if TOUCH and Ears then return "Touch, or make a sound, to start" end
+  if TOUCH then return "Touch anywhere to start" end
+  if Ears then return "Make a sound to start" end
+  if DIRECT then return "Touch a tile" end
+  return KEYED and "Press the switch to start" or "Every way of pressing is off: tap the cog twice"
+end
+
+function Rest()
+  State, Lit, Left, At = "rest", 0, 0, 0
+  for i = 1, PLACES do Paint(i, "plain") end
+  Status(Resting())
+  Clock(false)
+end
+
+-- Light the next tile that does something. True if that took it past the end and round to the start again.
+function Step()
+  local wrapped = false
+  if Lit > 0 then Paint(Lit, "plain") end
+  for _ = 1, PLACES do
+    At = At + 1
+    if At > #ORDER then At, wrapped = 1, true end
+    Lit = ORDER[At]
+    if TILES[Lit].name and TILES[Lit].ask ~= "" then break end
+  end
+  Paint(Lit, "lit")
+  Say(TILES[Lit].say or Label(TILES[Lit]))
+  Status(Label(TILES[Lit]))
+  return wrapped
+end
+
+-- What each thing a tile can ask for is, to each kind of TV: an Android key code, and a Roku key's name.
+KEYS = {
+  power = { 26, "Power" }, mute = { 164, "VolumeMute" },
+  volume_up = { 24, "VolumeUp" }, volume_down = { 25, "VolumeDown" },
+  channel_up = { 166, "ChannelUp" }, channel_down = { 167, "ChannelDown" },
+}
+MAKES = { androidtv = "an Android TV", roku = "a Roku TV", samsung = "a Samsung TV" }
+
+APPS = { netflix = "com.netflix.ninja", youtube = "com.google.android.youtube.tv", iplayer = "bbc.iplayer.android" }
+
+-- Run some Lua (a tile's script or label, a board's script). In it: Do("tv:mute; say:Quiet") does steps, Speak(text)
+-- says something, Go("talk") shows a board, Get(key) and Put(key, value) keep things, Refresh() shows the tiles
+-- again; and everything else here is there to be used. Returns whether it ran, and what it gave back (or why not).
+function Run(src, tile)
+  local fn, why = load(src, "=script", "t")
+  if not fn then return false, why end
+  local was = NowTile
+  NowTile = tile or NowTile
+  local ok, got = pcall(fn)
+  NowTile = was
+  return ok, got
+end
+function Do(steps) for _, step in ipairs(Steps(steps)) do DoStep(step) end end
+function Speak(text)
+  text = tostring(text)
+  Vml("HushSound", tostring(200 + 55 * #text))
+  Vml("Speak", text)
+end
+function Go(board) DoStep("go:" .. tostring(board)) end
+function Get(key) return Kept("my_" .. tostring(key), "") end
+function Put(key, value) Keep("my_" .. tostring(key), value) end
+function Refresh() if Shown == "main" then Show(Current) end end
+
+-- A party is remembered (kept on the phone) by the lights that were in it. One that is switched off leaves it, and
+-- takes it up again when it is switched on: a light comes back the way it was left, party and all. (Its brightness
+-- and its colour it remembers itself.) A colour or a white ends its party.
+local function partyKept()
+  local kept = json.decode(Kept("party", ""))
+  return type(kept) == "table" and kept or {}
+end
+local function without(list, these)
+  local out = {}
+  for _, one in ipairs(list) do
+    local gone = false
+    for _, x in ipairs(these) do if x == one then gone = true end end
+    if not gone then out[#out + 1] = one end
+  end
+  return out
+end
+function PartyKeep(hosts, yes)
+  local kept = without(partyKept(), hosts)
+  if yes then for _, x in ipairs(hosts) do kept[#kept + 1] = x end end
+  Keep("party", #kept > 0 and json.encode(kept) or "")
+end
+function PartyOn(hosts)                                -- these are on: any of them that was at a party is again
+  for _, x in ipairs(hosts) do
+    if #without({ x }, partyKept()) == 0 then
+      PARTY = PARTY or { hosts = {}, hue = 0, left = 0 }
+      PARTY.hosts = without(PARTY.hosts, { x })
+      PARTY.hosts[#PARTY.hosts + 1] = x
+    end
+  end
+  Clock(Ticking)
+end
+function PartyOff(hosts)
+  if not PARTY then return end
+  PARTY.hosts = without(PARTY.hosts, hosts)
+  if #PARTY.hosts == 0 then PARTY = nil end
+  Clock(Ticking)
+end
+
+-- What the last word of a plug: or light: step asks of the device, in the phone's words: on, off, toggle; and for a
+-- bulb up, down, a brightness (1 to 100) or a colour by name. Nil if it's none of them.
+SHADES = { red = "colour:0:100", orange = "colour:28:100", yellow = "colour:55:100", green = "colour:120:100", cyan = "colour:180:100",
+            blue = "colour:240:100", purple = "colour:275:100", pink = "colour:320:75", warm = "white:2700", white = "white:4000", cool = "white:6500" }
+function PlugWhat(turn)
+  if turn == "on" or turn == "off" or turn == "toggle" or turn == "up" or turn == "down" then return turn end
+  local n = tonumber(turn)
+  if n then return n >= 1 and n <= 100 and ("bright:" .. math.floor(n)) or nil end
+  return SHADES[turn]
+end
+
+-- The plug someone means by a word: its name in the Tapo app (in any case), or its address. Nil if there's none.
+function PlugNamed(word)
+  word = word:lower():gsub("^%s+", ""):gsub("%s+$", "")
+  for _, plug in ipairs(PLUGS) do
+    if tostring(plug.name):lower() == word or plug.host == word then return plug end
+  end
+end
+
+-- What a tile does, as its steps: "tv:on; wait:3; tv:digits:702" is three, "tv:volume_down x5" is five.
+function Steps(ask)
+  local out = {}
+  for part in (ask or ""):gmatch("[^;]+") do
+    local step, times = part:gsub("^%s+", ""):gsub("%s+$", ""), 1
+    local body, n = step:match("^(.-)%s+x(%d+)$")
+    if body and not step:match("^say:") then step, times = body, math.min(tonumber(n), 20) end
+    if step ~= "" then for _ = 1, times do out[#out + 1] = step end end
+  end
+  return out
+end
+
+local function trouble(text)
+  Trouble = text
+  Foot()
+  return 0
+end
+
+-- Do one step. Returns how long to leave before the next, in milliseconds.
+function DoStep(step)
+  local phrase = step:match("^say:(.+)$")
+  if phrase then
+    Vml("HushSound", tostring(200 + 55 * #phrase))      -- (said whether or not the names are)
+    Vml("Speak", phrase)
+    return 400 + 65 * #phrase
+  end
+  local seconds = step:match("^wait:([%d.]+)$")
+  if seconds then return math.floor((tonumber(seconds) or 1) * 1000) end
+  local where = step:match("^go:(.+)$")
+  if where then
+    local dev = Named(where)
+    if not dev then return trouble("There's no board called " .. where) end
+    Show(dev)
+    return 300
+  end
+  local kind, which, turn = step:match("^(%a+):(.+):(%w+)$")
+  if kind == "plug" or kind == "light" then            -- a smart plug or a bulb, by name; or every bulb: all
+    if TAPO_USER == "" and PACK and PACK.setup == "plugs" then return DoStep("open:plugs") end   -- (a pack: straight to setting up)
+    if TAPO_USER == "" then return trouble("No smart plugs or lights yet: Settings, then Smart plugs") end
+    local those = {}
+    if which:lower() == "all" then
+      for _, plug in ipairs(PLUGS) do if tostring(plug.model or ""):match("^L") then those[#those + 1] = plug end end
+      if #those == 0 then return trouble("No lights found yet (Settings, Smart plugs, Find the plugs)") end
+    else
+      local plug = PlugNamed(which)
+      if not plug then return trouble("There's no plug or light called " .. which .. " (Settings, Smart plugs, Find the plugs)") end
+      those[1] = plug
+    end
+    local hosts = {}
+    for i, plug in ipairs(those) do hosts[i] = plug.host end
+    if turn == "party" then                            -- every second and a half, each of them a new colour: see Tick
+      PartyKeep(hosts, true)
+      PartyOn(hosts)
+      Trouble = ""
+      Foot()
+      return 300
+    end
+    local what = PlugWhat(turn)
+    if not what then return trouble("A plug or a light can't do that: " .. step) end
+    if what == "off" or what == "toggle" then          -- (one that comes on again takes its party up: see Plugged)
+      PartyOff(hosts)
+    elseif what:match("^colour:") or what:match("^white:") then   -- a colour of its own: the party is over for it
+      PartyKeep(hosts, false)
+      PartyOff(hosts)
+    end
+    PlugHosts = hosts
+    if #those == 1 then
+      PlugStep, PlugAsk, PlugAgain = which, what, false
+      Tapo(what, those[1].host, "Plugged")
+    else
+      PlugStep, PlugAsk, PlugAgain, LightRest = "", what, false, {}
+      if what == "toggle" then                         -- together: the first is switched, and the rest go the way it went
+        for i = 2, #those do LightRest[#LightRest + 1] = those[i].host end
+        Tapo("toggle", those[1].host, "LightsFollow")
+      else
+        for _, plug in ipairs(those) do Tapo(what, plug.host, "Plugged") end
+      end
+    end
+    return 700
+  end
+  local name = step:match("^run:(.+)$")
+  if name then                                         -- a script: the tile's own (@), or one of its board's
+    local src
+    if name == "@" then src = NowTile and NowTile.script else src = NowBoard and NowBoard.scripts[name] end
+    if type(src) ~= "string" then return trouble("There's no script called " .. name) end
+    local ok, got = Run(src, NowTile)
+    if not ok then return trouble("Script: " .. tostring(got)) end
+    if Shown == "main" and not Editing then Show(Current) end   -- (what the tiles say may have changed)
+    return tonumber(got) or 300
+  end
+  local page = step:match("^open:(.+)$")
+  if page then                                         -- one of the pages that isn't tiles
+    Routine = nil
+    if page == "tiles" then
+      Vml("WatchSound", "")
+      Head(false)
+      Editing = true
+      if Current.helper then Current = Device("home") end   -- (changing starts on Home, not among the settings: the bar goes on to the others)
+      BackToTiles()
+    elseif page == "plugs" then
+      Vml("WatchSound", "")
+      Head(false)
+      Vml("SetProperty", "txtPUser", "Text", TAPO_USER)
+      Vml("SetProperty", "txtPPass", "Text", TAPO_PASS)
+      ShowPlugs("")
+      Page("plugs")
+    elseif page == "help" then
+      HelpFrom = "main"
+      Page("help")
+    else return trouble("Buttons doesn't know how to: " .. step) end
+    return 0
+  end
+  local set = step:match("^set:(.+)$")
+  if set then                                          -- a setting: changed, kept, put into effect, and the tiles shown as they now stand
+    if set == "voice" then Keep("voice", OnOff(not VOICE))
+    elseif set == "sound" then Keep("sound", OnOff(not SOUND))
+    elseif set == "head" then Keep("head", HEAD == "off" and HEAD_HOW or "off")
+    elseif set == "head:centre" then Vml("Recentre")
+    elseif set == "touch" then Keep("touch", OnOff(not TOUCH))
+    elseif set:match("^head:[xy]:") or set:match("^head:rest:") or set:match("^head:reach:") or set:match("^head:pull:") or set:match("^level:") then
+      local which, way = set:match("^(.+):(%a+)$")
+      local up = (way == "faster" or way == "longer" or way == "more") and 1 or -1
+      local function along(list, value)                -- the next (or the one before) in a list, staying inside it
+        local at = 1
+        for i, v in ipairs(list) do if tostring(v) == tostring(value) then at = i end end
+        return list[math.max(1, math.min(#list, at + up))]
+      end
+      if which == "head:x" then Keep("head_x", math.max(1, math.min(#SENS, HEAD_X + up)))
+      elseif which == "head:y" then Keep("head_y", math.max(1, math.min(#SENS, HEAD_Y + up)))
+      elseif which == "head:rest" then Keep("head_dwell", along(DWELLS, HEAD_DWELL))
+      elseif which == "head:reach" then Keep("head_reach", math.max(0, math.min(5, HEAD_REACH + up)))
+      elseif which == "head:pull" then Keep("head_pull", math.max(0, math.min(5, HEAD_PULL + up)))
+      else Keep("sound_level", along(LEVELS, LEVEL)) end
+    elseif set == "head:how" then
+      local how = After({ "dwell", "blink", "mouth" }, HEAD_HOW)
+      Keep("head_how", how)
+      if HEAD ~= "off" then Keep("head", how) end
+    elseif set == "scan" then                          -- (one of the highlight and touch-a-tile is always on)
+      Keep("scan", OnOff(not SCAN))
+      if SCAN then Keep("direct", "on") end
+    elseif set == "direct" then
+      Keep("direct", OnOff(not DIRECT))
+      if DIRECT and not SCAN then Keep("scan", "on") end
+    elseif set == "step:faster" or set == "step:slower" then
+      local at = 2
+      for i, ms in ipairs(STEPS) do if ms == STEP_MS then at = i end end
+      Keep("step", STEPS[math.max(1, math.min(#STEPS, at + (set == "step:faster" and -1 or 1)))])
+    else return trouble("Buttons doesn't know how to: " .. step) end
+    Settings()
+    if set == "sound" or set == "scan" or set:match("^level:") then Listen() end
+    if set:match("^head") then Head(true) end
+    if not Editing then Show(Current) end
+    for i = 2, PLACES do
+      if TILES[i].does == step then Say(Label(TILES[i])); Status(Label(TILES[i])) end
+    end
+    return 400
+  end
+  if step == "tiles:fetch" then                        -- the latest boards, from where Buttons keeps them
+    Note("Fetching the latest tiles...")
+    Vml("Fetch", TILES_URL, "", "Tiles")
+    Vml("Fetch", DRIVERS_URL, "", "DriversGot")
+    return 400
+  end
+  local ask = step:match("^tv:(.+)$")
+  if not ask then return trouble("Buttons doesn't know how to: " .. step) end
+  if ask == "find" then                                -- setting up: look for a TV on this network
+    Pairing = false
+    Note("Looking for a TV on this Wi-Fi (about ten seconds)...")
+    Vml("AndroidTv", "find", "", "", "Found")
+    return 400
+  elseif ask == "pair" then                            -- ask the TV to show its code (the Pair board is for choosing it)
+    if TV_HOST == "" then Note("Find the TV first.") return 400 end
+    if TV_KIND ~= "androidtv" then Note("This TV doesn't need pairing.") return 400 end
+    Pairing, Code = false, ""
+    Note("Asking the TV for a code...")
+    Vml("AndroidTv", "pair", TV_HOST, "Buttons", "Paired")
+    return 400
+  elseif ask:match("^code:%w$") then                   -- one character of the TV's code; the sixth sends it
+    if not Pairing then Note("Choose Pair with the TV first: the TV will show a code.") return 400 end
+    Code = Code .. ask:sub(-1):upper()
+    if #Code < 6 then Note("The TV's code:  " .. Code .. string.rep(" _", 6 - #Code)) return 300 end
+    Note("Sending " .. Code .. "...")
+    Vml("AndroidTv", "code", Code, "", "Paired")
+    Code = ""
+    return 400
+  end
+  if TV_HOST == "" then return trouble("No TV yet: Settings, TV and tiles, Find the TV") end
+  LastStep, Again = step, false
+  local digits, app = ask:match("^digits:(%d+)$"), ask:match("^app:(.+)$")
+  if TV_KIND == "roku" then
+    local names = {}
+    if digits then for d in digits:gmatch("%d") do names[#names + 1] = "Lit_" .. d end
+    elseif ask == "on" then names[1] = "PowerOn"
+    elseif ask == "off" then names[1] = "PowerOff"
+    elseif KEYS[ask] then names[1] = KEYS[ask][2]
+    else return trouble("This TV can't: " .. step) end
+    for _, name in ipairs(names) do Vml("Fetch", "http://" .. TV_HOST .. ":8060/keypress/" .. name, " ", "SentWeb") end
+    return 400 * #names + 200
+  end
+  if digits then
+    local codes = {}
+    for d in digits:gmatch("%d") do codes[#codes + 1] = tostring(7 + tonumber(d)) end
+    Vml("AndroidTv", "key", TV_HOST, table.concat(codes, ","), "Sent")
+    return 350 * #codes + 300
+  elseif ask == "on" or ask == "off" then
+    Vml("AndroidTv", "power", TV_HOST, ask, "Sent")
+    return 2500
+  elseif app then
+    Vml("AndroidTv", "app", TV_HOST, app:find("://") and app or ("market://launch?id=" .. (APPS[app:lower()] or app)), "Sent")
+    return 2000
+  elseif KEYS[ask] then
+    Vml("AndroidTv", "key", TV_HOST, tostring(KEYS[ask][1]), "Sent")
+    return 450
+  end
+  return trouble("Buttons doesn't know how to: " .. step)
+end
+
+-- Do what a tile asks: one step at once; several, one after another on the clock (a press stops them).
+function Ask(tile)
+  NowTile, NowBoard = tile, Current
+  local steps = Steps(tile.ask)
+  if #steps == 1 then return DoStep(steps[1]) end
+  Routine = { steps = steps, at = 0, left = 0, tile = tile, board = Current }
+  Clock(Ticking)
+end
+
+function Choose()
+  local tile = TILES[Lit]
+  Paint(Lit, "chosen")
+  Ask(tile)
+  if Shown ~= "main" or Editing then                   -- the tile opened another page: nothing is left lit
+    State, Lit, Left = "rest", 0, 0
+    Status(Editing and EDITING or Resting())
+    return Clock(false)
+  end
+  if tile.again then
+    State, Left = "again", AGAIN_MS
+    Status(tile.name .. ": press again for more")
+  else
+    State, Left = "chosen", SHOW_MS
+    if not tile.ask:match("^set:") then Status(tile.name) end
+  end
+end
+
+-- Start (or stop) the head pointer, as the settings say: the camera follows the head, a ring on the screen follows
+-- that, and resting it on a tile (or a blink, or an open mouth) chooses the tile. Off while Settings is open.
+HEADS = { "off", "dwell", "blink", "mouth" }
+HOWS = { off = "off", dwell = "rest on a tile", blink = "blink", mouth = "open the mouth" }
+SENS = { 60, 45, 30, 20, 14, 10, 7, 5, 3, 2 }          -- 1 to 10, as how much of a full sweep of the head crosses the screen (%)
+DWELLS = { 0, 600, 800, 1100, 1500, 2000, 3000 }       -- 0: disabled
+REACHES = { [0] = 0, 4, 8, 12, 18, 25 }                -- snap's reach, as a percentage of the screen's width
+function Head(on, mode)                                -- mode "point": the ring follows and chooses nothing (while it's set up)
+  if not on or HEAD == "off" then return Vml("HeadMouse", "off") end
+  Vml("HeadMouseSpeed", tostring(SENS[HEAD_X]), tostring(SENS[HEAD_Y]))
+  Vml("HeadMouseDwell", tostring(HEAD_DWELL))
+  Vml("HeadMouseSnap", tostring(REACHES[HEAD_REACH]), tostring(HEAD_PULL * 20))
+  Vml("HeadMouseMode", mode or ((HEAD == "dwell" and HEAD_DWELL == 0) and "point" or HEAD))
+  Vml("HeadMouse", "on")
+end
+
+-- The smart plugs page: what has been found, and anything to say about it.
+function ShowPlugs(say)
+  local names = {}
+  for _, plug in ipairs(PLUGS) do names[#names + 1] = tostring(plug.name) end
+  local have = #names == 0 and "No plugs found yet." or ("Plugs: " .. table.concat(names, ", ") .. ". A tile switches one with the step plug:" .. names[1]:lower() .. ":toggle (in the tile page: switch a smart plug).")
+  Vml("SetProperty", "lblPNote", "Text", say ~= "" and (say .. "  " .. have) or have)
+end
+
+-- Start (or stop) listening for a sound, as the settings say.
+function Listen()
+  Vml("WatchSound", "")
+  Ears = SOUND and (SCAN or HEAD_PRESS)                              -- (with no highlight to start, a sound has nothing to do)
+  if Ears then Vml("WatchSound", "Heard", LEVEL) end
+end
+
+-- ---- settings: what they can be set to
+STEPS, LEVELS = { 500, 1000, 1500, 2000, 3000 }, { "3", "5", "7", "9" }
+function OnOff(on) return on and "on" or "off" end
+function After(list, value)                            -- the one after value in a list, round to the first
+  for i, v in ipairs(list) do if tostring(v) == tostring(value) then return list[i % #list + 1] end end
+  return list[1]
+end
+-- Say something about setting up (finding the TV, pairing, fetching): on the status line, until the next press.
+function Note(text)
+  Notice = text
+  if Shown == "main" and not Editing then Status(text) end
+end
+
+-- ---- changing a tile: the steps it can be given, and the page that asks
+KINDS = {                                              -- what the button says, the step, what else to fill in
+  { "a TV channel, by number", "tv:digits:", "The channel's number" },
+  { "say something aloud", "say:", "What to say (left empty: what the tile says)" },
+  { "wait", "wait:", "How many seconds" },
+  { "go to another board", "go:", "Which board: Home, TV, Talk... or a new name, to make one" },
+  { "open an app on the TV", "tv:app:", "Which app: netflix, youtube, iplayer" },
+  { "switch a smart plug on or off", "plug:", "Which plug: its name in the Tapo app" },
+  { "TV on (if it's off)", "tv:on" },
+  { "TV off (if it's on)", "tv:off" },
+  { "TV on / off", "tv:power" },
+  { "TV volume up", "tv:volume_up" },
+  { "TV volume down", "tv:volume_down" },
+  { "TV mute", "tv:mute" },
+  { "TV channel up", "tv:channel_up" },
+  { "TV channel down", "tv:channel_down" },
+  { "run a script (Lua)", "", "The script, e.g.  Speak(os.date('It is %H:%M'))" },
+  { "steps, written out", "", "For example:  tv:on; wait:3; tv:digits:702   (the ? has more)" },
+}
+SCRIPT_KIND = #KINDS - 1
+COLOURS = { { "as the board" }, { "red", "#B91C1C" }, { "orange", "#C2410C" }, { "green", "#15803D" }, { "blue", "#1D4ED8" },
+            { "purple", "#7E22CE" }, { "dark", "#111827" } }
+EDITING = "Tap a tile to change it. Cog when done."
+
+-- A step in words, for the page.
+function Describe(step)
+  local body, n = step:match("^(.-)%s+x(%d+)$")
+  local times = ""
+  if body and not step:match("^say:") then step, times = body, ", " .. n .. " times" end
+  local text = step
+  if step:match("^say:") then text = 'say "' .. step:sub(5) .. '"'
+  elseif step:match("^wait:") then text = "wait " .. step:sub(6) .. " seconds"
+  elseif step:match("^go:") then local dev = Named(step:sub(4)); text = "go to " .. (dev and dev.name or step:sub(4))
+  elseif step:match("^tv:digits:") then text = "TV channel " .. step:sub(11)
+  elseif step:match("^tv:app:") then text = "open " .. step:sub(8) .. " on the TV"
+  elseif step:match("^plug:") then
+    local which, turn = step:match("^plug:(.+):(%a+)$")
+    text = which and ("switch the " .. which .. " plug" .. (turn == "toggle" and "" or (" " .. turn))) or step
+  elseif step:match("^light:") then
+    local which, turn = step:match("^light:(.+):(%w+)$")
+    local whose = which and (which:lower() == "all" and "the lights" or ("the " .. which .. " light"))
+    if not which then text = step
+    elseif turn == "toggle" then text = whose .. " on / off"
+    elseif turn == "up" then text = whose .. " brighter"
+    elseif turn == "down" then text = whose .. " dimmer"
+    elseif turn == "party" then text = whose .. ": party"
+    elseif tonumber(turn) then text = whose .. " at " .. turn .. "%"
+    else text = whose .. " " .. turn end
+  else for _, k in ipairs(KINDS) do if k[2] == step then text = k[1] end end end
+  return text .. times
+end
+
+function ShowEdit()
+  local lines = {}
+  for i, step in ipairs(EditSteps) do lines[i] = i .. ". " .. Describe(step) end
+  if EditScript then lines[#lines + 1] = (#lines + 1) .. ". its script" end
+  local colour = COLOURS[1]
+  for _, c in ipairs(COLOURS) do if EditStyle and c[2] == EditStyle.bg then colour = c end end
+  Vml("SetProperty", "btnColour", "Content", "Colour: " .. colour[1])
+  Vml("SetProperty", "btnAlways", "Content", "Always touchable: " .. OnOff(EditAlways))
+  Vml("SetProperty", "btnColour", "Background", colour[2] or "#1F2937")
+  Vml("SetProperty", "lblSteps", "Text", #lines == 0 and "Does nothing yet. Choose what it should do below."
+      or ("Does:  " .. table.concat(lines, "   ")))
+  Vml("SetProperty", "btnKind", "Content", (#lines == 0 and "Does: " or "Then: ") .. KINDS[Kind][1] .. "  (tap to change)")
+  Vml("SetProperty", "lblValue", "Text", KINDS[Kind][3] or "(nothing more to fill in)")
+end
+
+local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+
+-- Whether a step, written out, is one Buttons knows.
+function Valid(step)
+  local body = step:match("^(.-)%s+x%d+$")
+  if body and not step:match("^say:") then step = body end
+  if step == "tiles:fetch" or step == "tv:find" or step == "tv:pair" or step:match("^tv:code:%w$") or step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^open:%a+$") or step:match("^run:.+") or step:match("^plug:.+:%a+$") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
+  if step:match("^wait:") then return tonumber(step:sub(6)) ~= nil end
+  local key = step:match("^tv:(.+)$")
+  return key ~= nil and (key == "on" or key == "off" or KEYS[key] ~= nil)
+end
+
+-- Add to the steps of the tile being changed: one, or several written out with semicolons between.
+function AddSteps(text)
+  for part in text:gmatch("[^;]+") do
+    local step = trim(part)
+    if step ~= "" then EditSteps[#EditSteps + 1] = step end
+  end
+end
+
+-- The step the page is showing (its kind, and what's typed in the box): the step, or nil and what's wrong with it.
+function Pending()
+  local k, value = KINDS[Kind], trim(Vml("GetProperty", "txtValue", "Text"))
+  if not k[3] then return k[2] end
+  if Kind == SCRIPT_KIND then                          -- a script: it has to be Lua that can be read
+    if value == "" then return nil, "Write the script in the box." end
+    local fn, why = load(value, "=script", "t")
+    if not fn then return nil, "That isn't Lua Buttons can read: " .. tostring(why) end
+    EditScript = value
+    return ""
+  end
+  if Kind == #KINDS then                               -- written out: every step must be one Buttons knows
+    if value == "" then return nil, "Write the steps in the box. The ? shows what they can be." end
+    for part in value:gmatch("[^;]+") do
+      if trim(part) ~= "" and not Valid(trim(part)) then return nil, "Buttons doesn't know this step: " .. trim(part) end
+    end
+    return value
+  end
+  if Kind == 2 and value == "" then value = trim(Vml("GetProperty", "txtName", "Text")) end
+  if value == "" then return nil, "Fill in the box: " .. k[3]:lower() end
+  if Kind == 1 and not value:match("^%d+$") then return nil, "The channel's number, in digits: 1, 14, 702..." end
+  if Kind == 3 and not tonumber(value) then return nil, "How many seconds, as a number: 2, 3.5..." end
+  if k[2] == "plug:" then return "plug:" .. (value:gsub("[;:]", " ")) .. ":toggle" end
+  if Kind == 4 then
+    local dev = Named(value)
+    if not dev then                                    -- a name there's no board for yet makes one
+      dev = NewBoard(value)
+      Made = dev
+      return k[2] .. dev.id, nil, dev
+    end
+    value = dev.id
+  end
+  return k[2] .. (value:gsub(";", ","))
+end
+
+-- Open the page for the tile at a place on the screen (2 to 17).
+function OpenEdit(at)
+  local tile = TILES[at]
+  EditAt, Kind, EditSteps, Made = at, 1, {}, nil       -- (Made: a board this tile's steps have just made)
+  EditScript, EditLabel, EditAlways, EditTwice = tile.script, tile.label, tile.always == true, tile.twice == true
+  EditStyle = tile.style and { bg = tile.style.bg, fg = tile.style.fg, size = tile.style.size } or nil
+  for part in (tile.does or ""):gmatch("[^;]+") do
+    if trim(part) ~= "" then EditSteps[#EditSteps + 1] = trim(part) end
+  end
+  Vml("SetProperty", "lblEdit", "Text", Current.name .. ": place " .. (at - 1) .. " of " .. (PLACES - 1))
+  Vml("SetProperty", "txtName", "Text", tile.name or "")
+  Vml("SetProperty", "txtValue", "Text", "")
+  Vml("SetProperty", "lblEditNote", "Text", "")
+  Vml("SetProperty", "btnReset", "Content", Packaged(Current.id) and "Put this whole board back as it came" or "Remove this whole board")
+  ShowEdit()
+  Page("edit")
+end
+
+-- Back from that page to the tiles, still changing them.
+function BackToTiles()
+  Page("main")
+  Status(EDITING)
+end
+
+VERSION = Vml("GetProperty", "Buttons", "Version") or ""
+if VERSION == "" then VERSION = "1.0" end              -- (a phone page may not know its window's Version)
+LoadDrivers()
+
+-- A new install opens on Home (the first board); after that, on the board it was left on.
+Settings()
+LoadDevices()
+Current = Device(Kept("last", ""))
+Page("main")
+Vml("KeepAwake", "true")
+Listen()
+Head(true)
+Foot()
+Rest()
+if PACK and PACK.setup == "plugs" and TAPO_USER == "" then DoStep("open:plugs") end   -- a pack's first run: its account
+LUA
+
+@Script Press
+Interpreter=lua
+<<LUA
+-- A press: a touch (on what, the engine says in event_control) or a sound. What it means depends on what the
+-- screen is doing, and on which ways of pressing Settings has switched on.
+local who = FromSound and "" or (Vml("GetSetting", "event_control") or "")
+local sound = FromSound
+FromSound = false
+if Shown ~= "main" then return end
+local at = tonumber(who:match("^t(%d+)$") or "")
+local tile = who == "btnCog" and Corner(Current) or (at and TILES[at]) or nil   -- the tile touched, if it was one
+if Armed and Armed ~= tile then                        -- a tile waiting for its second tap stands down at any other press
+  Armed, CogLeft = nil, 0
+  if State == "rest" then Status(Resting()) end
+end
+Notice = ""
+
+-- a press while a tile's steps are still being done stops them: one switch must always be able to
+if Routine and not Editing then
+  Routine = nil
+  Clock(Ticking)
+  Hold = HOLD_MS
+  if State == "rest" then Status("Stopped") end
+  return
+end
+
+-- while the tiles are being changed, a touch on one opens it, and the bar goes on to the next device
+if Editing then
+  local place = at
+  if who == "btnCog" then                              -- the cog: that's the changing done
+    Editing = false
+    Show(Current)
+    Listen()
+    Head(true)
+    return Rest()
+  elseif place == 1 then
+    local i = 1
+    for k, dev in ipairs(DEVICES) do if dev == Current then i = k end end
+    Show(DEVICES[i % #DEVICES + 1])
+  elseif place then
+    OpenEdit(place)
+  end
+  return
+end
+
+-- the head points and a press chooses (resting on a tile is disabled): the press is passed to whatever the head is
+-- pointing at, which then arrives here as a touch on that tile
+local always = tile ~= nil and not sound and (tile.always or HELPER)   -- this touch does its tile, whatever is switched on
+if HeadClick then
+  HeadClick = false
+elseif HEAD_PRESS and not always then
+  if Vml("HeadMouseClick") == "1" then HeadClick = true end
+  return
+end
+
+-- touching a tile, when that is on, does that tile at once: an ordinary remote
+if (DIRECT or always) and tile and not sound then
+  if tile.name and tile.ask ~= "" then                 -- (the bar and the cog are tiles like the rest)
+    if tile.twice and Armed ~= tile then               -- one that wants two taps: this was the first
+      Armed, CogLeft = tile, HEAD ~= "off" and 900 or 0   -- (with the head pointer on, the second must be quick: a finger's)
+      if State ~= "rest" then Rest() else Clock(Ticking) end
+      Status("Tap " .. (tile.say or tile.name) .. " again" .. (HEAD ~= "off" and ", quickly" or ""))
+      return
+    end
+    Armed, CogLeft = nil, 0
+    if Lit > 0 then Paint(Lit, "plain") end
+    Lit = at or 0
+    if at then Paint(at, "chosen") end
+    Status(tile.name)
+    if at and not tile.ask:match("^say:") and not tile.ask:match("^set:") then Say(tile.say or tile.name) end
+    Ask(tile)
+    if Shown ~= "main" or Editing then                 -- (the tile opened another page)
+      State, Lit = "rest", 0
+      return Status(Editing and EDITING or Resting())
+    end
+    State, Left, Hold = "flash", FLASH_MS, 0
+    Clock(true)
+  end
+  return
+end
+
+if not SCAN then return end                            -- the stepping highlight is off: only a touch on a tile does anything
+if not sound and not TOUCH then return end             -- touch anywhere is off
+if Hold > 0 then return end                            -- one press counts once, however long or shaky it is
+Hold = HOLD_MS
+if State == "rest" or State == "flash" then
+  if Lit > 0 then Paint(Lit, "plain") end
+  State, Left, Laps, Lit, At = "wait", START_MS, 0, 0, 0
+  Status("Starting...")
+  Clock(true)
+elseif State == "scan" then
+  Choose()
+elseif State == "again" then
+  Ask(TILES[Lit])
+  Left = AGAIN_MS
+end
+LUA
+
+@Script Key
+Interpreter=lua
+<<LUA
+-- A key is a press: a switch plugged into the phone through a switch interface types one (Space or Enter, usually),
+-- and so does a keyboard. Held down, it is still one press. It counts whether or not touch anywhere is on.
+if (Vml("GetSetting", "event_repeat") or "") == "true" then return end
+local key = Vml("GetSetting", "event_key") or ""
+if key ~= "Space" and key ~= "Enter" and #key ~= 1 then return end
+if not KEYED then KEYED = true; Keep("keyed", "on") end  -- (remembered, so the status line can say "press the switch")
+FromSound = true                                       -- (like a sound: a press that is on no tile in particular)
+Vml("RunScript", "Press")
+LUA
+
+@Script Heard
+Interpreter=lua
+<<LUA
+-- From WatchSound: a sound that stood out from the room counts as a press. If the microphone can't be used
+-- (no permission, or not a phone), Buttons carries on without it.
+if args[1] == "sound" then
+  FromSound = true
+  Vml("RunScript", "Press")
+elseif Ears then
+  Ears = false
+  if State == "rest" and Shown == "main" then Status(Resting()) end
+end
+LUA
+
+@Script Tick
+Interpreter=lua
+<<LUA
+-- Ten times a second while anything is happening.
+if PARTY then                                          -- a party: each light a new colour, every second and a half
+  PARTY.left = PARTY.left - 100
+  if PARTY.left <= 0 then
+    PARTY.left, PARTY.hue = 1500, (PARTY.hue + 67) % 360
+    for i, host in ipairs(PARTY.hosts) do
+      Tapo("colour:" .. ((PARTY.hue + (i - 1) * 120) % 360) .. ":100", host, "")
+    end
+  end
+end
+if CogLeft > 0 then                                    -- the second tap didn't come in time: the tile stands down
+  CogLeft = CogLeft - 100
+  if CogLeft <= 0 then
+    Armed = nil
+    if State == "rest" then Status(Resting()) end
+    Clock(Ticking)
+  end
+end
+if Routine then                                        -- a tile's steps: the next one, when the last has had its time
+  Routine.left = Routine.left - 100
+  if Routine.left <= 0 then
+    Routine.at = Routine.at + 1
+    local step = Routine.steps[Routine.at]
+    NowTile, NowBoard = Routine.tile, Routine.board
+    if step then
+      Routine.left = DoStep(step)
+    else
+      Routine = nil
+      Clock(Ticking)
+    end
+  end
+end
+if Hold > 0 then Hold = Hold - 100 end
+Left = Left - 100
+if Left > 0 then return end
+if State == "wait" then
+  State, Left = "scan", STEP_MS
+  Step()
+elseif State == "scan" then
+  if Step() then Laps = Laps + 1 end
+  if Laps >= LAPS then return Rest() end
+  Left = STEP_MS
+elseif State == "chosen" or State == "again" or State == "flash" then
+  Rest()
+end
+LUA
+
+@Script Sent
+Interpreter=lua
+<<LUA
+-- What came of asking an Android TV for a key. If it couldn't, the footer says why, in amber, until something
+-- works again. A TV that can't be reached may only have been given a new address: look for it once, and ask again.
+if args[1] == "ok" then
+  Trouble = ""
+elseif args[2] == "not paired" then
+  Trouble = "The TV doesn't know this phone yet: Settings, TV and tiles, Pair with the TV"
+elseif not Again and LastStep ~= "" then
+  Again = true
+  Vml("AndroidTv", "find", "", "", "Moved")
+  return
+else
+  Trouble = (args[2] or "") ~= "" and args[2] or "The TV couldn't be reached."
+end
+Foot()
+LUA
+
+@Script Found
+Interpreter=lua
+<<LUA
+-- What Find the TV found: take the first set Buttons can drive, and ask an Android TV whether it knows this phone.
+local sets = json.decode(args[1] or "")
+if type(sets) ~= "table" then return Note((args[2] or "") ~= "" and args[2] or "Couldn't look for a TV.") end
+local pick, other
+for _, kind in ipairs({ "androidtv", "roku" }) do
+  for _, set in ipairs(sets) do if not pick and set.kind == kind then pick = set end end
+end
+for _, set in ipairs(sets) do if set.kind == "samsung" then other = set end end
+if not pick then
+  if other then return Note("Found a Samsung TV at " .. other.host .. ". Buttons can't drive those yet.") end
+  return Note("No TV answered. Is it on, and on this Wi-Fi (or this phone's hotspot)?")
+end
+Keep("tv_kind", pick.kind)
+Keep("tv_host", pick.host)
+Settings()
+Refresh()
+if pick.kind == "roku" then
+  Note("Found a Roku TV at " .. pick.host .. ". Try a tile.")
+else
+  Note("Found an Android TV at " .. pick.host .. ". Asking if it knows this phone...")
+  Vml("AndroidTv", "key", pick.host, "", "Known")
+end
+LUA
+
+@Script SentWeb
+Interpreter=lua
+<<LUA
+-- What came of asking a Roku TV for a key (it is asked over the web).
+Trouble = (args[2] or "") == "" and "" or "The TV couldn't be reached."
+Foot()
+LUA
+
+@Script Moved
+Interpreter=lua
+<<LUA
+-- The TV couldn't be reached, so the network was searched: if a TV of the same kind is at another address, it has
+-- probably only been given a new one. Remember it and ask again (once).
+local sets = json.decode(args[1] or "")
+if type(sets) == "table" then
+  for _, set in ipairs(sets) do
+    if set.kind == TV_KIND and set.host ~= TV_HOST then
+      Keep("tv_host", set.host)
+      Settings()
+      DoStep(LastStep)
+      Again = true                                   -- (once: two sets must not send it to and fro)
+      return
+    end
+  end
+end
+Trouble = "The TV couldn't be reached. Is it on?"
+Foot()
+LUA
+
+@Script Known
+Interpreter=lua
+<<LUA
+-- An Android TV, just found, was asked whether it knows this phone.
+if args[1] == "ok" then
+  Note("Found your Android TV, and it knows this phone. Try a tile.")
+elseif args[2] == "not paired" then
+  Note("Found an Android TV. It hasn't met this phone: choose Pair with the TV.")
+else
+  Note("Found an Android TV at " .. TV_HOST .. ", but: " .. tostring(args[2]))
+end
+LUA
+
+@Script Paired
+Interpreter=lua
+<<LUA
+-- Pairing, in two steps: the TV shows a code ("code"), and the code is sent back ("paired").
+local function board(id)                               -- on to a board, with nothing lit
+  local dev = Named(id)
+  if dev and Shown == "main" and not Editing then Show(dev); Rest() end
+end
+if args[1] == "code" then
+  Pairing, Code = true, ""
+  board("pair")
+  Note("The TV is showing a code. Choose its six characters.")
+elseif args[1] == "paired" then
+  Pairing = false
+  board("setup")
+  Note("Paired. Try a tile.")
+elseif Pairing and (args[2] or ""):find("isn't the code") and not (args[2] or ""):find("refused") then
+  Code = ""
+  Note(args[2] .. " Try it again.")
+else
+  Pairing = false
+  Note((args[2] or "") ~= "" and args[2] or "The TV didn't answer.")
+end
+LUA
+
+@Script DriversGot
+Interpreter=lua
+<<LUA
+-- The latest drivers, fetched with the tiles: kept if every one of them is Lua that reads, and used from now.
+local all = json.decode(args[1] or "")
+if type(all) ~= "table" or type(all.lan) ~= "string" then return end
+for _, text in pairs(all) do
+  if type(text) ~= "string" or not load(text) then return end
+end
+Keep("drivers", args[1])
+Keep("drivers_for", VERSION)
+LoadDrivers()
+LUA
+
+@Script Tiles
+Interpreter=lua
+<<LUA
+-- The latest tiles, fetched: every device there is taken, except any changed on this phone, which stay as they are.
+local all = json.decode(args[1] or "")
+if type(all) ~= "table" or #all == 0 then
+  return Note("Couldn't fetch the tiles" .. ((args[2] or "") ~= "" and (": " .. args[2]) or ". Is the phone online?"))
+end
+local ids, took, kept = {}, 0, 0
+for _, dev in ipairs(all) do
+  if type(dev) == "table" and type(dev.id) == "string" and type(dev.tiles) == "table" then
+    ids[#ids + 1] = dev.id
+    if Kept("mine_" .. dev.id, "") == "1" then
+      kept = kept + 1
+    else
+      Keep("dev_" .. dev.id, json.encode(dev))
+      took = took + 1
+    end
+  end
+end
+local had, seen = json.decode(Kept("devs", "")), {}        -- (boards made on this phone stay, after the fetched ones)
+for _, id in ipairs(ids) do seen[id] = true end
+if type(had) == "table" then
+  for _, id in ipairs(had) do if type(id) == "string" and not seen[id] then ids[#ids + 1] = id; seen[id] = true end end
+end
+Keep("devs", json.encode(ids))
+Keep("boards_for", VERSION)
+local showing = Current.id
+LoadDevices()
+Current = Device(showing)
+if Shown == "main" and not Editing then Show(Current) end
+Note(took .. " boards fetched" .. (kept > 0 and ("; " .. kept .. " changed on this phone left alone") or "") .. ".")
+LUA
+
+@Script EditKind
+Interpreter=lua
+<<LUA
+-- The "Does:" button: on to the next kind of step.
+Kind = Kind % #KINDS + 1
+Vml("SetProperty", "lblEditNote", "Text", "")
+ShowEdit()
+LUA
+
+@Script SaveTile
+Interpreter=lua
+<<LUA
+-- Save: the tile becomes what the page says, on this phone from now on. With no steps added yet, the one the
+-- page is showing is taken, if it's complete: so a tile that does one thing needs only Save.
+local name = ((Vml("GetProperty", "txtName", "Text") or "") :gsub("^%s+", ""):gsub("%s+$", ""))
+if name == "" then return Vml("SetProperty", "lblEditNote", "Text", "Give the tile something to say on it.") end
+if #EditSteps == 0 and not EditScript then
+  local step, why = Pending()
+  if step then AddSteps(step)
+  elseif Kind >= SCRIPT_KIND and (Vml("GetProperty", "txtValue", "Text") or "") ~= "" then
+    return Vml("SetProperty", "lblEditNote", "Text", why)   -- (written out, with something that isn't known: say so)
+  end
+end
+Current.tiles[EditAt - 1] = Tile(name, table.concat(EditSteps, "; "), EditScript, EditLabel, EditStyle, EditAlways, EditTwice)
+SaveDevice(Current)
+if Made then Current, Made = Made, nil end            -- a board was made for this tile: on to it, to give it tiles
+BackToTiles()
+LUA
+
+@Script ClearTile
+Interpreter=lua
+<<LUA
+-- Leave this place empty.
+Current.tiles[EditAt - 1] = {}
+SaveDevice(Current)
+BackToTiles()
+LUA
+
+@Script ResetDevice
+Interpreter=lua
+<<LUA
+-- Put this device back as it came: forget what was changed (and what was fetched) for it on this phone.
+Keep("dev_" .. Current.id, "")
+Keep("mine_" .. Current.id, "")
+local showing = Current.id
+LoadDevices()
+Current = Device(showing)
+BackToTiles()
+LUA
+
+@Script BackEdit
+Interpreter=lua
+<<LUA
+BackToTiles()
+LUA
+
+@Script AddStep
+Interpreter=lua
+<<LUA
+-- Add this step: what the page is showing joins the tile's steps.
+local step, why, made = Pending()
+if not step then return Vml("SetProperty", "lblEditNote", "Text", why) end
+AddSteps(step)
+Vml("SetProperty", "txtValue", "Text", "")
+Vml("SetProperty", "lblEditNote", "Text", made and ("A new board, " .. made.name .. ", was made. Save, and you'll be on it to give it tiles.") or "")
+ShowEdit()
+LUA
+
+@Script UndoStep
+Interpreter=lua
+<<LUA
+-- Remove last step (its script counts as the last).
+if EditScript then EditScript = nil else EditSteps[#EditSteps] = nil end
+ShowEdit()
+LUA
+
+@Script Help
+Interpreter=lua
+<<LUA
+-- The ? on Settings and on the page for changing a tile: what a tile's steps can be, with examples.
+HelpFrom = (Vml("GetSetting", "event_control") or "") == "btnHelpE" and "edit" or "main"
+Page("help")
+LUA
+
+@Script HelpBack
+Interpreter=lua
+<<LUA
+Page(HelpFrom)
+LUA
+
+@Script EditAlways
+Interpreter=lua
+<<LUA
+-- Always touchable: a touch on this tile does it, even when touching a tile is otherwise off.
+EditAlways = not EditAlways
+ShowEdit()
+LUA
+
+@Script EditColour
+Interpreter=lua
+<<LUA
+-- The colour button: on to the next colour for this tile (the first is none of its own: as its board has it).
+local at = 1
+for i, c in ipairs(COLOURS) do if EditStyle and c[2] == EditStyle.bg then at = i end end
+local colour = COLOURS[at % #COLOURS + 1]
+EditStyle = EditStyle or {}
+EditStyle.bg = colour[2]
+if not next(EditStyle) then EditStyle = nil end
+ShowEdit()
+LUA
+
+@Script PlugsFind
+Interpreter=lua
+<<LUA
+-- Find the plugs: keep the account, and ask the phone to look for its devices on this network.
+local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+local user, pass = trim(Vml("GetProperty", "txtPUser", "Text")), Vml("GetProperty", "txtPPass", "Text") or ""
+if user == "" or pass == "" then return ShowPlugs("Fill in the email and the password first.") end
+Keep("tapo_user", user)
+Keep("tapo_pass", pass)
+Settings()
+Vml("SetProperty", "lblPNote", "Text", "Looking for plugs on this Wi-Fi (up to half a minute)...")
+TAPO_USER, TAPO_PASS = user, pass
+Tapo("find", "", "PlugsFound")
+LUA
+
+@Script PlugsFound
+Interpreter=lua
+<<LUA
+-- What the search for plugs found (asked for from the plugs page, or because one had moved).
+local found = json.decode(args[1] or "")
+if type(found) == "table" then
+  local plugs = {}
+  for _, plug in ipairs(found) do
+    if type(plug) == "table" and plug.host then plugs[#plugs + 1] = { name = plug.name ~= "" and plug.name or plug.host, host = plug.host, model = plug.model } end
+  end
+  if #plugs > 0 or Shown == "plugs" then Keep("plugs", json.encode(plugs)) end
+  Settings()
+end
+if Shown == "plugs" then
+  if type(found) ~= "table" then return ShowPlugs((args[2] or "") ~= "" and args[2] or "Couldn't look for plugs.") end
+  return ShowPlugs(#found == 0 and "None answered. Are they on this Wi-Fi, and is Third-Party Compatibility on in the Tapo app?" or (#found .. " found."))
+end
+if PlugAgain and PlugStep ~= "" then                    -- a plug had moved: ask again, now it has been looked for
+  local plug = PlugNamed(PlugStep)
+  if plug then return Tapo(PlugAsk, plug.host, "Plugged") end
+  Trouble = "The plug couldn't be reached. Is it plugged in?"
+  Foot()
+end
+LUA
+
+@Script Plugged
+Interpreter=lua
+<<LUA
+-- What came of asking a plug. One that can't be reached may only have a new address: look once, and ask again.
+if args[1] == "on" or args[1] == "off" then
+  Trouble = ""
+  if args[1] == "on" and (PlugAsk == "on" or PlugAsk == "toggle") then PartyOn(PlugHosts or {}) end
+  if #LightRest == 0 then NowOn(PlugHosts, args[1] == "on") end
+elseif args[2] == "not yours" then
+  Trouble = "The plug doesn't know that TP-Link account (Settings, Smart plugs)"
+elseif not PlugAgain and PlugStep ~= "" then
+  PlugAgain = true
+  return Tapo("find", "", "PlugsFound")
+else
+  Trouble = (args[2] or "") ~= "" and args[2] or "The plug couldn't be reached."
+end
+Foot()
+LUA
+
+@Script LightsFollow
+Interpreter=lua
+<<LUA
+-- All the lights together: the first has been switched, and the rest go the way it went.
+if args[1] == "on" or args[1] == "off" then
+  for _, host in ipairs(LightRest or {}) do Tapo(args[1], host, "Plugged") end
+  if args[1] == "on" then PartyOn(PlugHosts or {}) end
+  NowOn(PlugHosts, args[1] == "on")
+  Trouble = ""
+else
+  Trouble = (args[2] or "") ~= "" and args[2] or "The light couldn't be reached."
+end
+LightRest = {}
+Foot()
+LUA
+
+@Script PlugsBack
+Interpreter=lua
+<<LUA
+-- Back from the plugs page to the tiles.
+Page("main")
+Listen()
+Head(true)
+Rest()
+LUA

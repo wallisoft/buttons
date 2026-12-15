@@ -62,6 +62,7 @@ def lua(s):
 
 
 def main(argv):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     folder = HERE / "boards"
     devs = [json.loads((folder / name).read_text(encoding="utf-8")) for name in json.loads((folder / "index.json").read_text())]
     for dev in devs:
@@ -93,6 +94,8 @@ def main(argv):
         return 0 if ok else 1
     form.write_text(new_form, encoding="utf-8")
     all_file.write_text(new_all, encoding="utf-8")
+    import pack                                          # the packs are made from Buttons.vml: again, now it has changed
+    pack.main([])
     print(f"{len(devs)} boards: " + ", ".join(d["name"] for d in devs))
     return 0
 

@@ -74,7 +74,7 @@ def main(argv):
     work = HERE / "try-out"                                      # (a snap Chromium can't read /tmp, or hidden folders)
     work.mkdir(parents=True, exist_ok=True)
     apk = work / "try.apk"
-    made = subprocess.run([sys.executable, "-m", "vml", "apk", str(HERE / "Buttons.vml"), str(apk)], cwd=VML if VML.is_dir() else None,
+    made = subprocess.run([sys.executable, "-m", "vml", "apk", str(Path(argv[argv.index("--form") + 1]).resolve() if "--form" in argv else HERE / "Buttons.vml"), str(apk)], cwd=VML if VML.is_dir() else None,
                           capture_output=True, text=True)
     if made.returncode != 0 or not apk.is_file():
         print("the app didn't build:\n" + (made.stdout + made.stderr)[-600:])

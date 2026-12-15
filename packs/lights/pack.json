@@ -1,0 +1,31 @@
+{
+ "name": "Lights",
+ "version": "1.0",
+ "icon": "icon.png",
+ "site": "lights",
+ "setup": "plugs",
+ "boards": [
+  "lamp",
+  "lights"
+ ],
+ "change": {
+  "lights": {
+   "name": "Dimmer and colours",
+   "bar": {
+    "name": "Lamp and light",
+    "do": "go:lamp"
+   },
+   "corner": {
+    "name": "⚙",
+    "do": "open:plugs",
+    "always": true,
+    "twice": true,
+    "style": {
+     "bg": "#111827",
+     "fg": "#9CA3AF"
+    }
+   }
+  }
+ },
+ "touch": true
+}
