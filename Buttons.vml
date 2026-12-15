@@ -42,7 +42,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.38
+Version=0.39
 Icon=buttons.png
 Width=360
 Height=640
@@ -1145,11 +1145,50 @@ function Paint(i, look)
   if look == "plain" and tile.ask == "" then look = "absent" end
   local bg, fg = LOOKS[look][1], LOOKS[look][2]
   local board, own = Current and Current.style or {}, tile.style or {}
-  if look == "plain" then bg, fg = own.bg or board.bg or bg, own.fg or board.fg or fg            -- a tile's own, or its board's
+  if look == "plain" then
+    bg, fg = own.bg or board.bg or bg, own.fg or board.fg or fg            -- a tile's own, or its board's
+    local host = Switches(tile)
+    if host and ON[host] then fg = board.onfg or "#FACC15" end             -- a tile that switches something that is on
   elseif look == "lit" then bg, fg = board.lit or bg, board.litfg or fg
   elseif look == "chosen" then bg, fg = board.chosen or bg, board.chosenfg or fg end
   Vml("SetProperty", "t" .. i, "Background", bg)
   Vml("SetProperty", "t" .. i, "Foreground", fg)
+end
+
+-- The device a tile switches on and off (its one step is plug:NAME:toggle or light:NAME:toggle): its address, or nil.
+-- Such a tile's writing is yellow while the device is on: ON is what each was last known to be.
+ON = {}
+function Switches(tile)
+  local kind, which = tostring(tile.ask or ""):match("^(%a+):(.+):toggle$")
+  if (kind ~= "plug" and kind ~= "light") or which:find(";") or which:lower() == "all" then return nil end
+  local plug = PlugNamed(which)
+  return plug and plug.host or nil
+end
+
+-- These devices are now on (or off): their tiles say so. (Not while the highlight is going round: it paints as it goes.)
+function NowOn(hosts, on)
+  for _, host in ipairs(hosts or {}) do ON[host] = on end
+  if Shown ~= "main" or Editing or State ~= "rest" then return end
+  for i = 2, PLACES do
+    local host = TILES[i] and TILES[i].name and Switches(TILES[i])
+    if host then for _, h in ipairs(hosts or {}) do if h == host then Paint(i, "plain") end end end
+  end
+end
+
+-- Ask each device this board has a switch for how it is (someone may have used the wall switch, or the Tapo app).
+function AskOn()
+  local driver = DRIVERS.tapo
+  if not (driver and Lan and Lan.works()) or TAPO_USER == "" then return end
+  local asked = {}
+  for i = 2, PLACES do
+    local host = TILES[i] and TILES[i].name and Switches(TILES[i])
+    if host and not asked[host] then
+      asked[host] = true
+      driver.ask(host, "state", { user = TAPO_USER, pass = TAPO_PASS }, function(answer)
+        if answer == "on" or answer == "off" then NowOn({ host }, answer == "on") end
+      end)
+    end
+  end
 end
 
 -- What a tile says on it: its name, and for a tile that changes a setting, how the setting stands.
@@ -1217,6 +1256,7 @@ function Show(dev)
       Vml("SetProperty", "t" .. i, "Foreground", LOOKS.absent[2])
     end
   end
+  if not Editing then AskOn() end
 end
 
 function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
@@ -1795,7 +1835,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.38" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.39" end              -- (a phone page may not know its window's Version)
 LoadDrivers()
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
@@ -2304,6 +2344,7 @@ Interpreter=lua
 if args[1] == "on" or args[1] == "off" then
   Trouble = ""
   if args[1] == "on" and (PlugAsk == "on" or PlugAsk == "toggle") then PartyOn(PlugHosts or {}) end
+  if #LightRest == 0 then NowOn(PlugHosts, args[1] == "on") end
 elseif args[2] == "not yours" then
   Trouble = "The plug doesn't know that TP-Link account (Settings, Smart plugs)"
 elseif not PlugAgain and PlugStep ~= "" then
@@ -2322,6 +2363,7 @@ Interpreter=lua
 if args[1] == "on" or args[1] == "off" then
   for _, host in ipairs(LightRest or {}) do Tapo(args[1], host, "Plugged") end
   if args[1] == "on" then PartyOn(PlugHosts or {}) end
+  NowOn(PlugHosts, args[1] == "on")
   Trouble = ""
 else
   Trouble = (args[2] or "") ~= "" and args[2] or "The light couldn't be reached."
