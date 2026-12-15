@@ -1,5 +1,6 @@
 # Lights: a pack of Buttons (a lamp and a light, on and off; dimmer, colours and party behind the sun).
 # In Bob: the project's name > "From a folder..." > this folder. tools/pack.py makes Lights.vml from pack.json.
+# (What Bob builds and runs is found from the top of the repo, where its commands run.)
 
 @Recipe Lights
 Version=Lights.vml:Version
@@ -8,10 +9,10 @@ Version=Lights.vml:Version
 @Build Android
 Machine=here
 Kind=apk
-Form=Lights.vml
+Form=packs/lights/Lights.vml
 
 # Its page, lights.vml.onl, with the app the Android card last built as the download. Build Android first.
 @Build Website
 Machine=here
 Kind=command
-Run=python3 ../../tools/publish_site.py {version} lights
+Run=python3 tools/publish_site.py {version} lights

@@ -47,12 +47,12 @@
 Title=Lights
 Version=1.0
 Icon=icon.png
+AndroidPackage=io.visualised.made.lights.k7b1ce6cd
+AndroidKey=7b1ce6cd
 Width=360
 Height=640
 OnOpened=Start
 OnKeyDown=Key
-AndroidPackage=io.visualised.made.lights.k7b1ce6cd
-AndroidKey=7b1ce6cd
 
 @Canvas c
 Parent=Buttons
