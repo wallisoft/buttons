@@ -42,7 +42,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.34
+Version=0.35
 Icon=buttons.png
 Width=360
 Height=640
@@ -686,7 +686,7 @@ Height=36
 FontSize=12
 TextWrapping=Wrap
 Foreground=#FACC15
-Text=Quieter:    tv:volume_down x5; say:Quieter
+Text=plug:fan:toggle    a smart plug, by its name in the Tapo app (also :on, :off)
 IsVisible=false
 
 @TextBlock h12
@@ -698,7 +698,7 @@ Height=36
 FontSize=12
 TextWrapping=Wrap
 Foreground=#FACC15
-Text=Call for help:    tv:mute; say:Please help me; go:talk
+Text=Quieter, and say so:    tv:volume_down x5; say:Quieter; go:talk
 IsVisible=false
 
 @TextBlock h13
@@ -766,7 +766,7 @@ Height=66
 FontSize=12
 TextWrapping=Wrap
 Foreground=#9CA3AF
-Text=For TP-Link Tapo plugs and bulbs. In the Tapo app, switch on Me > Third-Party Services > Third-Party Compatibility. Then give Buttons the account they are set up on: it stays on this phone.
+Text=For TP-Link Tapo plugs and bulbs. In the Tapo app, tap your picture (top left) or Me, then Third-Party Services, and switch on Third-Party Compatibility. Then give Buttons the account they are set up on: it stays on this phone.
 IsVisible=false
 
 @TextBlock lblPUser
@@ -1646,7 +1646,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.34" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.35" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
