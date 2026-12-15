@@ -1,6 +1,7 @@
 # ============================================================================
 # Buttons: one big button to run the telly.
 #
+#   A switch plugged in through a switch interface (it types a key) is always a press. And
 #   Three ways to press, each switched on or off on the Settings board (the cog goes there):
 #     - touch anywhere: the whole screen is the button;
 #     - a sound: a grunt or a call that stands out from the room;
@@ -41,11 +42,12 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.33
+Version=0.34
 Icon=buttons.png
 Width=360
 Height=640
 OnOpened=Start
+OnKeyDown=Key
 AndroidPackage=io.visualised.made.buttons.k7b1ce6cd
 AndroidKey=7b1ce6cd
 
@@ -1047,6 +1049,7 @@ function Settings()
   PLUGS    = json.decode(Kept("plugs", ""))            -- the plugs found: { { name = "Fan", host = "192.168.1.60" }, ... }
   if type(PLUGS) ~= "table" then PLUGS = {} end
   VOICE    = Kept("voice", "on") ~= "off"             -- say each tile as it lights
+  KEYED    = Kept("keyed", "off") == "on"             -- a key has been a press here before: there's a switch (or a keyboard)
 end
 
 LOOKS = {                                              -- background, writing
@@ -1186,7 +1189,8 @@ function Resting()
   if TOUCH and Ears then return "Touch, or make a sound, to start" end
   if TOUCH then return "Touch anywhere to start" end
   if Ears then return "Make a sound to start" end
-  return DIRECT and "Touch a tile" or "Every way of pressing is off: tap the cog twice"
+  if DIRECT then return "Touch a tile" end
+  return KEYED and "Press the switch to start" or "Every way of pressing is off: tap the cog twice"
 end
 
 function Rest()
@@ -1642,7 +1646,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.33" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.34" end              -- (a phone page may not know its window's Version)
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
 Settings()
@@ -1752,6 +1756,19 @@ elseif State == "again" then
   Ask(TILES[Lit])
   Left = AGAIN_MS
 end
+LUA
+
+@Script Key
+Interpreter=lua
+<<LUA
+-- A key is a press: a switch plugged into the phone through a switch interface types one (Space or Enter, usually),
+-- and so does a keyboard. Held down, it is still one press. It counts whether or not touch anywhere is on.
+if (Vml("GetSetting", "event_repeat") or "") == "true" then return end
+local key = Vml("GetSetting", "event_key") or ""
+if key ~= "Space" and key ~= "Enter" and #key ~= 1 then return end
+if not KEYED then KEYED = true; Keep("keyed", "on") end  -- (remembered, so the status line can say "press the switch")
+FromSound = true                                       -- (like a sound: a press that is on no tile in particular)
+Vml("RunScript", "Press")
 LUA
 
 @Script Heard
