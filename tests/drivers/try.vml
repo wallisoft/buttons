@@ -1,0 +1,30 @@
+@Window DriverTry
+Title=Driver test
+Width=300
+Height=120
+
+@TextBlock lblOut
+Parent=DriverTry
+Text=
+
+@Script Start
+Interpreter=lua
+<<LUA
+-- args: lan.lua, the driver, the device's address, the password, then what to ask, one after another
+json = json or require("dkjson")
+local args = args                                       -- (kept: the answers come back long after this has run)
+load(args[1], "lan")()
+local driver = load(args[2], "driver")()
+local account, said, at = { user = "me@example.com", pass = args[4] }, {}, 5
+local function nextOne()
+  local what = args[at]
+  at = at + 1
+  if not what then return Vml("SetProperty", "lblOut", "Text", table.concat(said, " | ")) end
+  driver.ask(args[3], what, account, function(answer, problem)
+    said[#said + 1] = what .. "=" .. tostring(answer or ("! " .. tostring(problem)))
+    nextOne()
+  end)
+end
+said[1] = "unbase64=" .. Lan.unbase64("TGFtcCAmIGxpZ2h0")
+nextOne()
+LUA

@@ -68,10 +68,18 @@ def main(argv):
         if len(dev["tiles"]) != 16:
             sys.exit(f"{dev['id']}: {len(dev['tiles'])} tiles; there are 16 places (use {{}} for an empty one)")
     packed = json.dumps(devs, ensure_ascii=False)
+    # the drivers (drivers/*.lua, in the order drivers/index.json gives: lan first), carried the same way and
+    # fetched the same way: a new kind of device is a file in the repo, not a new build of the app
+    dfolder = HERE / "drivers"
+    drivers = json.dumps({name: (dfolder / (name + ".lua")).read_text(encoding="utf-8") for name in json.loads((dfolder / "index.json").read_text())}, ensure_ascii=False)
+    if "]==]" in drivers:
+        sys.exit("a driver has ]==] in it, which can't be carried")
+    (dfolder / "all.json").write_text(drivers, encoding="utf-8")
     if "]==]" in packed:
         sys.exit("a board has ]==] in it, which can't be carried")
     lines = [BEGIN + " (made from boards/*.json by tools/boards.py: change those, not this)",
-             'json = json or require("dkjson")', "PACKAGED = json.decode([==[" + packed + "]==])", END]
+             'json = json or require("dkjson")', "PACKAGED = json.decode([==[" + packed + "]==])",
+             "DRIVERSRC = json.decode([==[" + drivers + "]==])", END]
     block = "\n".join(lines)
     form = HERE / "Buttons.vml"
     text = form.read_text(encoding="utf-8")
