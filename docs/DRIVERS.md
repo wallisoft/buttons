@@ -64,3 +64,4 @@ the maker's documented behaviour and has not met a television yet.** As of now:
 | androidtv | driver | one real set (found, paired, state read) |
 | samsung | websocket | no real set. Passes against `tools/fake_samsung.py`, a pretend TV: Allow prompt, token kept and reused, a wrong token refused, keys and channel numbers sent |
 | roku | http | nothing at all yet |
+| panasonic | driver (`drivers/panasonic.lua`) | no real set. Passes against `tests/drivers/fake_panasonic.py`, a pretend set: says what it is, takes keys and channel numbers in order, an unreachable set and a newer one that wants a PIN are told apart. Sets from about 2018 (PIN and encryption) are found but not driven |

@@ -37,6 +37,21 @@ window.__NOSE={x:0.5,y:0.5};
 window.__HM_FAKE={detectForVideo(){const lm=[];for(let i=0;i<160;i++)lm.push({x:0.5,y:0.5});lm[1]={x:window.__NOSE.x,y:window.__NOSE.y};lm[10]={x:0.5,y:0.3};lm[152]={x:0.5,y:0.63};return {faceLandmarks:[lm],faceBlendshapes:[{categories:[]}]}}};
 window.VisualisedDevice={
  androidTv(id,what,a,b){ if(what!="find") window.__notes.push(at()+"TV "+what+" ["+a+"] ["+b+"]"); setTimeout(()=>window.vmlFromPhone("tv:"+id, what=="find"?'[{"host":"10.0.0.9","kind":"androidtv"}]':(what=="pair"?"code":(what=="code"?"paired":"ok")),""),50)},
+ // The network, when a test gives one (window.__LAN = { hosts: { "10.0.0.23": { ports: [55000], panasonic: true, name, model } } }):
+ // what LanScan finds, and a pretend Panasonic set answering LanRequest. Without one, the app is told there is no such thing.
+ crypt(what,a,b,c){ return (window.__LAN && what=="random") ? "ab".repeat(Number(a)||1) : "" },
+ lanScan(id,ports){ const L=window.__LAN; if(!L){ setTimeout(()=>window.vmlFromPhone("scan:"+id,"","Looking over the network needs the phone app."),20); return }
+   const want=String(ports).split(",").map(Number), found=[]; for(const h in L.hosts) for(const q of L.hosts[h].ports) if(want.includes(q)) found.push({host:h,port:q});
+   window.__notes.push(at()+"SCAN "+ports); setTimeout(()=>window.vmlFromPhone("scan:"+id, JSON.stringify(found), ""),60) },
+ lanRequest(id,method,url,headers,body){ const L=window.__LAN||{hosts:{}}; const m=String(url).match(/^http:\/\/([0-9.]+)(?::([0-9]+))?(\/.*)$/); const h=m&&L.hosts[m[1]];
+   const hex=t=>Array.from(new TextEncoder().encode(t)).map(v=>v.toString(16).padStart(2,"0")).join(""); const unhex=x=>new TextDecoder().decode(new Uint8Array((String(x).match(/../g)||[]).map(v=>parseInt(v,16))));
+   let status="", out="", problem="";
+   if(!h||!h.panasonic) problem="No answer.";
+   else if(m[3]=="/nrc/ddd.xml"){ status="200"; out="<root><manufacturer>Panasonic</manufacturer><friendlyName>"+h.name+"</friendlyName><modelNumber>"+h.model+"</modelNumber><serviceType>urn:panasonic-com:service:p00NetworkControl:1</serviceType></root>" }
+   else if(m[3]=="/nrc/sdd_0.xml"){ status="200"; out="<scpd>X_SendKey</scpd>" }
+   else if(m[3]=="/nrc/control_0"){ status="200"; window.__notes.push(at()+"PANASONIC "+m[1]+" "+((unhex(body).match(/NRC_[A-Z0-9_]+-ONOFF/)||["?"])[0])) }
+   else status="404";
+   setTimeout(()=>window.vmlFromPhone("lan:"+id, status+"\n"+hex(out)+"\n", problem),40) },
  tapoPlug(id,what,a,b,c){ window.__notes.push(at()+"PLUG "+what+" ["+a+"]"); window.__plugs=window.__plugs||{}; const p=window.__plugs[a]=window.__plugs[a]||{on:false};
    if(what=="find"){ setTimeout(()=>window.vmlFromPhone("plug:"+id, b=="right"?'[{"host":"10.0.0.60","name":"Fan","model":"P100","on":false},{"host":"10.0.0.61","name":"Lamp","model":"L530","on":false},{"host":"10.0.0.62","name":"Main","model":"L530","on":false}]':"", b=="right"?"":"A Tapo device answered, but not to this email and password."),80); return }
    if(what=="toggle") p.on=!p.on; else if(what!="state") p.on=(what!="off");

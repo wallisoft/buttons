@@ -2,7 +2,7 @@
   "id": "setup",
   "name": "TV and tiles",
   "helper": true,
-  "about": "Setting up: finding the TV, pairing with it, and fetching the latest boards.",
+  "about": "Setting up: finding the TV, pairing with it, seeing what else is on the network, and fetching the latest boards.",
   "bar": {
     "name": "Settings",
     "do": "go:settings"
@@ -21,7 +21,10 @@
       "name": "Get the latest tiles",
       "do": "tiles:fetch"
     },
-    {},
+    {
+      "name": "What's on this Wi-Fi",
+      "do": "tv:network"
+    },
     {},
     {},
     {},

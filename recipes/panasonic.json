@@ -1,0 +1,18 @@
+{
+  "id": "panasonic",
+  "make": "Panasonic",
+  "name": "Panasonic Viera smart TVs (about 2011 to 2017; newer ones want a PIN)",
+  "version": 1,
+  "kind": "driver",
+  "about": "A Panasonic set takes keys over the home network on port 55000, the way Panasonic's own TV Remote app sends them. No pairing on sets up to about 2017. Newer sets want a PIN typed once and encrypt what they are sent: Buttons finds those and says so, but can't drive them yet.",
+  "find": { "port": 55000 },
+  "driver": "drivers/panasonic.lua",
+  "keys": {
+    "power": "NRC_POWER-ONOFF", "volume_up": "NRC_VOLUP-ONOFF", "volume_down": "NRC_VOLDOWN-ONOFF", "mute": "NRC_MUTE-ONOFF",
+    "channel_up": "NRC_CH_UP-ONOFF", "channel_down": "NRC_CH_DOWN-ONOFF",
+    "up": "NRC_UP-ONOFF", "down": "NRC_DOWN-ONOFF", "left": "NRC_LEFT-ONOFF", "right": "NRC_RIGHT-ONOFF",
+    "ok": "NRC_ENTER-ONOFF", "back": "NRC_RETURN-ONOFF", "home": "NRC_HOME-ONOFF", "digits": "NRC_D0-ONOFF to NRC_D9-ONOFF"
+  },
+  "notes": "On the TV: Menu > Network > TV Remote App Settings > TV Remote: On. For the set to be woken from standby, 'Powered On by Apps' must be On too. Power is one key (on if it is off, off if it is on): the set doesn't say which it is. Opening an app by name is not in the driver.",
+  "tested": []
+}
