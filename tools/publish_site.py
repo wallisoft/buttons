@@ -19,6 +19,12 @@ APK = Path.home() / ".cache/bob/Buttons/Android/Buttons.apk"
 
 
 def main(argv):
+    # the version a phone shows in its footer is written in the script as well: the two must say the same
+    _src = (Path(__file__).resolve().parent.parent / "Buttons.vml").read_text(encoding="utf-8")
+    _fall = re.search(r'if VERSION == "" then VERSION = "([0-9.]+)"', _src)
+    if argv and _fall and _fall.group(1) != argv[0]:
+        print(f"FAILED: Buttons.vml says Version={argv[0]} but its footer would say {_fall.group(1)} on a phone: make them match")
+        return 1
     if len(argv) not in (1, 2):
         print(__doc__)
         return 2

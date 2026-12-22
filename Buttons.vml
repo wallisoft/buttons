@@ -44,7 +44,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.42
+Version=0.42.1
 Icon=buttons.png
 Width=360
 Height=640
@@ -1961,7 +1961,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.41" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.42.1" end              -- (a phone page may not know its window's Version)
 LoadDrivers()
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
