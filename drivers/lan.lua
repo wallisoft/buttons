@@ -38,6 +38,15 @@ function Lan.scan(ports, done)
   end))
 end
 
+-- done(a list of { host = "192.168.1.60", name = "Living Room TV", maker = "...", model = "...", server = "..." },
+-- what went wrong or ""): what on the network says what it is, in its own words (TVs, speakers, routers, printers)
+function Lan.discover(done)
+  Vml("LanDiscover", "LanBack", later(function(found, problem)
+    local list = found ~= "" and json.decode(found) or nil
+    done(type(list) == "table" and list or {}, problem)
+  end))
+end
+
 local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 function Lan.unbase64(text)
   local bits, out = "", {}

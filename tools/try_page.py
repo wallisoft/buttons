@@ -43,6 +43,9 @@ window.VisualisedDevice={
  lanScan(id,ports){ const L=window.__LAN; if(!L){ setTimeout(()=>window.vmlFromPhone("scan:"+id,"","Looking over the network needs the phone app."),20); return }
    const want=String(ports).split(",").map(Number), found=[]; for(const h in L.hosts) for(const q of L.hosts[h].ports) if(want.includes(q)) found.push({host:h,port:q});
    window.__notes.push(at()+"SCAN "+ports); setTimeout(()=>window.vmlFromPhone("scan:"+id, JSON.stringify(found), ""),60) },
+ lanDiscover(id){ const L=window.__LAN; if(!L){ setTimeout(()=>window.vmlFromPhone("scan:"+id,"","Asking devices what they are needs a newer phone app."),20); return }
+   const found=[]; for(const h in L.hosts) if(L.hosts[h].says) found.push(Object.assign({host:h,name:"",maker:"",model:"",server:""}, L.hosts[h].says));
+   window.__notes.push(at()+"DISCOVER"); setTimeout(()=>window.vmlFromPhone("scan:"+id, JSON.stringify(found), ""),40) },
  lanRequest(id,method,url,headers,body){ const L=window.__LAN||{hosts:{}}; const m=String(url).match(/^http:\/\/([0-9.]+)(?::([0-9]+))?(\/.*)$/); const h=m&&L.hosts[m[1]];
    const hex=t=>Array.from(new TextEncoder().encode(t)).map(v=>v.toString(16).padStart(2,"0")).join(""); const unhex=x=>new TextDecoder().decode(new Uint8Array((String(x).match(/../g)||[]).map(v=>parseInt(v,16))));
    let status="", out="", problem="";
