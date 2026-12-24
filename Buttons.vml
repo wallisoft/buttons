@@ -44,7 +44,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.42.1
+Version=0.42.2
 Icon=buttons.png
 Width=360
 Height=640
@@ -1808,10 +1808,40 @@ function WhatsHere()
     end
     if #list == 0 then return Note("Nothing answered on this Wi-Fi. Some shared networks keep devices from seeing each other.") end
     table.sort(list, function(x, y) if x.pick ~= y.pick then return x.pick end return number(x.host) < number(y.host) end)
-    ShowSets(list, "On this Wi-Fi")
-    Note(#list > PLACES - 1 and ("The first " .. (PLACES - 1) .. " of " .. #list .. " things that answered.")
-         or (#list .. (#list == 1 and " thing" or " things") .. " answered. A TV that Buttons can drive is chosen by its tile."))
+    local function show()
+      ShowSets(list, "On this Wi-Fi")
+      Note(#list > PLACES - 1 and ("The first " .. (PLACES - 1) .. " of " .. #list .. " things that answered.")
+           or (#list .. (#list == 1 and " thing" or " things") .. " answered. A TV that Buttons can drive is chosen by its tile."))
+    end
+    -- One that only has a web page is asked for it: its title (or what serves it) says what it is far better than a guess.
+    local asked, shown = 0, false
+    local function answered() asked = asked - 1 if asked <= 0 and not shown then shown = true show() end end
+    for i, one in ipairs(list) do
+      if best[one.host] == 80 and i <= PLACES - 1 then
+        asked = asked + 1
+        Lan.request("GET", "http://" .. one.host .. "/", "", "", function(status, body, headers, problem)
+          local what = WebName(Lan.text(body or ""), headers or "")
+          if what ~= "" then one.label = one.host .. "  ·  " .. what end
+          answered()
+        end)
+      end
+    end
+    if asked == 0 then shown = true show() else Note("Asking " .. asked .. (asked == 1 and " of them what it is..." or " of them what they are...")) end
   end)
+end
+
+-- What a device's own web page says it is: its title, else a maker known by what serves the page, else nothing.
+function WebName(page, headers)
+  local title = (page:match("<[Tt][Ii][Tt][Ll][Ee][^>]*>%s*(.-)%s*</[Tt][Ii][Tt][Ll][Ee]>") or ""):gsub("%s+", " "):gsub("&amp;", "&")
+  if #title > 2 and not title:find("^%d%d%d ") and not title:lower():find("document") then return title:sub(1, 36) end
+  local server = ("\n" .. headers:lower()):match("\nserver:%s*([^\r\n]*)") or ""
+  if server:find("^ship") then return "TP-Link Tapo plug or bulb" end
+  if server:find("epson") then return "Epson printer" end
+  if server:find("canon") or server:find("kkmode") then return "Canon printer" end
+  if server:find("brother") or server:find("debut") then return "Brother printer" end
+  if server:find("hp[ -]") or server:find("^hp") then return "HP printer" end
+  if server ~= "" then return "web page (" .. server:sub(1, 24) .. ")" end
+  return ""
 end
 
 -- ---- changing a tile: the steps it can be given, and the page that asks
@@ -1961,7 +1991,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.42.1" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.42.2" end              -- (a phone page may not know its window's Version)
 LoadDrivers()
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
