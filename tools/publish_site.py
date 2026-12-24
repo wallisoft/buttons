@@ -56,8 +56,6 @@ def main(argv):
             for f in sorted(pages_from.iterdir()):
                 if f.name == "index.html":
                     text = re.sub(r"version [0-9][0-9.]*[0-9]", "version " + version, f.read_text(encoding="utf-8"))
-                    # each version's download has its own address, so a phone never hands back the copy it kept
-                    text = re.sub(r'(downloads/[A-Za-z]+\.apk)(\?v=[0-9.]*)?"', r'\1?v=' + version + '"', text)
                     z.writestr("index.html", text)
                 elif f.is_file():
                     z.write(f, f.name)
