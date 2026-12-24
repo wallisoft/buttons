@@ -56,6 +56,9 @@ def main(argv):
             for f in sorted(pages_from.iterdir()):
                 if f.name == "index.html":
                     text = re.sub(r"version [0-9][0-9.]*[0-9]", "version " + version, f.read_text(encoding="utf-8"))
+                    # the button's address changes with each version (the file's name does not), so that a browser
+                    # which kept an older copy from before the server said "check each time" asks for this one
+                    text = re.sub(r'(downloads/[A-Za-z]+\.apk)(\?v=[0-9.]*)?"', r'\1?v=' + version + '"', text)
                     z.writestr("index.html", text)
                 elif f.is_file():
                     z.write(f, f.name)
