@@ -8,7 +8,7 @@ const steps = [() => { window.__LAN = { hosts: { "10.0.0.23": { ports: [55000, 8
   () => tap("⚙"), () => tap("⚙"), () => tap("Touch a tile:"), () => tap("TV and tiles"),
   () => exact("Find the TV"), null, null, null, () => note("two answered: " + first() + " || " + stat()),
   () => note("their tiles: " + vis().slice(2, 4).join(" | ")),
-  () => tap("Panasonic TV: TX-49EX580B"), null, () => note("chosen: " + first() + " || " + stat()),
+  () => tap("Lounge TV (TX-49EX580B)"), null, () => note("chosen: " + first() + " || " + stat()),
   () => exact("What's on this Wi-Fi"), null, null, null, () => note("the list: " + vis().slice(0, -2).join(" | ")), () => note("and says: " + stat()),
   () => tap("‹"), null, () => note("back: " + first()),
   () => tap("‹"), () => tap("‹"), () => tap("TV"), () => tap("Volume up"), null, () => tap("BBC Two"), null, null,

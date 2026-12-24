@@ -44,7 +44,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.43
+Version=0.44
 Icon=buttons.png
 Width=360
 Height=640
@@ -1586,6 +1586,11 @@ function DoStep(step)
   end
   local ask = step:match("^tv:(.+)$")
   if not ask then return trouble("Buttons doesn't know how to: " .. step) end
+  local page = ask:match("^page:(%d+)$")
+  if page then                                         -- the next page of what was found
+    ShowSets(FoundList or {}, FoundTitle or "Found", tonumber(page))
+    return 300
+  end
   local useKind, useHost = ask:match("^use:(%a+):([%d%.]+)$")
   if useKind then                                      -- setting up: this one, of the sets that answered
     UseTv(useKind, useHost, "", false)
@@ -1597,6 +1602,10 @@ function DoStep(step)
   if ask == "find" then                                -- setting up: look for a TV on this network
     Pairing = false
     Note("Looking for a TV on this Wi-Fi (about ten seconds)...")
+    FoundSaid = {}                                       -- and, meanwhile, what each thing here calls itself
+    if Lan and Lan.discover then
+      Lan.discover(function(found) for _, one in ipairs(found) do if one.host then FoundSaid[one.host] = one end end end)
+    end
     Vml("AndroidTv", "find", "", "", "Found")
     return 400
   elseif ask == "pair" then                            -- ask the TV to show its code (the Pair board is for choosing it)
@@ -1746,11 +1755,22 @@ function UseTv(kind, host, name, pin)
 end
 
 -- A board made on the spot: one tile for each thing found. A set Buttons can drive is chosen by its tile.
-function ShowSets(sets, title)
-  local tiles = {}
-  for i, set in ipairs(sets) do
-    if i > PLACES - 1 then break end
-    tiles[i] = { name = set.label, ["do"] = set.pick and ("tv:use:" .. set.kind .. ":" .. set.host) or "wait:0.1" }
+-- More than the screen holds (a building's Wi-Fi can have dozens of sets): a page at a time, the last tile leading to
+-- the next, so that it can be reached by touch, by the highlight or by a switch alike.
+function ShowSets(sets, title, page)
+  FoundList, FoundTitle = sets, title
+  local room = PLACES - 1
+  local pages = #sets <= room and 1 or math.ceil(#sets / (room - 1))
+  page = math.max(1, math.min(tonumber(page) or 1, pages))
+  local per, tiles = pages == 1 and room or (room - 1), {}
+  for i = (page - 1) * per + 1, math.min(page * per, #sets) do
+    local set = sets[i]
+    tiles[#tiles + 1] = { name = set.label, ["do"] = set.pick and ("tv:use:" .. set.kind .. ":" .. set.host) or "wait:0.1" }
+  end
+  if pages > 1 then
+    tiles[#tiles + 1] = { name = (page < pages and "More ›" or "‹ Back to the first") .. "    (" .. page .. " of " .. pages .. ")",
+                          ["do"] = "tv:page:" .. (page < pages and page + 1 or 1), style = { bg = "#1E3A8A" } }
+    title = title .. "  " .. page .. "/" .. pages
   end
   local back = (Current and Current.id == "found") and Chooser or Current
   Chooser = back
@@ -1772,12 +1792,15 @@ function FoundSets(sets, problem)
     return Note((problem or "") ~= "" and problem or "No TV answered. Is it on, and on this Wi-Fi (or this phone's hotspot)?")
   end
   if #can == 1 then return UseTv(can[1].kind, can[1].host, can[1].name or "", can[1].pin == true) end
-  for _, set in ipairs(can) do
+  for _, set in ipairs(can) do                             -- what it calls itself first: its address says little to anyone
+    local own, what = OwnWords(FoundSaid[set.host]), ((MAKES[set.kind] or "a TV"):gsub("^an? ", ""))
+    if own == "" then own = set.name or "" end
     set.pick = true
-    set.label = ((MAKES[set.kind] or "a TV"):gsub("^an? ", "")) .. ((set.name or "") ~= "" and (": " .. set.name) or "") .. "  ·  " .. set.host
+    set.label = (own ~= "" and (own .. "  ·  ") or "") .. what .. "  ·  " .. set.host
   end
+  table.sort(can, function(x, y) return x.label:lower() < y.label:lower() end)
   ShowSets(can, "Which TV?")
-  Note(#can .. " TVs answered. Choose yours: another may be a neighbour's.")
+  Note(#can .. " TVs answered. Choose yours by its name or model (the label on its back): the others are someone else's.")
 end
 
 -- Everything on this Wi-Fi that answers the way a television, a speaker or a small device does, as a board. It is
@@ -1810,28 +1833,27 @@ function WhatsHere()
     for host, port in pairs(best) do
       local kind, own = HERE_KINDS[port], OwnWords(said[host])
       list[#list + 1] = { host = host, kind = kind[1] or nil, pick = kind[1] ~= false, named = own ~= "",
-                          label = host .. "  ·  " .. (port == 80 and own ~= "" and own or (kind[2] .. (own ~= "" and ("  ·  " .. own) or ""))) }
+                          label = (own ~= "" and (own .. "  ·  ") or "") .. ((port == 80 and own ~= "") and "" or (kind[2] .. "  ·  ")) .. host }
     end
     for host, one in pairs(said) do                            -- it said what it is, but has none of those doors open
       local own = OwnWords(one)
-      if not best[host] and own ~= "" then list[#list + 1] = { host = host, pick = false, named = true, label = host .. "  ·  " .. own } end
+      if not best[host] and own ~= "" then list[#list + 1] = { host = host, pick = false, named = true, label = own .. "  ·  " .. host } end
     end
     if #list == 0 then return Note("Nothing answered on this Wi-Fi. Some shared networks keep devices from seeing each other.") end
     table.sort(list, function(x, y) if x.pick ~= y.pick then return x.pick end return number(x.host) < number(y.host) end)
     local function show()
       ShowSets(list, "On this Wi-Fi")
-      Note(#list > PLACES - 1 and ("The first " .. (PLACES - 1) .. " of " .. #list .. " things that answered.")
-           or (#list .. (#list == 1 and " thing" or " things") .. " answered. A TV that Buttons can drive is chosen by its tile."))
+      Note(#list .. (#list == 1 and " thing" or " things") .. " answered. A TV that Buttons can drive is chosen by its tile.")
     end
     -- One that only has a web page is asked for it: its title (or what serves it) says what it is far better than a guess.
     local asked, shown = 0, false
     local function answered() asked = asked - 1 if asked <= 0 and not shown then shown = true show() end end
     for i, one in ipairs(list) do
-      if best[one.host] == 80 and not one.named and i <= PLACES - 1 then
+      if best[one.host] == 80 and not one.named and i <= 48 then
         asked = asked + 1
         Lan.request("GET", "http://" .. one.host .. "/", "", "", function(status, body, headers, problem)
           local what = WebName(Lan.text(body or ""), headers or "")
-          if what ~= "" then one.label = one.host .. "  ·  " .. what end
+          if what ~= "" then one.label = what .. "  ·  " .. one.host end
           answered()
         end)
       end
@@ -1840,14 +1862,16 @@ function WhatsHere()
   end)
 end
 
+FoundSaid, FoundList, FoundTitle = {}, {}, ""
 -- What a device calls itself when asked (Lan.discover): its name, and its maker and model where they add anything.
 function OwnWords(d)
   if not d then return "" end
-  local name, maker, model = d.name or "", d.maker or "", d.model or ""
-  local kind = (maker .. " " .. model):gsub("^%s+", ""):gsub("%s+$", "")
-  if model ~= "" and name:find(model, 1, true) then kind = maker end
-  if name ~= "" and kind ~= "" then return (name .. " (" .. kind .. ")"):sub(1, 60) end
-  return (name ~= "" and name or kind):sub(1, 60)
+  local name, maker, model, number = d.name or "", d.maker or "", d.model or "", d.number or ""
+  if #number < 4 or not number:find("%a") or model:find(number, 1, true) or name:find(number, 1, true) then number = "" end   -- (a real one: TX-49EX580B)
+  local kind = (maker .. " " .. model .. " " .. number):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+  if model ~= "" and name:find(model, 1, true) then kind = (maker .. " " .. number):gsub("%s+$", "") end
+  if name ~= "" and kind ~= "" then return (name .. " (" .. kind .. ")"):sub(1, 72) end
+  return (name ~= "" and name or kind):sub(1, 72)
 end
 
 -- What a device's own web page says it is: its title, else a maker known by what serves the page, else nothing.
@@ -2011,7 +2035,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.43" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.44" end              -- (a phone page may not know its window's Version)
 LoadDrivers()
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
@@ -2232,7 +2256,8 @@ if not (driver and Lan and Lan.works()) then return FoundSets(sets, problem) end
 Note("Looking for a Panasonic too...")
 driver.find(function(list)
   for _, tv in ipairs(list) do
-    sets[#sets + 1] = { kind = "panasonic", host = tv.host, name = tv.model ~= "" and tv.model or tv.name, pin = tv.pin }
+    sets[#sets + 1] = { kind = "panasonic", host = tv.host, pin = tv.pin,
+                        name = (tv.name ~= "" and tv.model ~= "" and tv.name ~= tv.model) and (tv.name .. " (" .. tv.model .. ")") or (tv.model ~= "" and tv.model or tv.name) }
   end
   FoundSets(sets, problem)
 end)
