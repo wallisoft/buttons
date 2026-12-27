@@ -24,7 +24,8 @@ function Host.Load(id)                                   -- a game's rules, made
   end
   return Host.mods[id] or nil
 end
-function Host.busy() return Host.think ~= nil or Host.wait ~= nil end
+-- (busy: the clock is wanted. The tablet thinking, an answer awaited, or a game with a clock of its own on show)
+function Host.busy() return Host.think ~= nil or Host.wait ~= nil or (Host.on() and Host.G.tick ~= nil and Host.phase ~= "over") end
 function Host.on() return Shown == "main" and Current ~= nil and Host.G ~= nil and Current.game == Host.G.id end
 
 -- ---- whose turn, and what they may do
@@ -184,6 +185,7 @@ end
 function Host.Says()
   local G, s = Host.G, Host.s
   if Host.phase == "over" then return Host.overText end
+  if G.status then return G.status(s) end                -- (a game that words its own)
   if not Host.mine then return G.players[s.turn] .. " (the tablet) is thinking..." end
   if Host.from then return "Now where it goes (or the piece again, to put it back)" end
   local what = Host.phase == "piece" and (G.words and G.words.piece or "a piece") or (G.words and G.words.to or "where it goes")
@@ -238,6 +240,18 @@ function Host.Open(dev)
   for _, t in ipairs(under) do tiles[#tiles + 1] = t end
   dev.tiles, dev.grid, dev.round, dev.sweep = tiles, { cols, rows }, G.round == true, G.sweep
   dev.style.lit = G.look and G.look.lit or nil
+  if G.tick then Clock(Ticking) end                      -- (a game with a clock: it starts with the board)
+end
+
+-- A game of speed: any press at all is its move (press(s) gives it), with no highlight to wait for. True if it was.
+function Host.Quick()
+  local G = Host.G
+  if not (Host.on() and G.press) or Host.phase == "over" or not Host.mine then return false end
+  local m = G.press(Host.s)
+  if not m then return false end
+  Host.Play(m)
+  Host.Refresh()
+  return true
 end
 
 -- ---- the tablet's own play: any game that can say how good a board is (score) can be played against
@@ -286,6 +300,16 @@ end
 -- Ten times a second while the tablet is thinking, or waiting for a stronger player's answer.
 function Host.Tick()
   local G = Host.G
+  if G.tick and Host.on() and Host.phase ~= "over" and not Host.think and not Host.wait then
+    local t, words = G.tick(Host.s, 100)                 -- the game's own clock: a new game back when something has happened
+    if t then
+      Host.s = t
+      if words then Say(words) end
+      Host.Turn()
+      Show(Current)
+      if State == "rest" then Status(Resting()) end
+    end
+  end
   if Host.think then
     Host.think = Host.think - 100
     if Host.think > 0 then return end

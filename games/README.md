@@ -27,6 +27,15 @@ That is a whole game. Any of these make it better:
 
 `noughts.lua` is the shortest to read (56 lines); `four.lua` is the next step up.
 
+A game of speed has a clock of its own:
+
+    G.tick(s, ms)    called ten times a second while the board is on show: nil if nothing has happened, or the game as
+                     it now is (a card turned, time run out), and a few words to say aloud
+    G.press(s)       the move that any press at all means (so one switch plays it, with no highlight to wait for)
+    G.status(s)      its own words for the status line (a score, a countdown)
+
+`snap.lua` is the one to read for those.
+
 ## Adding one
 
 1. Copy `noughts.lua` to `snap.lua` and change its rules. Try them with no screen at all: `lua tests/rules.lua`-style
@@ -39,9 +48,8 @@ That is a whole game. Any of these make it better:
 Rules come with the app, from this folder: a board fetched as "the latest tiles" can name a game the app already
 has, but cannot bring one.
 
-## What fits, and what does not yet
+## What fits
 
-A game here is turns on a grid: someone chooses a square (or a piece, then a square), and the game moves on. Draughts,
-chess, pairs, patience games, battleships, word and number puzzles all fit. A game of speed does not yet: Snap is
-won by whoever shouts first, and nothing here happens until somebody chooses. (Turn-taking Snap, where each player in
-turn says "snap" or "no", would fit today.)
+Turns on a grid (someone chooses a square, or a piece and then a square, and the game moves on): draughts, chess,
+pairs, patience games, battleships, word and number puzzles. And, with `tick`, games against the clock: Snap, a
+reaction game, a quiz with a time limit, anything that deals or counts down by itself.

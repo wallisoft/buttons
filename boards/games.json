@@ -38,7 +38,10 @@
    "name": "Sliding Puzzle",
    "do": "go:slide"
   },
-  {},
+  {
+   "name": "Snap",
+   "do": "go:snap"
+  },
   {},
   {},
   {},
