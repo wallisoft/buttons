@@ -1,0 +1,3794 @@
+# BoredGames: a pack of Buttons 0.47 (made by tools/pack.py from packs/games/pack.json: change that, or Buttons.vml, not this)
+# ============================================================================
+# Buttons: one big button to run the telly.
+#
+#   A switch plugged in through a switch interface (it types a key) is always a press. And
+#   Three ways to press, each switched on or off on the Settings board (the cog goes there):
+#     - touch anywhere: the whole screen is the button;
+#     - a sound: a grunt or a call that stands out from the room;
+#     - touch a tile: like an ordinary remote, for someone who can aim.
+#   With the first two, a press starts a highlight stepping from tile to tile,
+#   saying each one; press again when the one you want is lit. Volume and
+#   channel tiles stay lit for a few seconds so another press gives one more.
+#   Left alone for two laps, it goes back to rest.
+#
+#   A pack (packs/NAME/) is this same app with a few of the boards and a name and an icon of its
+#   own: an app in its own right, made by tools/pack.py. PACK is what a pack says of itself (nil here).
+#   The tiles are on boards. Buttons opens on the Home board, whose tiles
+#   lead to the others (TV, Radio, Talk...); the bar along the top of those
+#   leads back. None of that is built in: a board is a file of tiles, the
+#   bar is a tile like any other, and any tile can do anything, so Home can
+#   be whatever suits. It reopens on the board it was left on. The bar
+#   lights first, so the way back is always one press away.
+#
+#   What the tiles are comes from devices/ (a file for each device: TV, Radio,
+#   Talk...). The app carries a copy; Settings can fetch newer ones, and any
+#   tile can be changed on the phone: its name, and what it does (a TV key, a
+#   channel number, something to say aloud).
+#
+#   Nothing about a tile is built in. Beside its name and its steps, a tile
+#   can have a style (its colours, the size of its writing), a script (Lua,
+#   run when it is chosen) and a label (Lua, for what it says on it); a board
+#   can have a style for all its tiles and scripts for them to run. The
+#   settings are tiles too, on boards of their own.
+#
+#   The cog never starts anything: tap it once and it asks to be tapped
+#   again, so it can't be opened by a stray touch.
+#
+#   The phone drives the telly itself, over the Wi-Fi: nothing else is needed.
+#   Settings finds the TV and, for an Android TV, pairs with it once (the TV
+#   shows a code; it is typed in here). If something goes wrong the footer
+#   says what.
+#
+#   Made with Visualised.
+# ============================================================================
+
+@Window Buttons
+Title=BoredGames
+Version=0.7
+Icon=icon.png
+Width=360
+Height=640
+OnOpened=Start
+OnKeyDown=Key
+AndroidPackage=io.visualised.made.boredgames.k7b1ce6cd
+AndroidKey=7b1ce6cd
+
+@Canvas c
+Parent=Buttons
+Background=#0B1220
+
+# --- the remote: the device along the top with the cog beside it, sixteen tiles, the status line, the footer ---
+
+@Button t1
+Parent=c
+Canvas.Left=6
+Canvas.Top=6
+Width=296
+Height=44
+FontSize=17
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Home
+OnClick=Press
+
+@Button btnCog
+Parent=c
+Canvas.Left=308
+Canvas.Top=6
+Width=46
+Height=44
+FontSize=20
+CornerRadius=10
+Background=#111827
+Foreground=#9CA3AF
+Content=⚙
+OnClick=Press
+
+@Button t2
+Parent=c
+Canvas.Left=6
+Canvas.Top=56
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t3
+Parent=c
+Canvas.Left=6
+Canvas.Top=120
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t4
+Parent=c
+Canvas.Left=6
+Canvas.Top=184
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t5
+Parent=c
+Canvas.Left=6
+Canvas.Top=248
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t6
+Parent=c
+Canvas.Left=6
+Canvas.Top=312
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t7
+Parent=c
+Canvas.Left=6
+Canvas.Top=376
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t8
+Parent=c
+Canvas.Left=6
+Canvas.Top=440
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t9
+Parent=c
+Canvas.Left=6
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t10
+Parent=c
+Canvas.Left=182
+Canvas.Top=56
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t11
+Parent=c
+Canvas.Left=182
+Canvas.Top=120
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t12
+Parent=c
+Canvas.Left=182
+Canvas.Top=184
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t13
+Parent=c
+Canvas.Left=182
+Canvas.Top=248
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t14
+Parent=c
+Canvas.Left=182
+Canvas.Top=312
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t15
+Parent=c
+Canvas.Left=182
+Canvas.Top=376
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t16
+Parent=c
+Canvas.Left=182
+Canvas.Top=440
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+@Button t17
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+OnClick=Press
+
+# (t18 to t69: for a board with a grid of its own, up to eight by eight and four more beneath; out of sight otherwise)
+
+@Button t18
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t19
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t20
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t21
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t22
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t23
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t24
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t25
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t26
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t27
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t28
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t29
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t30
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t31
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t32
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t33
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t34
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t35
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t36
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t37
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t38
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t39
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t40
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t41
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t42
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t43
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t44
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t45
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t46
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t47
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t48
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t49
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t50
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t51
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t52
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t53
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t54
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t55
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t56
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t57
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t58
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t59
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t60
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t61
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t62
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t63
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t64
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t65
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t66
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t67
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t68
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button t69
+Parent=c
+Canvas.Left=182
+Canvas.Top=504
+Width=172
+Height=60
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=
+IsVisible=false
+OnClick=Press
+
+@Button btnStatus
+Parent=c
+Canvas.Left=6
+Canvas.Top=568
+Width=348
+Height=50
+FontSize=16
+CornerRadius=10
+Background=#0B1220
+Foreground=#9CA3AF
+Content=Touch anywhere to start
+OnClick=Press
+
+# the footer: which Buttons this is, so there's no doubt which build is on the phone (or, in amber, what went wrong)
+@TextBlock lblFoot
+Parent=c
+Canvas.Left=6
+Canvas.Top=621
+Width=348
+Height=16
+FontSize=11
+TextAlignment=Center
+Foreground=#6B7280
+Text=Buttons
+
+# right beside the box, so it is still in sight with the keyboard up
+# --- changing a tile: what it says, what it does -----------------------------------------------------------
+
+@TextBlock lblEdit
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=290
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=Tile
+IsVisible=false
+
+@TextBlock lblName
+Parent=c
+Canvas.Left=12
+Canvas.Top=54
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=What the tile says
+IsVisible=false
+
+@TextBox txtName
+Parent=c
+Canvas.Left=6
+Canvas.Top=74
+Width=348
+Height=44
+FontSize=18
+Text=
+IsVisible=false
+
+@TextBlock lblSteps
+Parent=c
+Canvas.Left=12
+Canvas.Top=122
+Width=336
+Height=50
+FontSize=13
+TextWrapping=Wrap
+Foreground=#FFFFFF
+Text=
+IsVisible=false
+
+@Button btnKind
+Parent=c
+Canvas.Left=6
+Canvas.Top=176
+Width=348
+Height=44
+FontSize=14
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Does: nothing yet
+IsVisible=false
+OnClick=EditKind
+
+@TextBlock lblValue
+Parent=c
+Canvas.Left=12
+Canvas.Top=224
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=
+IsVisible=false
+
+@TextBox txtValue
+Parent=c
+Canvas.Left=6
+Canvas.Top=242
+Width=348
+Height=40
+FontSize=18
+Text=
+IsVisible=false
+
+@Button btnAdd
+Parent=c
+Canvas.Left=6
+Canvas.Top=288
+Width=170
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Add this step
+IsVisible=false
+OnClick=AddStep
+
+@Button btnUndo
+Parent=c
+Canvas.Left=182
+Canvas.Top=288
+Width=172
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Remove last step
+IsVisible=false
+OnClick=UndoStep
+
+@TextBlock lblEditNote
+Parent=c
+Canvas.Left=12
+Canvas.Top=332
+Width=336
+Height=30
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=
+IsVisible=false
+
+@Button btnSave
+Parent=c
+Canvas.Left=6
+Canvas.Top=366
+Width=348
+Height=50
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#22C55E
+Foreground=#111827
+Content=Save
+IsVisible=false
+OnClick=SaveTile
+
+@Button btnClear
+Parent=c
+Canvas.Left=6
+Canvas.Top=422
+Width=348
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Leave this place empty
+IsVisible=false
+OnClick=ClearTile
+
+@Button btnReset
+Parent=c
+Canvas.Left=6
+Canvas.Top=468
+Width=348
+Height=40
+FontSize=15
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Put this whole board back as it came
+IsVisible=false
+OnClick=ResetDevice
+
+@Button btnColour
+Parent=c
+Canvas.Left=6
+Canvas.Top=518
+Width=170
+Height=44
+FontSize=14
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Colour
+IsVisible=false
+OnClick=EditColour
+
+@Button btnAlways
+Parent=c
+Canvas.Left=182
+Canvas.Top=518
+Width=172
+Height=44
+FontSize=14
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Always touchable: off
+IsVisible=false
+OnClick=EditAlways
+
+@Button btnBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=BackEdit
+
+# --- help: what a tile's steps can be, with examples ------------------------------------------------------
+
+@TextBlock lblHelp
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=336
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=What a tile can do
+IsVisible=false
+
+@TextBlock h1
+Parent=c
+Canvas.Left=12
+Canvas.Top=48
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=A tile does one or more steps, in order. Written out, steps have a semicolon between them.
+IsVisible=false
+
+@TextBlock h2
+Parent=c
+Canvas.Left=12
+Canvas.Top=87
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:digits:14    the TV channel numbered 14
+IsVisible=false
+
+@TextBlock h3
+Parent=c
+Canvas.Left=12
+Canvas.Top=126
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:volume_up   tv:volume_down   tv:mute   tv:channel_up   tv:channel_down
+IsVisible=false
+
+@TextBlock h4
+Parent=c
+Canvas.Left=12
+Canvas.Top=165
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:power  swaps on and off.   tv:on  and  tv:off  only act if it isn't so already
+IsVisible=false
+
+@TextBlock h5
+Parent=c
+Canvas.Left=12
+Canvas.Top=204
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=tv:app:netflix    open an app on the TV (netflix, youtube, iplayer)
+IsVisible=false
+
+@TextBlock h6
+Parent=c
+Canvas.Left=12
+Canvas.Top=243
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=say:I'm thirsty    said aloud
+IsVisible=false
+
+@TextBlock h7
+Parent=c
+Canvas.Left=12
+Canvas.Top=282
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=wait:3    wait 3 seconds
+IsVisible=false
+
+@TextBlock h8
+Parent=c
+Canvas.Left=12
+Canvas.Top=321
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=go:talk    show another board. A name there's no board for makes one
+IsVisible=false
+
+@TextBlock h9
+Parent=c
+Canvas.Left=12
+Canvas.Top=360
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=x5 after a step does it 5 times:    tv:volume_down x5
+IsVisible=false
+
+@TextBlock h10
+Parent=c
+Canvas.Left=12
+Canvas.Top=399
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=Radio 2:    tv:on; wait:3; tv:digits:702
+IsVisible=false
+
+@TextBlock h11
+Parent=c
+Canvas.Left=12
+Canvas.Top=438
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=plug:fan:toggle    a smart plug, by its name in the Tapo app (also :on, :off). light:lamp:toggle a bulb (or light:all:), and :up :down :50 :red :warm :party
+IsVisible=false
+
+@TextBlock h12
+Parent=c
+Canvas.Left=12
+Canvas.Top=477
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=Quieter, and say so:    tv:volume_down x5; say:Quieter; go:talk
+IsVisible=false
+
+@TextBlock h13
+Parent=c
+Canvas.Left=12
+Canvas.Top=516
+Width=336
+Height=36
+FontSize=12
+TextWrapping=Wrap
+Foreground=#E5E7EB
+Text=A press while a tile's steps are running stops them.
+IsVisible=false
+
+@Button btnHelpBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=HelpBack
+
+@Button btnHelpE
+Parent=c
+Canvas.Left=308
+Canvas.Top=8
+Width=46
+Height=34
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#111827
+Foreground=#9CA3AF
+Content=?
+IsVisible=false
+OnClick=Help
+
+# --- smart plugs: the account they belong to, and finding them ---------------------------------------------------
+
+@TextBlock lblPlugs
+Parent=c
+Canvas.Left=12
+Canvas.Top=12
+Width=336
+Height=30
+FontSize=20
+FontWeight=Bold
+Foreground=#FFFFFF
+Text=Smart plugs
+IsVisible=false
+
+@TextBlock lblPHow
+Parent=c
+Canvas.Left=12
+Canvas.Top=48
+Width=336
+Height=66
+FontSize=12
+TextWrapping=Wrap
+Foreground=#9CA3AF
+Text=For TP-Link Tapo plugs and bulbs. In the Tapo app, tap your picture (top left) or Me, then Third-Party Services, and switch on Third-Party Compatibility. Then give Buttons the account they are set up on: it stays on this phone.
+IsVisible=false
+
+@TextBlock lblPUser
+Parent=c
+Canvas.Left=12
+Canvas.Top=120
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=The TP-Link account's email
+IsVisible=false
+
+@TextBox txtPUser
+Parent=c
+Canvas.Left=6
+Canvas.Top=140
+Width=348
+Height=44
+FontSize=16
+Text=
+IsVisible=false
+
+@TextBlock lblPPass
+Parent=c
+Canvas.Left=12
+Canvas.Top=192
+Width=336
+Height=18
+FontSize=12
+Foreground=#9CA3AF
+Text=Its password
+IsVisible=false
+
+@TextBox txtPPass
+Parent=c
+Canvas.Left=6
+Canvas.Top=212
+Width=292
+Height=44
+FontSize=16
+IsPassword=true
+Text=
+IsVisible=false
+
+@Button btnPEye
+Parent=c
+Canvas.Left=304
+Canvas.Top=212
+Width=50
+Height=44
+FontSize=18
+CornerRadius=10
+Background=#1F2937
+Foreground=#9CA3AF
+Content=👁
+OnClick=PlugsEye
+IsVisible=false
+
+@Button btnPFind
+Parent=c
+Canvas.Left=6
+Canvas.Top=268
+Width=348
+Height=50
+FontSize=17
+FontWeight=Bold
+CornerRadius=10
+Background=#FACC15
+Foreground=#111827
+Content=Find the plugs
+IsVisible=false
+OnClick=PlugsFind
+
+@TextBlock lblPNote
+Parent=c
+Canvas.Left=12
+Canvas.Top=328
+Width=336
+Height=200
+FontSize=13
+TextWrapping=Wrap
+Foreground=#FACC15
+Text=
+IsVisible=false
+
+@Button btnPBack
+Parent=c
+Canvas.Left=6
+Canvas.Top=578
+Width=348
+Height=52
+FontSize=18
+FontWeight=Bold
+CornerRadius=10
+Background=#1F2937
+Foreground=#FFFFFF
+Content=Back
+IsVisible=false
+OnClick=PlugsBack
+
+@Timer tmr
+Parent=c
+Interval=100
+IsEnabled=false
+OnTick=Tick
+
+# ============================================================================
+# Scripts. Start runs when the form opens and holds everything the others share.
+# ============================================================================
+
+@Script Start
+Interpreter=lua
+<<LUA
+-- The boards Buttons comes with: sixteen tiles each, and a bar. (In here a board is still called a device.) Each tile: its name and what it does ("" = Buttons can't do it yet; {} = an empty place):
+--   tv:power, tv:volume_up...   a key on the TV          tv:digits:14   a TV channel, by number
+--   tv:on, tv:off               on, or off, whichever it is now      tv:app:netflix   open an app on the TV
+--   say:I'm thirsty             said aloud               wait:3   wait that many seconds
+--   go:talk                     show another device's tiles
+--   plug:fan:toggle, plug:fan:on, plug:fan:off    a smart plug, by the name it has in the Tapo app
+--   light:lamp:toggle (:on, :off), light:lamp:up, :down, :50 (percent), :red :orange :yellow :green :cyan :blue
+--     :purple :pink :warm :white :cool, :party    a bulb, by its name in the Tapo app; light:all:... is every bulb
+--   set:voice, set:sound, set:head    a setting, on to off or off to on (the tile shows which)
+--   set:scan, set:touch, set:direct   the ways of pressing, on or off
+--   set:step:faster, set:step:slower, set:head:centre
+--   open:tiles, open:plugs, open:help    the pages that need a keyboard
+--   tv:find, tv:pair, tv:code:7, tiles:fetch    setting up: find the TV, pair with it, fetch the latest boards
+-- and several of them, one after another: "tv:on; wait:3; tv:digits:702". "tv:volume_down x5" is five of them.
+-- DEVICES:BEGIN (the BoredGames pack: made from packs/games/pack.json by tools/pack.py)
+json = json or require("dkjson")
+PACKAGED = json.decode([==[[{"id": "home", "name": "BoredGames", "tiles": [{"name": "Draughts", "do": "go:draughts"}, {"name": "Four in a Row", "do": "go:four"}, {"name": "Pairs", "do": "go:pairs"}, {"name": "Reversi", "do": "go:reversi"}, {"name": "Noughts and Crosses", "do": "go:noughts"}, {"name": "Chess", "do": "go:chess"}, {"name": "Battleships", "do": "go:battleships"}, {"name": "Solitaire", "do": "go:solitaire"}, {"name": "Sliding Puzzle", "do": "go:slide"}, {}, {}, {}, {}, {}, {}, {}], "corner": {"name": "⚙", "do": "", "script": "Go('settings'); Helper()", "always": true, "twice": true, "style": {"bg": "#111827", "fg": "#9CA3AF"}}}, {"id": "draughts", "name": "Draughts", "game": "draughts", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "four", "name": "Four in a Row", "game": "four", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "pairs", "name": "Pairs", "game": "pairs", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "reversi", "name": "Reversi", "game": "reversi", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "noughts", "name": "Noughts and Crosses", "game": "noughts", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "chess", "name": "Chess", "game": "chess", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "battleships", "name": "Battleships", "game": "battleships", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "solitaire", "name": "Solitaire", "game": "solitaire", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "slide", "name": "Sliding Puzzle", "game": "slide", "bar": {"name": "Games", "do": "go:home"}, "tiles": []}, {"id": "settings", "name": "Settings", "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. The cog (two taps) comes here with a helper's touch: touching a tile does it, whichever ways of pressing are on.", "tiles": [{"name": "Say the names", "do": "set:voice"}, {"name": "Sound switch", "do": "set:sound"}, {"name": "Head pointer", "do": "set:head"}, {"name": "Centre the head pointer", "do": "set:head:centre"}, {"name": "Highlight faster", "do": "set:step:faster"}, {"name": "Highlight slower", "do": "set:step:slower"}, {"name": "Set up the head pointer", "do": "go:head"}, {"name": "Help", "do": "open:help"}, {"name": "Highlight steps", "do": "set:scan"}, {"name": "Touch anywhere", "do": "set:touch"}, {"name": "Touch a tile", "do": "set:direct"}, {"name": "Change the tiles", "do": "open:tiles"}, {"name": "TV and tiles", "do": "go:setup"}, {"name": "Sound needed, less", "do": "set:level:less"}, {"name": "Sound needed, more", "do": "set:level:more"}, {"name": "Smart plugs", "do": "open:plugs"}], "helper": true}, {"id": "head", "name": "Head pointer", "about": "Setting the head pointer up, as tiles: each shows how it now stands.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Head pointer", "do": "set:head"}, {"name": "Chooses by", "do": "set:head:how"}, {"name": "Centre it", "do": "set:head:centre"}, {"name": "Side to side faster", "do": "set:head:x:faster"}, {"name": "Side to side slower", "do": "set:head:x:slower"}, {"name": "Up and down faster", "do": "set:head:y:faster"}, {"name": "Up and down slower", "do": "set:head:y:slower"}, {}, {"name": "Rest on a tile, shorter", "do": "set:head:rest:shorter"}, {"name": "Rest on a tile, longer", "do": "set:head:rest:longer"}, {"name": "Snap from nearer", "do": "set:head:reach:less"}, {"name": "Snap from further", "do": "set:head:reach:more"}, {"name": "Pull in less", "do": "set:head:pull:less"}, {"name": "Pull in more", "do": "set:head:pull:more"}, {}, {}], "helper": true}, {"id": "setup", "name": "TV and tiles", "helper": true, "about": "Setting up: finding the TV, pairing with it, seeing what else is on the network, and fetching the latest boards.", "bar": {"name": "Settings", "do": "go:settings"}, "tiles": [{"name": "Find the TV", "do": "tv:find", "label": "TV_HOST == '' and 'Find the TV' or ('TV at ' .. TV_HOST)"}, {"name": "Pair with the TV", "do": "tv:pair"}, {"name": "Get the latest tiles", "do": "tiles:fetch"}, {"name": "What's on this Wi-Fi", "do": "tv:network"}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}]}, {"id": "pair", "name": "The TV's code", "helper": true, "about": "The code an Android TV shows when it is paired: six characters, each a tile. The sixth sends it.", "bar": {"name": "TV and tiles", "do": "go:setup"}, "style": {"size": 24}, "tiles": [{"name": "0", "do": "tv:code:0"}, {"name": "1", "do": "tv:code:1"}, {"name": "2", "do": "tv:code:2"}, {"name": "3", "do": "tv:code:3"}, {"name": "4", "do": "tv:code:4"}, {"name": "5", "do": "tv:code:5"}, {"name": "6", "do": "tv:code:6"}, {"name": "7", "do": "tv:code:7"}, {"name": "8", "do": "tv:code:8"}, {"name": "9", "do": "tv:code:9"}, {"name": "A", "do": "tv:code:A"}, {"name": "B", "do": "tv:code:B"}, {"name": "C", "do": "tv:code:C"}, {"name": "D", "do": "tv:code:D"}, {"name": "E", "do": "tv:code:E"}, {"name": "F", "do": "tv:code:F"}]}]]==])
+DRIVERSRC = json.decode([==[{"lan": "-- Lan: what every driver of a device needs. A driver is Lua, fetched from the repo like the boards are, so a new\n-- kind of device is a file here and not a new build of the app. The app gives it three things and no more:\n--   Vml(\"LanRequest\", ...)   one web request to a device on the local network (bytes as hex)\n--   Vml(\"LanScan\", ...)      what on the network has a port open\n--   Vml(\"Crypt\", ...)        hashes, AES and random bytes (hex)\n-- and this wraps them so that a driver can say what to do next as a function.\nLan = {}\nlocal waiting, asked = {}, 0\n\nlocal function later(done)\n  asked = asked + 1\n  waiting[tostring(asked)] = done\n  return tostring(asked)\nend\n\n-- (The app runs this, by name, with each answer: the tag says whose it is.)\nfunction LanBack(tag, a, b, c, d)\n  local done = waiting[tostring(tag)]\n  waiting[tostring(tag)] = nil\n  if done then done(a or \"\", b or \"\", c or \"\", d or \"\") end\nend\n\nfunction Lan.hex(text) return (tostring(text):gsub(\".\", function(ch) return string.format(\"%02x\", ch:byte()) end)) end\nfunction Lan.text(hex) return (tostring(hex):gsub(\"%x%x\", function(h) return string.char(tonumber(h, 16)) end)) end\nfunction Lan.hash(how, hex) return Vml(\"Crypt\", how, hex) end\nfunction Lan.works() return Vml(\"Crypt\", \"random\", \"1\") ~= \"\" end   -- (an older app hasn't these: it has its own way)\n\n-- done(status, body as hex, the answer's headers as lines, what went wrong or \"\")\nfunction Lan.request(method, url, headers, body, done)\n  Vml(\"LanRequest\", method, url, headers or \"\", body or \"\", \"LanBack\", later(done))\nend\n\n-- done(a list of { host = \"192.168.1.60\", port = 80 }, what went wrong or \"\")\nfunction Lan.scan(ports, done)\n  Vml(\"LanScan\", ports, \"LanBack\", later(function(found, problem)\n    local list = found ~= \"\" and json.decode(found) or nil\n    done(type(list) == \"table\" and list or {}, problem)\n  end))\nend\n\n-- done(a list of { host = \"192.168.1.60\", name = \"Living Room TV\", maker = \"...\", model = \"...\", server = \"...\" },\n-- what went wrong or \"\"): what on the network says what it is, in its own words (TVs, speakers, routers, printers)\nfunction Lan.discover(done)\n  Vml(\"LanDiscover\", \"LanBack\", later(function(found, problem)\n    local list = found ~= \"\" and json.decode(found) or nil\n    done(type(list) == \"table\" and list or {}, problem)\n  end))\nend\n\nlocal B64 = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/\"\nfunction Lan.unbase64(text)\n  local bits, out = \"\", {}\n  for ch in tostring(text):gsub(\"[^%w%+/]\", \"\"):gmatch(\".\") do\n    local n = B64:find(ch, 1, true) - 1\n    for i = 5, 0, -1 do bits = bits .. ((n >> i) & 1) end\n  end\n  for byte in bits:gmatch(\"%d%d%d%d%d%d%d%d\") do out[#out + 1] = string.char(tonumber(byte, 2)) end\n  return table.concat(out)\nend\n", "tapo": "-- TP-Link Tapo plugs and bulbs (P100, P110, L510, L530...), over the home Wi-Fi. The owner must have switched on\n-- Third-Party Compatibility in the Tapo app. The account (its email and password) is checked by the device itself:\n-- it never leaves the network. TP-Link doesn't support this way in, and a firmware update can close it.\nlocal T = { name = \"tapo\", about = \"TP-Link Tapo plugs and bulbs\" }\nlocal sessions = {}                                    -- host -> what a handshake agreed\n\nlocal function sha256(hex) return Lan.hash(\"sha256\", hex) end\nlocal function clamp(n, low, high) return math.max(low, math.min(high, math.floor(tonumber(n) or low))) end\nlocal function post(host, path, body, cookie, done)\n  Lan.request(\"POST\", \"http://\" .. host .. path, \"Content-Type: application/octet-stream\" .. (cookie and (\"\\nCookie: \" .. cookie) or \"\"), body, done)\nend\n\n-- The handshake: both ends show they know the account, and agree a key. done(session) or done(nil, why not):\n-- \"not yours\" if the device doesn't know that account.\nlocal function handshake(host, account, done)\n  local mine = Lan.hash(\"random\", \"16\")\n  post(host, \"/app/handshake1\", mine, nil, function(status, body, headers, problem)\n    if problem ~= \"\" then return done(nil, problem) end\n    if status ~= \"200\" or #body ~= 96 then return done(nil, \"That isn't a Tapo device.\") end\n    local theirs, shown = body:sub(1, 32), body:sub(33)\n    local cookie = (\"\\n\" .. headers):match(\"\\nset%-cookie: ([^;\\n]+)\")\n    local user, pass = Lan.hex(account.user), Lan.hex(account.pass)\n    -- how the account is hashed: the way newer devices do, then the way older ones did\n    local newer = sha256(Lan.hash(\"sha1\", user) .. Lan.hash(\"sha1\", pass))\n    local older = Lan.hash(\"md5\", Lan.hash(\"md5\", user) .. Lan.hash(\"md5\", pass))\n    local known, proof\n    if sha256(mine .. theirs .. newer) == shown then known, proof = newer, sha256(theirs .. mine .. newer)\n    elseif sha256(mine .. older) == shown then known, proof = older, sha256(theirs .. older)\n    else return done(nil, \"not yours\") end\n    post(host, \"/app/handshake2\", proof, cookie, function(status2, _, _, problem2)\n      if problem2 ~= \"\" then return done(nil, problem2) end\n      if status2 ~= \"200\" then return done(nil, \"The device said \" .. status2 .. \".\") end\n      local iv = sha256(Lan.hex(\"iv\") .. mine .. theirs .. known)\n      local seq = tonumber(iv:sub(57, 64), 16)\n      if seq > 0x7fffffff then seq = seq - 0x100000000 end\n      done({ cookie = cookie, seq = seq, iv = iv:sub(1, 24),\n             key = sha256(Lan.hex(\"lsk\") .. mine .. theirs .. known):sub(1, 32),\n             sig = sha256(Lan.hex(\"ldk\") .. mine .. theirs .. known):sub(1, 56) })\n    end)\n  end)\nend\n\n-- One request, encrypted, and its answer: done(the result) or done(nil, why not, whether a new handshake might help).\nlocal function ask(host, s, text, done)\n  s.seq = s.seq + 1\n  if s.seq > 0x7fffffff then s.seq = s.seq - 0x100000000 end\n  local seq = string.format(\"%08x\", s.seq & 0xffffffff)\n  local iv = s.iv .. seq\n  local secret = Vml(\"Crypt\", \"aes-cbc-encrypt\", s.key, iv, Lan.hex(text))\n  post(host, \"/app/request?seq=\" .. math.tointeger(s.seq), sha256(s.sig .. seq .. secret) .. secret, s.cookie, function(status, body, _, problem)\n    if problem ~= \"\" then return done(nil, problem, true) end\n    if status ~= \"200\" or #body <= 64 then return done(nil, \"The device's answer couldn't be read.\", true) end\n    local got = json.decode(Lan.text(Vml(\"Crypt\", \"aes-cbc-decrypt\", s.key, iv, body:sub(65))))\n    if type(got) ~= \"table\" then return done(nil, \"The device's answer couldn't be read.\", true) end\n    if (tonumber(got.error_code) or 0) ~= 0 then return done(nil, \"The device refused (\" .. tostring(got.error_code) .. \").\") end\n    done(type(got.result) == \"table\" and got.result or {})\n  end)\nend\n\n-- (once more with a new handshake: a session only lasts so long)\nlocal function request(host, account, text, done, again)\n  local function go(s)\n    ask(host, s, text, function(got, problem, lost)\n      if lost and not again then\n        sessions[host] = nil\n        return request(host, account, text, done, true)\n      end\n      done(got, problem or \"\")\n    end)\n  end\n  if sessions[host] then return go(sessions[host]) end\n  handshake(host, account, function(s, problem)\n    if not s then return done(nil, problem) end\n    sessions[host] = s\n    go(s)\n  end)\nend\n\n-- Ask the device at host. what: \"on\", \"off\", \"toggle\", \"state\"; and for a bulb (each of these turns it on)\n-- \"bright:60\" (1 to 100), \"up\", \"down\" (a fifth brighter or dimmer), \"colour:240:100\" (hue 0 to 359, then how\n-- strong, 0 to 100), \"white:2700\" (2500 warm to 6500 cool). done(\"on\" or \"off\") or done(nil, why not).\nfunction T.ask(host, what, account, done)\n  local function info(next)\n    request(host, account, '{\"method\":\"get_device_info\"}', function(d, problem)\n      if not d then return done(nil, problem) end\n      next(d)\n    end)\n  end\n  local function set(on, more)\n    request(host, account, '{\"method\":\"set_device_info\",\"params\":{\"device_on\":' .. tostring(on) .. (more or \"\") .. '}}', function(got, problem)\n      if not got then return done(nil, problem) end\n      done(on and \"on\" or \"off\", \"\")\n    end)\n  end\n  local word, a, b = what:match(\"^(%a+):?(%d*):?(%d*)$\")\n  if what == \"state\" then info(function(d) done(d.device_on and \"on\" or \"off\", \"\") end)\n  elseif what == \"toggle\" then info(function(d) set(not d.device_on) end)\n  elseif what == \"on\" or what == \"off\" then set(what == \"on\")\n  elseif what == \"up\" or what == \"down\" then\n    info(function(d)\n      if d.brightness == nil then return done(nil, \"That one can't be dimmed.\") end\n      local now = tonumber(d.brightness) or 100\n      if d.device_on then now = now + (what == \"up\" and 20 or -20) end   -- (one that is off comes on as bright as it was)\n      set(true, ',\"brightness\":' .. clamp(now, 5, 100))\n    end)\n  elseif word == \"bright\" and a ~= \"\" then set(true, ',\"brightness\":' .. clamp(a, 1, 100))\n  elseif word == \"colour\" and a ~= \"\" and b ~= \"\" then set(true, ',\"hue\":' .. clamp(a, 0, 359) .. ',\"saturation\":' .. clamp(b, 0, 100) .. ',\"color_temp\":0')\n  elseif word == \"white\" and a ~= \"\" then set(true, ',\"color_temp\":' .. clamp(a, 2500, 6500))\n  else done(nil, \"A plug or a bulb can't do that: \" .. what) end\nend\n\n-- The owner's Tapo devices on this network: done(a list of { host, name, model, on }, what went wrong or \"\").\nfunction T.find(account, done)\n  Lan.scan(\"80\", function(found, problem)\n    if problem ~= \"\" then return done({}, problem) end\n    local list, left, others = {}, #found, 0\n    if left == 0 then return done(list, \"\") end\n    for _, one in ipairs(found) do\n      request(one.host, account, '{\"method\":\"get_device_info\"}', function(d, why)\n        if d then\n          list[#list + 1] = { host = one.host, name = Lan.unbase64(d.nickname or \"\"), model = tostring(d.model or \"\"), on = d.device_on == true }\n        elseif why == \"not yours\" then\n          others = others + 1\n        end\n        left = left - 1\n        if left == 0 then\n          table.sort(list, function(x, y) return x.host < y.host end)\n          done(list, (#list == 0 and others > 0) and \"A Tapo device answered, but not to this email and password.\" or \"\")\n        end\n      end)\n    end\n  end)\nend\n\nreturn T\n", "panasonic": "-- Panasonic Viera televisions, over the home network: the way Panasonic's own \"TV Remote\" phone app talks to them.\n-- The set listens on port 55000 and takes one key at a time, by name. On the TV, Menu > Network > TV Remote App\n-- Settings: \"TV Remote\" must be On (and \"Powered On by Apps\" On, if it is to be woken from standby).\n-- Sets from about 2018 want a PIN typed once and encrypt what they are sent: this finds those and says so, but\n-- can't drive them yet. Written from how the sets are known to behave; see recipes/panasonic.json for what it has met.\nlocal P = { name = \"panasonic\", about = \"Panasonic Viera TVs\" }\nlocal URN = \"urn:panasonic-com:service:p00NetworkControl:1\"\n\n-- What Buttons calls a key, and the set's name for it (sent as NRC_<name>-ONOFF). Power is one key: it turns the\n-- set on if it is off and off if it is on, and the set doesn't say which it is.\nlocal KEYS = {\n  power = \"POWER\", on = \"POWER\", off = \"POWER\", toggle = \"POWER\",\n  mute = \"MUTE\", volume_up = \"VOLUP\", volume_down = \"VOLDOWN\", channel_up = \"CH_UP\", channel_down = \"CH_DOWN\",\n  up = \"UP\", down = \"DOWN\", left = \"LEFT\", right = \"RIGHT\", ok = \"ENTER\", back = \"RETURN\", exit = \"CANCEL\",\n  home = \"HOME\", menu = \"MENU\", guide = \"EPG\", info = \"INFO\", tv = \"TV\", input = \"CHG_INPUT\", apps = \"APPS\",\n  text = \"TEXT\", subtitles = \"STTL\", play = \"PLAY\", pause = \"PAUSE\", stop = \"STOP\",\n  red = \"RED\", green = \"GREEN\", yellow = \"YELLOW\", blue = \"BLUE\",\n}\n\nlocal function at(host) return tostring(host):find(\":\", 1, true) and tostring(host) or (tostring(host) .. \":55000\") end\nlocal function inside(xml, tag) return (xml:match(\"<\" .. tag .. \"[^>]*>%s*(.-)%s*</\" .. tag .. \">\") or \"\") end\n\n-- One key. done(\"sent\") or done(nil, why not).\nlocal function send(host, name, done)\n  local body = '<?xml version=\"1.0\" encoding=\"utf-8\"?>'\n    .. '<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" s:encodingStyle=\"http://schemas.xmlsoap.org/soap/encoding/\">'\n    .. '<s:Body><u:X_SendKey xmlns:u=\"' .. URN .. '\"><X_KeyEvent>NRC_' .. name .. '-ONOFF</X_KeyEvent></u:X_SendKey></s:Body></s:Envelope>'\n  local headers = 'Content-Type: text/xml; charset=\"utf-8\"\\nSOAPACTION: \"' .. URN .. '#X_SendKey\"'\n  Lan.request(\"POST\", \"http://\" .. at(host) .. \"/nrc/control_0\", headers, Lan.hex(body), function(status, _, _, problem)\n    if problem ~= \"\" then return done(nil, \"The TV couldn't be reached. Is it on?\") end\n    if status == \"200\" then return done(\"sent\", \"\") end\n    done(nil, \"The TV wouldn't take that (it answered \" .. status .. \"). Is TV Remote on in its Network settings? A newer Panasonic wants a PIN, which Buttons can't do yet.\")\n  end)\nend\n\n-- What the set says it is. done({ host, name, model, pin }) or done(nil, why not). pin: it wants the PIN pairing.\nfunction P.about(host, done)\n  Lan.request(\"GET\", \"http://\" .. at(host) .. \"/nrc/ddd.xml\", \"\", \"\", function(status, body, _, problem)\n    if problem ~= \"\" or status ~= \"200\" then return done(nil, problem ~= \"\" and problem or \"That isn't a Panasonic TV.\") end\n    local xml = Lan.text(body)\n    if not (xml:find(\"p00NetworkControl\", 1, true) or inside(xml, \"manufacturer\"):lower():find(\"panasonic\", 1, true)) then\n      return done(nil, \"That isn't a Panasonic TV.\")\n    end\n    local tv = { host = tostring(host), name = inside(xml, \"friendlyName\"), model = inside(xml, \"modelNumber\"), pin = false }\n    if tv.model == \"\" then tv.model = inside(xml, \"modelName\") end\n    Lan.request(\"GET\", \"http://\" .. at(host) .. \"/nrc/sdd_0.xml\", \"\", \"\", function(s, b)\n      tv.pin = s == \"200\" and Lan.text(b):find(\"X_GetEncryptSessionId\", 1, true) ~= nil\n      done(tv, \"\")\n    end)\n  end)\nend\n\n-- Ask the set for something: a key by Buttons' name for it (volume_up, mute, ok...), digits:105 (a channel number,\n-- a digit at a time, in order), or about (what it is). done(answer) or done(nil, why not). (account: not used.)\nfunction P.ask(host, what, account, done)\n  what = tostring(what)\n  if what == \"about\" then\n    return P.about(host, function(tv, problem)\n      if not tv then return done(nil, problem) end\n      done((tv.model ~= \"\" and tv.model or tv.name) .. (tv.pin and \" (wants a PIN)\" or \"\"), \"\")\n    end)\n  end\n  local digits = what:match(\"^digits:(%d+)$\")\n  if digits then\n    local i = 0\n    local function nextDigit(_, problem)\n      if problem and problem ~= \"\" then return done(nil, problem) end\n      i = i + 1\n      if i > #digits then return done(\"sent\", \"\") end\n      send(host, \"D\" .. digits:sub(i, i), nextDigit)\n    end\n    return nextDigit()\n  end\n  if not KEYS[what] then return done(nil, \"A Panasonic TV can't do that: \" .. what) end\n  send(host, KEYS[what], done)\nend\n\n-- The Panasonic sets on this network: done(a list of { host, name, model, pin }, what went wrong or \"\").\nfunction P.find(done, port)\n  port = tostring(port or \"55000\")\n  Lan.scan(port, function(found, problem)\n    if problem ~= \"\" then return done({}, problem) end\n    local list, left = {}, #found\n    if left == 0 then return done(list, \"\") end\n    for _, one in ipairs(found) do\n      P.about(port == \"55000\" and one.host or (one.host .. \":\" .. port), function(tv)\n        if tv then list[#list + 1] = tv end\n        left = left - 1\n        if left == 0 then\n          table.sort(list, function(x, y) return x.host < y.host end)\n          done(list, \"\")\n        end\n      end)\n    end\n  end)\nend\n\nreturn P\n"}]==])
+PACK = json.decode([==[{"name": "BoredGames", "engine": "0.47", "setup": "", "touch": false, "start": {"scan": "off", "direct": "on", "voice": "off"}, "tiles": "https://raw.githubusercontent.com/wallisoft/buttons/main/packs/games/all.json"}]==])
+GAMESRC = json.decode([==[{"draughts": "-- Draughts (English rules, eight by eight), as a game file: it answers start, moves, play and over, and knows nothing\n-- of screens, switches or networks. Squares are numbered 1 to 64, left to right and top to bottom. Player 1 (White)\n-- starts at the bottom and moves up the board; player 2 (Black) starts at the top. A capture must be taken when there\n-- is one, and a piece that can go on capturing must; a man that reaches the far row is crowned and its move ends.\nlocal D = { id = \"draughts\", name = \"Draughts\", players = { \"White\", \"Black\" } }\n\nlocal MAN, KING = { 1, 2 }, { 3, 4 }\nlocal unpack = table.unpack or unpack                      -- (either Lua)\nlocal function owner(p) return p == 0 and 0 or ((p == 1 or p == 3) and 1 or 2) end\nlocal function king(p) return p == 3 or p == 4 end\nlocal function rc(i) return math.floor((i - 1) / 8) + 1, (i - 1) % 8 + 1 end\nlocal function at(r, c) return (r >= 1 and r <= 8 and c >= 1 and c <= 8) and ((r - 1) * 8 + c) or nil end\n\nfunction D.start()\n  local b = {}\n  for i = 1, 64 do\n    local r, c = rc(i)\n    local dark = (r + c) % 2 == 1\n    b[i] = (dark and r <= 3) and 2 or ((dark and r >= 6) and 1 or 0)\n  end\n  return { b = b, turn = 1 }\nend\n\n-- The ways a piece may step: a man forwards only, a king both ways.\nlocal function ways(p)\n  if king(p) then return { { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } } end\n  return owner(p) == 1 and { { -1, -1 }, { -1, 1 } } or { { 1, -1 }, { 1, 1 } }\nend\n\n-- Every capture this piece can make from here, each followed to its end: { to, path = {squares landed on}, takes = {squares} }.\nlocal function jumps(b, from, p, i, path, takes, out)\n  local r, c = rc(i)\n  local more = false\n  for _, w in ipairs(ways(p)) do\n    local over, land = at(r + w[1], c + w[2]), at(r + 2 * w[1], c + 2 * w[2])\n    if over and land and owner(b[over]) ~= 0 and owner(b[over]) ~= owner(p) and (b[land] == 0 or land == from) then\n      local taken = false\n      for _, t in ipairs(takes) do if t == over then taken = true end end\n      if not taken then\n        more = true\n        local np, nt = { unpack(path) }, { unpack(takes) }\n        np[#np + 1], nt[#nt + 1] = land, over\n        local lr = rc(land)\n        local crowned = not king(p) and ((owner(p) == 1 and lr == 1) or (owner(p) == 2 and lr == 8))\n        if crowned then out[#out + 1] = { from = from, to = land, path = np, takes = nt }      -- (crowned: the move ends)\n        else jumps(b, from, p, land, np, nt, out) end\n      end\n    end\n  end\n  if not more and #path > 0 then out[#out + 1] = { from = from, to = i, path = path, takes = takes } end\nend\n\nfunction D.moves(s)\n  local b, me, takes, steps = s.b, s.turn, {}, {}\n  for i = 1, 64 do\n    local p = b[i]\n    if owner(p) == me then\n      jumps(b, i, p, i, {}, {}, takes)\n      local r, c = rc(i)\n      for _, w in ipairs(ways(p)) do\n        local to = at(r + w[1], c + w[2])\n        if to and b[to] == 0 then steps[#steps + 1] = { from = i, to = to, path = { to }, takes = {} } end\n      end\n    end\n  end\n  return #takes > 0 and takes or steps\nend\n\nfunction D.play(s, m)\n  local b = { unpack(s.b) }\n  local p = b[m.from]\n  b[m.from] = 0\n  for _, t in ipairs(m.takes) do b[t] = 0 end\n  local r = rc(m.to)\n  if not king(p) and ((owner(p) == 1 and r == 1) or (owner(p) == 2 and r == 8)) then p = KING[owner(p)] end\n  b[m.to] = p\n  return { b = b, turn = 3 - s.turn, last = { m.from, m.to } }\nend\n\n-- nil while it goes on; else { winner = 1 or 2, why = \"...\" }: whoever cannot move has lost.\nfunction D.over(s, moves)\n  moves = moves or D.moves(s)\n  if #moves > 0 then return nil end\n  local left = 0\n  for i = 1, 64 do if owner(s.b[i]) == s.turn then left = left + 1 end end\n  return { winner = 3 - s.turn, why = left == 0 and \"every piece taken\" or \"no move left\" }\nend\n\n-- How good the board is for a player (for the tablet's own play): men, kings, and getting up the board.\nfunction D.score(s, me)\n  local v = 0\n  for i = 1, 64 do\n    local p = s.b[i]\n    if p ~= 0 then\n      local r = rc(i)\n      local worth = king(p) and 175 or (100 + (owner(p) == 1 and (8 - r) or (r - 1)) * 3)\n      v = v + (owner(p) == me and worth or -worth)\n    end\n  end\n  return v\nend\n\n-- What is on a square, to draw: its mark and whose it is (nil: nothing). And whether a square is one of the board's own.\nfunction D.piece(s, i)\n  local p = s.b[i]\n  if p == 0 then return nil end\n  return king(p) and \"♛\" or \"●\", owner(p)\nend\nfunction D.dark(i) local r, c = rc(i) return (r + c) % 2 == 1 end\n\n-- A move, for the list of moves: W 6c-5d (rows 1 to 8 from the top, columns a to h), x where it takes.\nfunction D.note(s, m)\n  local function sq(i) local r, c = rc(i) return r .. string.char(96 + c) end\n  return D.players[s.turn]:sub(1, 1) .. sq(m.from) .. (#m.takes > 0 and \"x\" or \"-\") .. sq(m.to)\nend\n\n-- A move, in words to say aloud.\nfunction D.say(s, m, after)\n  local who = D.players[s.turn]\n  local crowned = not king(s.b[m.from]) and king(after.b[m.to])\n  local text = who .. (#m.takes == 0 and \" moves\" or (#m.takes == 1 and \" takes a piece\" or (\" takes \" .. #m.takes .. \" pieces\")))\n  return text .. (crowned and \", and is crowned\" or \"\")\nend\n\nreturn D\n", "four": "-- Four in a Row, as a game file: seven columns, six rows; a counter dropped in a column falls to the lowest empty\n-- place, and four of one colour in a line (across, down or slanting) wins. Tiles are numbered 1 to 42, left to right\n-- and top to bottom. A move is { to = the tile the counter lands on }.\nlocal F = { id = \"four\", name = \"Four in a Row\", players = { \"Red\", \"Yellow\" }, sweep = \"columns\", level = 5,\n            tint = true,                                   -- (the bar is written in the colour of whoever is to move)\n            round = true,                                  -- (every tile a round hole; a counter is the hole filled with its colour,\n                                                           --  so it sits dead centre whatever the tablet's letters look like)\n\n            words = { to = \"a column\" },\n            -- (lit: the hole the highlight is on. White here, not the engine's usual amber: amber beside yellow counters\n            --  reads as one more counter. Any game can say its own; the engine's amber is what the rest get.)\n            look = { dark = \"#1E3A8A\", light = \"#1E3A8A\", to = \"#3168CF\", edge = \"#BFDBFE\", last = \"#1E3A8A\", lit = \"#FFFFFF\", marks = { \"#EF4444\", \"#FACC15\" } } }\nlocal C, R = 7, 6\nlocal function at(r, c) return (r >= 1 and r <= R and c >= 1 and c <= C) and ((r - 1) * C + c) or nil end\nlocal function rc(i) return math.floor((i - 1) / C) + 1, (i - 1) % C + 1 end\n\n-- every line of four on the board, once\nlocal LINES = {}\nfor r = 1, R do for c = 1, C do\n  for _, d in ipairs({ { 0, 1 }, { 1, 0 }, { 1, 1 }, { 1, -1 } }) do\n    local line = {}\n    for k = 0, 3 do line[#line + 1] = at(r + d[1] * k, c + d[2] * k) end\n    if #line == 4 then LINES[#LINES + 1] = line end\n  end\nend end\nlocal ORDER = { 4, 3, 5, 2, 6, 1, 7 }                       -- (the middle first: the search finds its best move sooner)\n\nfunction F.size() return C, R end\nfunction F.start()\n  local b = {}\n  for i = 1, C * R do b[i] = 0 end\n  return { b = b, turn = 1 }\nend\nlocal function land(b, c)                                -- where a counter dropped in this column comes to rest\n  for r = R, 1, -1 do if b[at(r, c)] == 0 then return at(r, c) end end\nend\nfunction F.moves(s)\n  local out = {}\n  if s.won then return out end\n  for _, c in ipairs(ORDER) do\n    local i = land(s.b, c)\n    if i then out[#out + 1] = { to = i } end\n  end\n  return out\nend\nlocal function four(b, i)                                -- the line of four through this tile, if it has made one\n  local p, r, c = b[i], rc(i)\n  for _, d in ipairs({ { 0, 1 }, { 1, 0 }, { 1, 1 }, { 1, -1 } }) do\n    local line = { i }\n    for _, sign in ipairs({ 1, -1 }) do\n      local k = 1\n      while true do\n        local j = at(r + d[1] * k * sign, c + d[2] * k * sign)\n        if not j or b[j] ~= p then break end\n        line[#line + 1] = j\n        k = k + 1\n      end\n    end\n    if #line >= 4 then return line end\n  end\nend\nfunction F.play(s, m)\n  local b = {}\n  for i = 1, C * R do b[i] = s.b[i] end\n  b[m.to] = s.turn\n  local line = four(b, m.to)\n  return { b = b, turn = 3 - s.turn, last = line or { m.to }, won = line and s.turn or nil }\nend\nfunction F.over(s, moves)\n  if s.won then return { winner = s.won, why = \"four in a row\", line = s.last } end\n  moves = moves or F.moves(s)\n  if #moves == 0 then return { winner = 0, why = \"the board is full\" } end\nend\n-- How good the board is for a player: every line of four that only one colour is in, worth more the fuller it is.\nlocal WORTH = { 1, 8, 40, 0 }\nfunction F.score(s, me)\n  local b, v = s.b, 0\n  for _, l in ipairs(LINES) do\n    local mine, theirs = 0, 0\n    for k = 1, 4 do\n      local p = b[l[k]]\n      if p == me then mine = mine + 1 elseif p ~= 0 then theirs = theirs + 1 end\n    end\n    if theirs == 0 and mine > 0 then v = v + WORTH[mine] elseif mine == 0 and theirs > 0 then v = v - WORTH[theirs] end\n  end\n  return v\nend\nfunction F.piece() return nil end                        -- (nothing written on a tile: its colour says it all)\nfunction F.tile(s, i)\n  local p = s.b[i]\n  if p ~= 0 then return F.look.marks[p] end\nend\nfunction F.dark() return true end\nfunction F.aim(s, i)                                     -- a touch anywhere in a column means that column\n  local _, c = rc(i)\n  return land(s.b, c)\nend\nfunction F.note(s, m)                                    -- (for the list of moves: R4 is Red in column 4)\n  local _, c = rc(m.to)\n  return F.players[s.turn]:sub(1, 1) .. c\nend\nfunction F.say(s, m)\n  local _, c = rc(m.to)\n  return F.players[s.turn] .. \", column \" .. c\nend\nreturn F\n", "pairs": "-- Pairs, as a game file: cards face down, two turned over at a time; a pair that matches stays up. From two by two\n-- (two pairs) to eight by eight (thirty-two). One player counts the turns taken; two take turns, and a pair found\n-- earns another go. A move is { to = the card to turn over }. Two that did not match stay showing until the next card\n-- is turned, so there is as long as anyone wants to look at them.\nlocal P = { id = \"pairs\", name = \"Pairs\", players = { \"First player\", \"Second player\" }, alone = true, hidden = true, sizes = { 2, 4, 6, 8 },\n            words = { to = \"a card\" },\n            look = { dark = \"#115E59\", light = \"#115E59\", to = \"#0F766E\", marks = { \"#1C1917\", \"#1C1917\" } } }\n-- Pictures chosen to be told apart at a glance, small: different shapes and colours, nothing that looks like another.\nlocal FACES = {\n  { \"🐶\", \"dog\" }, { \"🐱\", \"cat\" }, { \"🐸\", \"frog\" }, { \"🐵\", \"monkey\" }, { \"🐔\", \"chicken\" }, { \"🐧\", \"penguin\" }, { \"🐴\", \"horse\" }, { \"🐝\", \"bee\" },\n  { \"🦋\", \"butterfly\" }, { \"🐢\", \"tortoise\" }, { \"🐙\", \"octopus\" }, { \"🐠\", \"fish\" }, { \"🍎\", \"apple\" }, { \"🍌\", \"banana\" }, { \"🍇\", \"grapes\" }, { \"🍓\", \"strawberry\" },\n  { \"🍒\", \"cherries\" }, { \"🍋\", \"lemon\" }, { \"🍉\", \"watermelon\" }, { \"🥕\", \"carrot\" }, { \"⚽\", \"football\" }, { \"🚗\", \"car\" }, { \"🚀\", \"rocket\" }, { \"⭐\", \"star\" },\n  { \"🌙\", \"moon\" }, { \"🌈\", \"rainbow\" }, { \"🔥\", \"fire\" }, { \"🎈\", \"balloon\" }, { \"🎁\", \"present\" }, { \"🔔\", \"bell\" }, { \"🌵\", \"cactus\" }, { \"🌻\", \"sunflower\" },\n}\nP.faces = FACES\n\nfunction P.size(s) return s.n, s.n end\nfunction P.start(opt)\n  local n = (opt and opt.size) or 4\n  local picks, deck = {}, {}\n  for k = 1, #FACES do picks[k] = k end\n  for k = #picks, 2, -1 do local j = math.random(k) picks[k], picks[j] = picks[j], picks[k] end\n  for k = 1, n * n / 2 do deck[#deck + 1] = picks[k]; deck[#deck + 1] = picks[k] end\n  for k = #deck, 2, -1 do local j = math.random(k) deck[k], deck[j] = deck[j], deck[k] end\n  local up = {}\n  for k = 1, n * n do up[k] = 0 end                        -- 0 face down, 1 showing for now, 2 found\n  return { b = deck, up = up, n = n, turn = 1, tries = 0, score = { 0, 0 }, two = opt and opt.two or false }\nend\nfunction P.moves(s)\n  local out = {}\n  for i = 1, #s.b do if s.up[i] ~= 2 and i ~= s.first then out[#out + 1] = { to = i } end end\n  return out\nend\nfunction P.play(s, m)\n  local t = { b = s.b, up = {}, n = s.n, turn = s.turn, tries = s.tries, score = { s.score[1], s.score[2] }, two = s.two, first = s.first }\n  for i = 1, #s.b do t.up[i] = s.up[i] end\n  if s.miss then t.up[s.miss[1]], t.up[s.miss[2]] = 0, 0 end        -- (the two that did not match go back over)\n  local i = m.to\n  if not t.first then\n    t.up[i], t.first = 1, i\n    return t\n  end\n  t.tries = t.tries + 1\n  if t.b[i] == t.b[t.first] then\n    t.up[i], t.up[t.first] = 2, 2\n    t.score[t.turn] = t.score[t.turn] + 1\n    t.pair = true                                          -- (and the same player goes again)\n  else\n    t.up[i] = 1\n    t.miss = { t.first, i }\n    if t.two then t.turn = 3 - t.turn end\n  end\n  t.first = nil\n  return t\nend\nfunction P.over(s, moves)\n  moves = moves or P.moves(s)\n  if #moves > 0 then return nil end\n  local pairs_ = #s.b / 2\n  if not s.two then return { winner = 1, text = \"All \" .. pairs_ .. \" pairs found, in \" .. s.tries .. \" turns.\" } end\n  local a, b = s.score[1], s.score[2]\n  if a == b then return { winner = 0, why = a .. \" pairs each\" } end\n  return { winner = a > b and 1 or 2, why = math.max(a, b) .. \" pairs to \" .. math.min(a, b) }\nend\nfunction P.piece(s, i)\n  if s.up[i] == 0 then return nil end\n  return FACES[s.b[i]][1], 1\nend\nfunction P.tile(s, i)\n  if s.up[i] == 2 then return \"#A7F3D0\" end                -- found: pale green\n  if s.up[i] == 1 then return \"#FAFAF9\" end                -- showing: a white card\nend\nfunction P.dark() return true end\nfunction P.say(s, m, after)\n  local name = FACES[s.b[m.to]][2]\n  if not s.first then return name end\n  return name .. (after.pair and \": a pair!\" or \": no match\")\nend\nreturn P\n", "reversi": "-- Reversi, as a game file: a counter goes where it traps one or more of the other colour in a line (across, down or\n-- slanting) between itself and another of its own, and every counter trapped is turned over. A player who cannot go\n-- misses that turn; when neither can, whoever has more counters wins. Black goes first. A move is { to = the square }.\nlocal V = { id = \"reversi\", name = \"Reversi\", players = { \"Black\", \"White\" }, level = 3, scale = 0.75,\n            words = { to = \"a square\" },\n            look = { dark = \"#15803D\", light = \"#15803D\", to = \"#22A355\", edge = \"#BBF7D0\", last = \"#14532D\", marks = { \"#1C1917\", \"#FAFAF9\" } } }\nlocal ALL = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }\nlocal CORNERS = { 1, 8, 57, 64 }\nlocal NEXT_TO = { [1] = { 2, 9, 10 }, [8] = { 7, 15, 16 }, [57] = { 49, 50, 58 }, [64] = { 55, 56, 63 } }\nlocal function rc(i) return math.floor((i - 1) / 8) + 1, (i - 1) % 8 + 1 end\nlocal function at(r, c) return (r >= 1 and r <= 8 and c >= 1 and c <= 8) and ((r - 1) * 8 + c) or nil end\n\nfunction V.start()\n  local b = {}\n  for i = 1, 64 do b[i] = 0 end\n  b[28], b[37], b[29], b[36] = 2, 2, 1, 1\n  return { b = b, turn = 1 }\nend\nlocal function turned(b, i, me)                          -- the counters a counter put here would turn over\n  local out = {}\n  if b[i] ~= 0 then return out end\n  local r, c = rc(i)\n  for _, d in ipairs(ALL) do\n    local run, k = {}, 1\n    while true do\n      local j = at(r + d[1] * k, c + d[2] * k)\n      if not j or b[j] == 0 then break end\n      if b[j] == me then for _, t in ipairs(run) do out[#out + 1] = t end break end\n      run[#run + 1] = j\n      k = k + 1\n    end\n  end\n  return out\nend\nlocal function places(b, me)\n  local out = {}\n  for i = 1, 64 do\n    if b[i] == 0 then\n      local t = turned(b, i, me)\n      if #t > 0 then out[#out + 1] = { to = i, turns = t } end\n    end\n  end\n  return out\nend\nfunction V.moves(s)\n  if s.done then return {} end\n  return places(s.b, s.turn)\nend\nfunction V.play(s, m)\n  local b, me = {}, s.turn\n  for i = 1, 64 do b[i] = s.b[i] end\n  local t = m.turns or turned(b, m.to, me)\n  b[m.to] = me\n  local last = { m.to }\n  for _, j in ipairs(t) do b[j] = me; last[#last + 1] = j end\n  local out = { b = b, turn = 3 - me, last = last }\n  if #places(b, 3 - me) == 0 then                          -- the other cannot go: the same player again, or it is over\n    if #places(b, me) > 0 then out.turn, out.missed = me, true else out.done = true end\n  end\n  return out\nend\nlocal function count(b)\n  local n = { 0, 0 }\n  for i = 1, 64 do if b[i] ~= 0 then n[b[i]] = n[b[i]] + 1 end end\n  return n[1], n[2]\nend\nfunction V.over(s, moves)\n  moves = moves or V.moves(s)\n  if #moves > 0 then return nil end\n  local a, b = count(s.b)\n  if a == b then return { winner = 0, why = a .. \" each\" } end\n  return { winner = a > b and 1 or 2, why = math.max(a, b) .. \" counters to \" .. math.min(a, b) }\nend\n-- How good the board is for a player: corners above all (they can never be turned back), not the squares beside an\n-- empty corner, and having more places to go than the other side; counters themselves only a little, until the end.\nfunction V.score(s, me)\n  local b, them, v = s.b, 3 - me, 0\n  for _, c in ipairs(CORNERS) do\n    if b[c] == me then v = v + 30 elseif b[c] == them then v = v - 30\n    else for _, j in ipairs(NEXT_TO[c]) do if b[j] == me then v = v - 8 elseif b[j] == them then v = v + 8 end end end\n  end\n  v = v + 3 * (#places(b, me) - #places(b, them))\n  local a, c = count(b)\n  local mine, theirs = me == 1 and a or c, me == 1 and c or a\n  return v + (mine - theirs) * ((a + c) > 52 and 4 or 1)\nend\nfunction V.piece(s, i)\n  local p = s.b[i]\n  if p == 0 then return nil end\n  return \"●\", p\nend\nfunction V.dark() return true end\nfunction V.note(s, m)                                    -- (for the list of moves: Bd3 is Black on column d, row 3)\n  local r, c = rc(m.to)\n  return V.players[s.turn]:sub(1, 1) .. string.char(96 + c) .. r\nend\nfunction V.say(s, m, after)\n  local n = #after.last - 1\n  local text = V.players[s.turn] .. \" turns over \" .. n .. (n == 1 and \" counter\" or \" counters\")\n  if after.missed then text = text .. \". \" .. V.players[3 - s.turn] .. \" cannot go\" end\n  return text\nend\nreturn V\n", "noughts": "-- Noughts and Crosses, as a game file: three by three, crosses first, three in a line wins. A move is { to = the square }.\n-- The tablet looks three moves ahead: it takes a win and stops one, and can still be caught out.\nlocal N = { id = \"noughts\", name = \"Noughts and Crosses\", players = { \"Crosses\", \"Noughts\" }, level = 3, tint = true, scale = 0.7,\n            words = { to = \"a square\" },\n            look = { dark = \"#292524\", light = \"#292524\", to = \"#44403C\", last = \"#292524\", marks = { \"#38BDF8\", \"#F472B6\" } } }\nlocal LINES = { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 }, { 1, 4, 7 }, { 2, 5, 8 }, { 3, 6, 9 }, { 1, 5, 9 }, { 3, 5, 7 } }\nlocal WHERE = { \"top left\", \"top middle\", \"top right\", \"middle left\", \"the middle\", \"middle right\", \"bottom left\", \"bottom middle\", \"bottom right\" }\n\nfunction N.size() return 3, 3 end\nfunction N.start()\n  return { b = { 0, 0, 0, 0, 0, 0, 0, 0, 0 }, turn = 1 }\nend\nlocal function line(b)                                   -- the line of three that has been made, if any\n  for _, l in ipairs(LINES) do\n    if b[l[1]] ~= 0 and b[l[1]] == b[l[2]] and b[l[2]] == b[l[3]] then return l end\n  end\nend\nfunction N.moves(s)\n  local out = {}\n  if s.won then return out end\n  for _, i in ipairs({ 5, 1, 3, 7, 9, 2, 4, 6, 8 }) do if s.b[i] == 0 then out[#out + 1] = { to = i } end end\n  return out\nend\nfunction N.play(s, m)\n  local b = {}\n  for i = 1, 9 do b[i] = s.b[i] end\n  b[m.to] = s.turn\n  local l = line(b)\n  return { b = b, turn = 3 - s.turn, last = l or { m.to }, won = l and s.turn or nil }\nend\nfunction N.over(s, moves)\n  if s.won then return { winner = s.won, why = \"three in a line\", line = s.last } end\n  moves = moves or N.moves(s)\n  if #moves == 0 then return { winner = 0, why = \"the board is full\" } end\nend\nfunction N.score(s, me)                                  -- lines only one side is in, worth more with two in them\n  local v = 0\n  for _, l in ipairs(LINES) do\n    local mine, theirs = 0, 0\n    for k = 1, 3 do\n      local p = s.b[l[k]]\n      if p == me then mine = mine + 1 elseif p ~= 0 then theirs = theirs + 1 end\n    end\n    if theirs == 0 and mine > 0 then v = v + (mine == 2 and 6 or 1) elseif mine == 0 and theirs > 0 then v = v - (theirs == 2 and 6 or 1) end\n  end\n  return v\nend\nfunction N.piece(s, i)\n  local p = s.b[i]\n  if p == 0 then return nil end\n  return p == 1 and \"X\" or \"O\", p\nend\nfunction N.dark() return true end\nfunction N.note(s, m) return (s.turn == 1 and \"X\" or \"O\") .. m.to end\nfunction N.say(s, m) return N.players[s.turn] .. \", \" .. WHERE[m.to] end\nreturn N\n", "chess": "-- Chess, as a game file. Squares are numbered 1 to 64, left to right and top to bottom; White starts at the bottom\n-- and moves up the board. All the rules are here: check, castling, taking in passing, and a pawn that reaches the far\n-- row becomes a queen (always a queen: one thing fewer to choose). A draw by stalemate, by fifty moves with nothing\n-- taken and no pawn moved, or when neither side has enough left to win. A move is { from, to }.\nlocal C = { id = \"chess\", name = \"Chess\", players = { \"White\", \"Black\" }, level = 2, scale = 0.72,\n            -- (a board of middling blues, so that white pieces and black both stand out on either square)\n            look = { light = \"#7F9CAD\", dark = \"#4F6B7A\", last = \"#9A8F3C\", marks = { \"#FFFFFF\", \"#0C0A09\" } } }\n\n-- A piece is 1 to 6 (White's pawn, knight, bishop, rook, queen, king) or 7 to 12 (Black's, the same order).\nlocal PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING = 1, 2, 3, 4, 5, 6\nlocal NAMES = { \"pawn\", \"knight\", \"bishop\", \"rook\", \"queen\", \"king\" }\nlocal LETTER = { \"\", \"N\", \"B\", \"R\", \"Q\", \"K\" }\n-- (the solid shapes for both sides, coloured by whose they are; the pawn is marked \"as text\", or a phone draws a picture)\nlocal GLYPH = { \"\\226\\153\\159\\239\\184\\142\", \"\\226\\153\\158\", \"\\226\\153\\157\", \"\\226\\153\\156\", \"\\226\\153\\155\", \"\\226\\153\\154\" }\nlocal VALUE = { 100, 320, 330, 500, 900, 0 }\nlocal function owner(p) return p == 0 and 0 or (p <= 6 and 1 or 2) end\nlocal function kind(p) return (p - 1) % 6 + 1 end\nlocal function rc(i) return math.floor((i - 1) / 8) + 1, (i - 1) % 8 + 1 end\nlocal function at(r, c) return (r >= 1 and r <= 8 and c >= 1 and c <= 8) and ((r - 1) * 8 + c) or nil end\nlocal STRAIGHT = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } }\nlocal SLANT = { { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }\nlocal ALL = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } }\nlocal JUMPS = { { -2, -1 }, { -2, 1 }, { -1, -2 }, { -1, 2 }, { 1, -2 }, { 1, 2 }, { 2, -1 }, { 2, 1 } }\n\nfunction C.start()\n  local back, b = { ROOK, KNIGHT, BISHOP, QUEEN, KING, BISHOP, KNIGHT, ROOK }, {}\n  for i = 1, 64 do b[i] = 0 end\n  for c = 1, 8 do b[c], b[8 + c], b[48 + c], b[56 + c] = back[c] + 6, PAWN + 6, PAWN, back[c] end\n  -- cr: who may still castle, and which way (K Q White's, k q Black's). ep: the square a pawn has just skipped, or 0.\n  -- half: moves since anything was taken or a pawn moved.\n  return { b = b, turn = 1, cr = \"KQkq\", ep = 0, half = 0 }\nend\n\n-- Whether a square is attacked by a player.\nlocal function attacked(b, i, by)\n  local r, c = rc(i)\n  local pr = by == 1 and r + 1 or r - 1                    -- (a pawn takes one row ahead of itself, to either side)\n  for dc = -1, 1, 2 do\n    local j = at(pr, c + dc)\n    if j and b[j] == (by == 1 and PAWN or PAWN + 6) then return true end\n  end\n  for _, d in ipairs(JUMPS) do\n    local j = at(r + d[1], c + d[2])\n    if j and b[j] == (by == 1 and KNIGHT or KNIGHT + 6) then return true end\n  end\n  for n, d in ipairs(ALL) do\n    local k = 1\n    while true do\n      local j = at(r + d[1] * k, c + d[2] * k)\n      if not j then break end\n      local p = b[j]\n      if p ~= 0 then\n        if owner(p) == by then\n          local t = kind(p)\n          if t == QUEEN or (t == KING and k == 1) or (t == ROOK and n <= 4) or (t == BISHOP and n > 4) then return true end\n        end\n        break\n      end\n      k = k + 1\n    end\n  end\n  return false\nend\nlocal function king(b, who)\n  local k = who == 1 and KING or KING + 6\n  for i = 1, 64 do if b[i] == k then return i end end\nend\nfunction C.check(s, who) local k = king(s.b, who) return k ~= nil and attacked(s.b, k, 3 - who) end\n\n-- Every move the pieces could make, before asking whether it leaves the mover's own king in check.\nlocal function reach(s)\n  local b, me, out = s.b, s.turn, {}\n  local function add(from, to, extra)\n    local m = extra or {}\n    m.from, m.to, m.cap = from, to, (b[to] ~= 0 or m.ep ~= nil) or nil\n    out[#out + 1] = m\n  end\n  for i = 1, 64 do\n    local p = b[i]\n    if owner(p) == me then\n      local t, r, c = kind(p), rc(i)\n      if t == PAWN then\n        local d, home = me == 1 and -1 or 1, me == 1 and 7 or 2\n        local one = at(r + d, c)\n        if one and b[one] == 0 then\n          add(i, one)\n          local two = at(r + 2 * d, c)\n          if r == home and b[two] == 0 then add(i, two, { two = one }) end\n        end\n        for dc = -1, 1, 2 do\n          local j = at(r + d, c + dc)\n          if j and b[j] ~= 0 and owner(b[j]) ~= me then add(i, j)\n          elseif j and j == s.ep then add(i, j, { ep = at(r, c + dc) }) end\n        end\n      elseif t == KNIGHT or t == KING then\n        for _, w in ipairs(t == KNIGHT and JUMPS or ALL) do\n          local j = at(r + w[1], c + w[2])\n          if j and owner(b[j]) ~= me then add(i, j) end\n        end\n      else\n        for n, w in ipairs(ALL) do\n          if t == QUEEN or (t == ROOK and n <= 4) or (t == BISHOP and n > 4) then\n            local k = 1\n            while true do\n              local j = at(r + w[1] * k, c + w[2] * k)\n              if not j or owner(b[j]) == me then break end\n              add(i, j)\n              if b[j] ~= 0 then break end\n              k = k + 1\n            end\n          end\n        end\n      end\n    end\n  end\n  -- Castling: neither the king nor that rook has moved, nothing stands between them, and the king is not in check,\n  -- does not pass through it, and does not land in it.\n  local k0, rook, them = me == 1 and 61 or 5, me == 1 and ROOK or ROOK + 6, 3 - me\n  if b[k0] == (me == 1 and KING or KING + 6) then\n    if s.cr:find(me == 1 and \"K\" or \"k\", 1, true) and b[k0 + 3] == rook and b[k0 + 1] == 0 and b[k0 + 2] == 0\n       and not attacked(b, k0, them) and not attacked(b, k0 + 1, them) and not attacked(b, k0 + 2, them) then\n      add(k0, k0 + 2, { rook = { k0 + 3, k0 + 1 } })\n    end\n    if s.cr:find(me == 1 and \"Q\" or \"q\", 1, true) and b[k0 - 4] == rook and b[k0 - 1] == 0 and b[k0 - 2] == 0 and b[k0 - 3] == 0\n       and not attacked(b, k0, them) and not attacked(b, k0 - 1, them) and not attacked(b, k0 - 2, them) then\n      add(k0, k0 - 2, { rook = { k0 - 4, k0 - 1 } })\n    end\n  end\n  return out\nend\n\nlocal LOSES = { [61] = \"[KQ]\", [57] = \"Q\", [64] = \"K\", [5] = \"[kq]\", [1] = \"q\", [8] = \"k\" }   -- (leave or land here: that castling is gone)\nfunction C.play(s, m)\n  local b = {}\n  for i = 1, 64 do b[i] = s.b[i] end\n  local p = b[m.from]\n  local quiet = b[m.to] == 0 and kind(p) ~= PAWN\n  b[m.from] = 0\n  if m.ep then b[m.ep] = 0 end\n  if m.rook then b[m.rook[2]], b[m.rook[1]] = b[m.rook[1]], 0 end\n  local r = rc(m.to)\n  if kind(p) == PAWN and (r == 1 or r == 8) then p = p + 4 end          -- (a pawn on the far row: a queen)\n  b[m.to] = p\n  local cr = s.cr\n  if LOSES[m.from] then cr = cr:gsub(LOSES[m.from], \"\") end\n  if LOSES[m.to] then cr = cr:gsub(LOSES[m.to], \"\") end\n  return { b = b, turn = 3 - s.turn, cr = cr, ep = m.two or 0, half = quiet and s.half + 1 or 0, last = { m.from, m.to } }\nend\n\nfunction C.moves(s)\n  local out, me = {}, s.turn\n  for _, m in ipairs(reach(s)) do\n    local t = C.play(s, m)\n    local k = king(t.b, me)\n    if k and not attacked(t.b, k, 3 - me) then out[#out + 1] = m end\n  end\n  return out\nend\n\nfunction C.over(s, moves)\n  moves = moves or C.moves(s)\n  if #moves == 0 then\n    if C.check(s, s.turn) then return { winner = 3 - s.turn, why = \"checkmate\" } end\n    return { winner = 0, why = \"stalemate (no move left, and not in check)\" }\n  end\n  if s.half >= 100 then return { winner = 0, why = \"fifty moves with nothing taken and no pawn moved\" } end\n  local small, big = 0, 0                                  -- (kings alone, or one knight or bishop between them: nobody can win)\n  for i = 1, 64 do\n    local p = s.b[i]\n    if p ~= 0 then\n      local t = kind(p)\n      if t == KNIGHT or t == BISHOP then small = small + 1 elseif t ~= KING then big = big + 1 end\n    end\n  end\n  if big == 0 and small <= 1 then return { winner = 0, why = \"not enough pieces left to win\" } end\nend\n\n-- How good the board is for a player: what each side has, with a little for pawns getting on, for knights and\n-- bishops near the middle, and for a king staying at home while there are queens about.\nfunction C.score(s, me)\n  local b, v, queens = s.b, 0, false\n  for i = 1, 64 do if kind(b[i] == 0 and 1 or b[i]) == QUEEN then queens = true end end\n  for i = 1, 64 do\n    local p = b[i]\n    if p ~= 0 then\n      local t, who, r, c = kind(p), owner(p), rc(i)\n      local on = who == 1 and (8 - r) or (r - 1)           -- (rows from its own back row)\n      local mid = 3 - math.floor(math.max(math.abs(r - 4.5), math.abs(c - 4.5)))\n      local w = VALUE[t]\n      if t == PAWN then w = w + on * 4 + mid * 3\n      elseif t == KNIGHT or t == BISHOP then w = w + mid * 6 + (on > 0 and 8 or 0)\n      elseif t == KING and queens then w = w - on * 12 end\n      v = v + (who == me and w or -w)\n    end\n  end\n  return v\nend\n\nfunction C.alert(s) if C.check(s, s.turn) then return \"Check!\" end end   -- (said on the bar: only moves that end the check are lit)\nfunction C.piece(s, i)\n  local p = s.b[i]\n  if p == 0 then return nil end\n  return GLYPH[kind(p)], owner(p)\nend\nfunction C.dark(i) local r, c = rc(i) return (r + c) % 2 == 1 end\n\n-- ---- how strong the tablet plays. The first two are its own play, here on the tablet (own: how far it looks ahead).\n-- The rest ask Stockfish, a chess program on our server, for the move (skill: its own scale, 0 to 20): that needs the\n-- internet, and when there is none, or the server is busy, the tablet simply plays its own move instead.\nC.levels = { { name = \"Gentle\", own = 1 }, { name = \"Steady\", own = 2 }, { name = \"Club\", skill = 2 },\n             { name = \"Strong\", skill = 9 }, { name = \"Master\", skill = 20 } }\nlocal ENGINE = \"https://stockfish.eur.im/move\"         -- (a free service of ours: see that address for what it is)\nlocal FEN = { \"P\", \"N\", \"B\", \"R\", \"Q\", \"K\", \"p\", \"n\", \"b\", \"r\", \"q\", \"k\" }\n-- The position as chess programs write it (FEN). The move number is not kept, and nothing here needs it: 1.\nfunction C.fen(s)\n  local rows = {}\n  for r = 1, 8 do\n    local row, gap = \"\", 0\n    for c = 1, 8 do\n      local p = s.b[(r - 1) * 8 + c]\n      if p == 0 then gap = gap + 1\n      else row = row .. (gap > 0 and gap or \"\") .. FEN[p]; gap = 0 end\n    end\n    rows[r] = row .. (gap > 0 and gap or \"\")\n  end\n  local ep = \"-\"\n  if (s.ep or 0) ~= 0 then local r, c = rc(s.ep) ep = string.char(96 + c) .. (9 - r) end\n  return table.concat(rows, \"/\") .. \" \" .. (s.turn == 1 and \"w\" or \"b\") .. \" \" .. (s.cr ~= \"\" and s.cr or \"-\") .. \" \" .. ep .. \" \" .. (s.half or 0) .. \" 1\"\nend\nfunction C.remote(s, level)                              -- where to ask for a move at this level (nil: play its own)\n  if not (level and level.skill) then return nil end\n  return ENGINE .. \"?skill=\" .. level.skill .. \"&fen=\" .. C.fen(s):gsub(\"[^%w/-]\", function(ch) return string.format(\"%%%02X\", ch:byte()) end)\nend\n-- What came back, as one of this position's moves. nil, \"other\": an answer about some other position (a game since\n-- taken back or started again): to be ignored. nil alone: no use (no connection, busy, or not a move here).\nfunction C.answer(s, text)\n  text = tostring(text or \"\")\n  local fen, mv = text:match('\"fen\"%s*:%s*\"([^\"]*)\"'), text:match('\"move\"%s*:%s*\"(%l%d%l%d)')\n  if fen and fen ~= C.fen(s) then return nil, \"other\" end\n  if not mv then return nil end\n  local function idx(file, rank) return (8 - tonumber(rank)) * 8 + (file:byte() - 96) end\n  local from, to = idx(mv:sub(1, 1), mv:sub(2, 2)), idx(mv:sub(3, 3), mv:sub(4, 4))\n  for _, m in ipairs(C.moves(s)) do if m.from == from and m.to == to then return m end end\nend\n\nlocal function sq(i) local r, c = rc(i) return string.char(96 + c) .. (9 - r) end     -- (e4: as chess is written)\n-- A move, for the list of moves: Ng1-f3, e4xd5, O-O.\nfunction C.note(s, m)\n  if m.rook then return m.to > m.from and \"O-O\" or \"O-O-O\" end\n  return LETTER[kind(s.b[m.from])] .. sq(m.from) .. (m.cap and \"x\" or \"-\") .. sq(m.to)\nend\n-- A move, in words to say aloud.\nfunction C.say(s, m, after)\n  local who, p = C.players[s.turn], s.b[m.from]\n  local text\n  if m.rook then text = who .. \" castles\"\n  elseif m.cap then text = who .. \": \" .. NAMES[kind(p)] .. \" takes \" .. NAMES[m.ep and PAWN or kind(s.b[m.to])]\n  else text = who .. \": \" .. NAMES[kind(p)] .. \" to \" .. sq(m.to) end\n  if kind(p) == PAWN and kind(after.b[m.to]) == QUEEN then text = text .. \", and becomes a queen\" end\n  if C.check(after, after.turn) then text = text .. \". Check\" end\n  return text\nend\nreturn C\n", "battleships": "-- Battleships, as a game file: five ships are hidden on the board (one of four squares, two of three, two of two),\n-- and each move fires at a square: a hit or a miss. One player counts the shots it takes to sink them all; two take\n-- turns at the same sea, a hit earns another go, and whoever has more hits wins. A move is { to = the square }.\nlocal B = { id = \"battleships\", name = \"Battleships\", players = { \"First player\", \"Second player\" }, alone = true, hidden = true,\n            words = { to = \"a square to fire at\" },\n            look = { dark = \"#1E40AF\", light = \"#1E40AF\", to = \"#2450C8\", marks = { \"#F8FAFC\", \"#F8FAFC\" } } }\nlocal FLEET = { 4, 3, 3, 2, 2 }\nB.fleet = FLEET\nlocal MISS, HIT, SUNK = \"#475569\", \"#DC2626\", \"#7F1D1D\"\n\nfunction B.start(opt)\n  local b, shot, down = {}, {}, {}\n  for i = 1, 64 do b[i], shot[i] = 0, 0 end\n  for k, len in ipairs(FLEET) do\n    down[k] = 0\n    while true do                                          -- anywhere it fits, across or down, on clear water\n      local across = math.random(2) == 1\n      local r, c = math.random(across and 8 or 9 - len), math.random(across and 9 - len or 8)\n      local where, clear = {}, true\n      for n = 0, len - 1 do\n        local i = (r - 1 + (across and 0 or n)) * 8 + c + (across and n or 0)\n        where[#where + 1] = i\n        if b[i] ~= 0 then clear = false end\n      end\n      if clear then for _, i in ipairs(where) do b[i] = k end break end\n    end\n  end\n  -- b: which ship is on each square (0: water). shot: 1 where fired at. down: 1 for each ship sunk.\n  return { b = b, shot = shot, down = down, turn = 1, shots = 0, score = { 0, 0 }, two = opt and opt.two or false }\nend\nlocal function afloat(s)                                 -- squares of ship not yet hit\n  local n = 0\n  for i = 1, 64 do if s.b[i] ~= 0 and s.shot[i] == 0 then n = n + 1 end end\n  return n\nend\nfunction B.moves(s)\n  local out = {}\n  if afloat(s) == 0 then return out end\n  for i = 1, 64 do if s.shot[i] == 0 then out[#out + 1] = { to = i } end end\n  return out\nend\nfunction B.play(s, m)\n  local t = { b = s.b, shot = {}, down = {}, turn = s.turn, shots = s.shots + 1, score = { s.score[1], s.score[2] }, two = s.two, last = { m.to } }\n  for i = 1, 64 do t.shot[i] = s.shot[i] end\n  for k = 1, #FLEET do t.down[k] = s.down[k] end\n  t.shot[m.to] = 1\n  local k = s.b[m.to]\n  if k == 0 then\n    if t.two then t.turn = 3 - t.turn end\n    return t\n  end\n  t.hit = true\n  t.score[t.turn] = t.score[t.turn] + 1\n  local left = 0\n  for i = 1, 64 do if t.b[i] == k and t.shot[i] == 0 then left = left + 1 end end\n  if left == 0 then t.down[k], t.sunk = 1, FLEET[k] end\n  return t\nend\nfunction B.over(s)\n  if afloat(s) > 0 then return nil end\n  if not s.two then return { winner = 1, text = \"Every ship sunk, in \" .. s.shots .. \" shots.\" } end\n  local a, b = s.score[1], s.score[2]\n  if a == b then return { winner = 0, why = a .. \" hits each\" } end\n  return { winner = a > b and 1 or 2, why = math.max(a, b) .. \" hits to \" .. math.min(a, b) }\nend\nfunction B.piece(s, i)\n  if s.shot[i] == 0 then return nil end\n  return s.b[i] == 0 and \"•\" or \"X\", 1                     -- (a mark as well as a colour: not everyone tells red from grey)\nend\nfunction B.tile(s, i)\n  if s.shot[i] == 0 then return nil end\n  if s.b[i] == 0 then return MISS end\n  return s.down[s.b[i]] == 1 and SUNK or HIT\nend\nfunction B.dark() return true end\nfunction B.say(s, m, after)\n  if not after.hit then return \"Miss\" end\n  return after.sunk and (\"Hit, and a ship of \" .. after.sunk .. \" is sunk!\") or \"Hit!\"\nend\nreturn B\n", "solitaire": "-- Solitaire (the peg game), as a game file: thirty-two pegs on a cross-shaped board with the middle hole empty. A peg\n-- jumps over the one next to it (across or down) into an empty hole, and the one jumped over is taken off. The aim is\n-- to leave one peg; best of all, in the middle. For one player. A move is { from, to, over = the peg jumped }.\nlocal S = { id = \"solitaire\", name = \"Solitaire\", players = { \"You\", \"You\" }, alone = true, solo = true, scale = 0.75,\n            words = { piece = \"a peg\", to = \"where it jumps to\" },\n            look = { dark = \"#44403C\", light = \"#44403C\", last = \"#44403C\", marks = { \"#99F6E4\", \"#99F6E4\" } } }\nlocal N, OFF = 7, \"#1C1917\"                                -- (the corners of the square are not part of the board: painted out)\nlocal function rc(i) return math.floor((i - 1) / N) + 1, (i - 1) % N + 1 end\nlocal function at(r, c) return (r >= 1 and r <= N and c >= 1 and c <= N) and ((r - 1) * N + c) or nil end\n\nfunction S.size() return N, N end\nfunction S.start()\n  local b = {}\n  for i = 1, N * N do\n    local r, c = rc(i)\n    b[i] = ((r >= 3 and r <= 5) or (c >= 3 and c <= 5)) and 1 or -1      -- -1 no hole, 0 an empty hole, 1 a peg\n  end\n  b[25] = 0\n  return { b = b, turn = 1 }\nend\nfunction S.moves(s)\n  local b, out = s.b, {}\n  for i = 1, N * N do\n    if b[i] == 1 then\n      local r, c = rc(i)\n      for _, d in ipairs({ { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } }) do\n        local over, to = at(r + d[1], c + d[2]), at(r + 2 * d[1], c + 2 * d[2])\n        if to and b[over] == 1 and b[to] == 0 then out[#out + 1] = { from = i, to = to, over = over } end\n      end\n    end\n  end\n  return out\nend\nfunction S.left(s)\n  local n = 0\n  for i = 1, N * N do if s.b[i] == 1 then n = n + 1 end end\n  return n\nend\nfunction S.play(s, m)\n  local b = {}\n  for i = 1, N * N do b[i] = s.b[i] end\n  b[m.from], b[m.over], b[m.to] = 0, 0, 1\n  return { b = b, turn = 1 }\nend\nfunction S.over(s, moves)\n  moves = moves or S.moves(s)\n  if #moves > 0 then return nil end\n  local n = S.left(s)\n  if n > 1 then return { winner = 1, text = \"No more jumps: \" .. n .. \" pegs left.\" } end\n  return { winner = 1, text = s.b[25] == 1 and \"Solved, with the last peg in the middle!\" or \"Solved: one peg left.\" }\nend\nfunction S.piece(s, i)\n  if s.b[i] == 1 then return \"●\", 1 end\nend\nfunction S.tile(s, i)\n  if s.b[i] == -1 then return OFF end\nend\nfunction S.dark() return true end\nfunction S.say(s, m, after) return S.left(after) .. \" left\" end\nreturn S\n", "slide": "-- The sliding puzzle, as a game file: numbered tiles in a square with one gap; a tile next to the gap slides into it,\n-- and the aim is to put them in order, the gap last. Three by three (eight tiles), four by four (the \"fifteen puzzle\")\n-- or five by five. For one player. A move is { to = the tile to slide }. It is mixed up by sliding, so it can always\n-- be done.\nlocal L = { id = \"slide\", name = \"Sliding Puzzle\", players = { \"You\", \"You\" }, alone = true, solo = true, sizes = { 3, 4, 5 }, scale = 0.45,\n            words = { to = \"a tile to slide\" },\n            look = { dark = \"#D6D3D1\", light = \"#D6D3D1\", to = \"#5EEAD4\", last = \"#D6D3D1\", marks = { \"#1C1917\", \"#1C1917\" } } }\nlocal GAP = \"#1C1917\"\n\nlocal function gap(s) for i = 1, #s.b do if s.b[i] == 0 then return i end end end\nlocal function beside(n, g)                              -- the tiles that touch the gap\n  local out, r, c = {}, math.floor((g - 1) / n) + 1, (g - 1) % n + 1\n  if r > 1 then out[#out + 1] = g - n end\n  if c > 1 then out[#out + 1] = g - 1 end\n  if c < n then out[#out + 1] = g + 1 end\n  if r < n then out[#out + 1] = g + n end\n  return out\nend\nlocal function solved(s)\n  for i = 1, #s.b - 1 do if s.b[i] ~= i then return false end end\n  return true\nend\nfunction L.size(s) return s.n, s.n end\nfunction L.start(opt)\n  local n = (opt and opt.size) or 4\n  local s = { b = {}, n = n, turn = 1, count = 0 }\n  for i = 1, n * n do s.b[i] = i % (n * n) end\n  local g, came = n * n, 0\n  for k = 1, 40 * n * n do                                 -- mixed by sliding at random, never straight back\n    local near, pick = beside(n, g), nil\n    repeat pick = near[math.random(#near)] until pick ~= came\n    s.b[g], s.b[pick], came, g = s.b[pick], 0, g, pick\n  end\n  if solved(s) then local t = beside(n, g)[1]; s.b[g], s.b[t] = s.b[t], 0 end\n  return s\nend\nfunction L.moves(s)\n  local out = {}\n  if solved(s) then return out end\n  for _, i in ipairs(beside(s.n, gap(s))) do out[#out + 1] = { to = i } end\n  return out\nend\nfunction L.play(s, m)\n  local t = { b = {}, n = s.n, turn = 1, count = s.count + 1 }\n  for i = 1, #s.b do t.b[i] = s.b[i] end\n  local g = gap(s)\n  t.b[g], t.b[m.to] = s.b[m.to], 0\n  return t\nend\nfunction L.over(s)\n  if solved(s) then return { winner = 1, text = \"Solved, in \" .. s.count .. (s.count == 1 and \" move.\" or \" moves.\") } end\nend\nfunction L.piece(s, i)\n  if s.b[i] ~= 0 then return string.format(\"%d\", s.b[i]), 1 end\nend\nfunction L.tile(s, i)\n  if s.b[i] == 0 then return GAP end\nend\nfunction L.dark() return true end\nfunction L.say(s, m) return string.format(\"%d\", s.b[m.to]) end\nreturn L\n"}]==])
+assert(load([==[-- The games' host: a board that names a game ("game": "four") is played on by that game's rules file (games/four.lua:
+-- start, moves, play, over, and how to draw and say things: it knows nothing of screens or of pressing). The host is
+-- the go-between. It turns the game as it stands into the board's tiles, a square each, and Buttons does what it does
+-- for any board: lays them out, steps the highlight through the ones that can be chosen, takes a press, a touch, a
+-- sound or the head pointer. A square chosen comes back here as the step game:N; the tiles beneath as game:new,
+-- game:oops, game:mode and game:size. The host keeps whose turn it is, plays the other side when asked to, takes a
+-- move back, and keeps each game for next time. Rules files come with the app, from the repo: never from fetched tiles.
+--
+-- A move is { to = square } or { from = square, to = square } (the piece is chosen first, then where it goes).
+Host = { mods = {} }
+local COL0 = { light = "#D6D3D1", dark = "#57534E", chosen = "#22C55E", can = "#0F766E", to = "#14B8A6", last = "#78716C",
+               marks = { "#FAFAF9", "#1C1917" } }
+local function has(list, i) for _, v in ipairs(list or {}) do if v == i then return true end end return false end
+local function keepg(k, v) Keep("game_" .. k, v) end
+local function keptg(k, d) return Kept("game_" .. k, d) end
+
+function Host.Load(id)                                   -- a game's rules, made ready once
+  if Host.mods[id] == nil then
+    local src = GAMESRC and GAMESRC[id]
+    local fn = src and load(src, "=" .. tostring(id), "t")
+    local ok, g = false, nil
+    if fn then ok, g = pcall(fn) end
+    Host.mods[id] = (ok and type(g) == "table") and g or false
+  end
+  return Host.mods[id] or nil
+end
+function Host.busy() return Host.think ~= nil or Host.wait ~= nil end
+function Host.on() return Shown == "main" and Current ~= nil and Host.G ~= nil and Current.game == Host.G.id end
+
+-- ---- whose turn, and what they may do
+local function choices()
+  Host.from, Host.cands = nil, {}
+  local two = Host.moves[1] and Host.moves[1].from
+  Host.phase = two and "piece" or "to"
+  local seen = {}
+  for _, m in ipairs(Host.moves) do
+    local i = two and m.from or m.to
+    if not seen[i] then seen[i] = true; Host.cands[#Host.cands + 1] = i end
+  end
+  table.sort(Host.cands)
+end
+function Host.Turn()
+  local G, s = Host.G, Host.s
+  keepg("state_" .. G.id, json.encode({ s = s, hist = Host.hist }))
+  Host.moves = G.moves(s)
+  Host.won, Host.overText = nil, nil
+  local over = G.over(s, Host.moves)
+  if over then
+    Host.phase, Host.mine, Host.from, Host.cands = "over", false, nil, {}
+    Host.won = over.line
+    Host.overText = over.text or ((over.winner or 0) == 0 and ("A draw: " .. over.why .. ".") or (G.players[over.winner] .. " wins: " .. over.why .. "."))
+    Say(Host.overText)
+    return
+  end
+  Host.mine = G.alone or not (Host.mode == "tablet" and s.turn == 2)   -- (the tablet plays the second side)
+  choices()
+  if not Host.mine then
+    Host.think = 700                                       -- (a moment, so the last move can be seen first)
+    Clock(Ticking)
+  end
+end
+function Host.Play(m)
+  local G, before = Host.G, Host.s
+  Host.past[#Host.past + 1] = { s = before, n = #Host.hist }
+  Host.s = G.play(before, m)
+  if G.note then Host.hist[#Host.hist + 1] = G.note(before, m, Host.s) end
+  if G.say then Say(G.say(before, m, Host.s) or "") end
+  Host.Turn()
+end
+function Host.New()
+  local G = Host.G
+  if #(Host.hist or {}) > 0 then keepg("last_" .. G.id, table.concat(Host.hist, " ")) end
+  Host.s = G.start({ size = tonumber(keptg("size_" .. G.id, "")), two = Host.mode == "friend" })
+  Host.hist, Host.past, Host.think, Host.wait, Host.fell = {}, {}, nil, nil, nil
+  Host.Turn()
+end
+function Host.Use(G)                                     -- this game: where it was left, or a new one
+  Host.G, Host.mode = G, keptg("mode", "tablet")
+  Host.hist, Host.past, Host.think, Host.wait, Host.fell = {}, {}, nil, nil, nil
+  local saved = json.decode(keptg("state_" .. G.id, "")) or {}
+  local s = saved.s
+  local fits = type(s) == "table" and type(s.b) == "table"
+  if fits then local c, r = 8, 8 if G.size then c, r = G.size(s) end fits = #s.b == c * r end
+  if fits then
+    Host.s, Host.hist = s, type(saved.hist) == "table" and saved.hist or {}
+    Host.Turn()
+  else
+    Host.New()
+  end
+end
+
+-- ---- choosing: a piece, then where it goes (or, in a game with no pieces to pick up, just where)
+local function pick(i)
+  Host.from, Host.phase, Host.cands = i, "to", {}
+  local seen = {}
+  for _, m in ipairs(Host.moves) do
+    if m.from == i and not seen[m.to] then seen[m.to] = true; Host.cands[#Host.cands + 1] = m.to end
+  end
+  table.sort(Host.cands)
+end
+local function go(to)                                    -- to there (of several ways, the one that takes most)
+  local best
+  for _, m in ipairs(Host.moves) do
+    if m.from == Host.from and m.to == to and (not best or #(m.takes or {}) > #(best.takes or {})) then best = m end
+  end
+  if best then Host.Play(best) end
+end
+function Host.Touch(i)
+  local G = Host.G
+  if Host.phase == "over" or not Host.mine then return end
+  if G.aim then i = G.aim(Host.s, i) or i end
+  if Host.phase == "piece" then
+    if has(Host.cands, i) then
+      pick(i)
+      if #Host.cands == 1 and SCAN and not DIRECT then go(Host.cands[1]) end   -- (one press, one place to go: no need to ask)
+    end
+  elseif Host.from and i == Host.from then choices()                          -- (put back)
+  elseif has(Host.cands, i) then go(i)
+  elseif Host.from then
+    for _, m in ipairs(Host.moves) do if m.from == i then return pick(i) end end
+  end
+end
+
+-- Oops: the last move taken back. Against the tablet that is the player's own last move and the tablet's answer to it.
+function Host.Oops()
+  local G = Host.G
+  if G.hidden or #Host.past == 0 then return end
+  local was
+  repeat was = table.remove(Host.past)
+  until #Host.past == 0 or G.alone or Host.mode ~= "tablet" or was.s.turn ~= 2
+  while #Host.hist > was.n do table.remove(Host.hist) end
+  Host.s, Host.think, Host.wait = was.s, nil, nil
+  Host.Turn()
+end
+
+-- ---- how strong, how big
+function Host.Lv()
+  local G = Host.G
+  if not G.levels then return nil end
+  return G.levels[tonumber(keptg("level_" .. G.id, "")) or 2] or G.levels[2] or G.levels[1]
+end
+local function sized()
+  local G = Host.G
+  return tonumber(keptg("size_" .. G.id, "")) or G.sizes[2] or G.sizes[1]
+end
+function Host.Size()
+  local G = Host.G
+  if G.levels then
+    local at = 1
+    for k, v in ipairs(G.levels) do if v == Host.Lv() then at = k end end
+    keepg("level_" .. G.id, tostring(at % #G.levels + 1))
+    Host.fell = nil
+    Say(Host.Lv().name)
+  elseif G.sizes then
+    local n, at = sized(), 1
+    for k, v in ipairs(G.sizes) do if v == n then at = k end end
+    keepg("size_" .. G.id, tostring(G.sizes[at % #G.sizes + 1]))
+    Host.New()
+  end
+end
+
+-- ---- a step from a tile: game:N (a square), game:new, game:oops, game:mode, game:size
+function Host.Do(what)
+  if not Host.G then return 0 end
+  local G = Host.G
+  if what == "new" then Host.New(); Say("New game of " .. G.name .. ".")
+  elseif what == "oops" then Host.Oops()
+  elseif what == "size" then Host.Size()
+  elseif what == "mode" then
+    Host.mode = Host.mode == "tablet" and "friend" or "tablet"
+    keepg("mode", Host.mode)
+    if G.alone then Host.New() else Host.think, Host.wait = nil, nil; Host.Turn() end
+  elseif tonumber(what) then Host.Touch(tonumber(what)) end
+  Host.Refresh()
+  return 300
+end
+function Host.Refresh()                                  -- the board, as the game now stands
+  if not Host.on() then return end
+  Show(Current)
+  if State == "rest" then Status(Resting()) end
+end
+
+-- ---- what the status line says when nothing is lit
+function Host.Says()
+  local G, s = Host.G, Host.s
+  if Host.phase == "over" then return Host.overText end
+  if not Host.mine then return G.players[s.turn] .. " (the tablet) is thinking..." end
+  if Host.from then return "Now where it goes (or the piece again, to put it back)" end
+  local what = Host.phase == "piece" and (G.words and G.words.piece or "a piece") or (G.words and G.words.to or "where it goes")
+  local warn = G.alert and G.alert(s)
+  local you = (Host.mode == "tablet" and not G.alone) and " (you)" or ""
+  local who = (G.alone and not s.two) and "" or (G.players[s.turn] .. you .. ": ")
+  local text = (warn and (warn .. " ") or "") .. who .. "choose " .. what
+  return text:sub(1, 1):upper() .. text:sub(2)
+end
+
+-- ---- the board's tiles, from the game as it stands: called by Show for a board with a game
+function Host.Open(dev)
+  local G = Host.Load(dev.game)
+  if not G then return end
+  if Host.G ~= G or not Host.s then Host.Use(G) end
+  local s, C = Host.s, {}
+  for k, v in pairs(COL0) do C[k] = (G.look and G.look[k]) or v end
+  local cols, rows = 8, 8
+  if G.size then cols, rows = G.size(s) end
+  local gap = math.max(cols, rows) >= 6 and 2 or 4
+  local cell = math.floor((348 + gap) / math.max(cols, rows)) - gap
+  local size = math.floor(cell * (G.scale or 0.6))
+  local cands = {}
+  if Host.mine then for _, i in ipairs(Host.cands) do cands[i] = true end end
+  local touchAll = G.aim and Host.mine and DIRECT and not SCAN       -- (an ordinary touch: anywhere in a column will do)
+  local tiles = {}
+  for i = 1, cols * rows do
+    local mark, whose = G.piece(s, i)
+    local own = G.tile and G.tile(s, i)
+    local bg = own or (G.dark(i) and C.dark or C.light)
+    if s.last and has(s.last, i) and not own then bg = C.last end
+    if cands[i] and not own then bg = Host.phase == "piece" and C.can or C.to end
+    if Host.from == i then bg = C.chosen end
+    local won = Host.won and has(Host.won, i)
+    if won and not own then bg = C.chosen end
+    if won and own and not mark then mark = "★" end        -- (a counter that is its square's colour: marked, in the line that won)
+    local can = cands[i] or Host.from == i or touchAll
+    local t = Tile(mark or " ", can and ("game:" .. i) or "", nil, nil, { bg = bg, fg = (won and own) and "#111827" or C.marks[whose or 1], size = size }, false, false, true)
+    local r, c = math.floor((i - 1) / cols) + 1, (i - 1) % cols + 1
+    t.say = (G.sweep == "columns") and ("column " .. c) or ("row " .. r .. ", " .. c)
+    tiles[i] = t
+  end
+  local level = Host.Lv()
+  local under = { Tile("New game", "game:new") }
+  if not G.hidden then under[#under + 1] = Tile("Oops", "game:oops") end
+  if not G.solo then
+    under[#under + 1] = Tile(G.alone and (Host.mode == "tablet" and "Players: one" or "Players: two")
+                             or (Host.mode == "tablet" and "Against: the tablet" or "Against: a friend"), "game:mode")
+  end
+  if level then under[#under + 1] = Tile(level.name .. ((Host.fell and level.skill) and ": offline" or ""), "game:size")
+  elseif G.sizes then under[#under + 1] = Tile(sized() .. " by " .. sized(), "game:size") end
+  for _, t in ipairs(under) do tiles[#tiles + 1] = t end
+  dev.tiles, dev.grid, dev.round, dev.sweep = tiles, { cols, rows }, G.round == true, G.sweep
+  dev.style.lit = G.look and G.look.lit or nil
+end
+
+-- ---- the tablet's own play: any game that can say how good a board is (score) can be played against
+local function search(s, depth, a, b, me)
+  local G = Host.G
+  local moves = G.moves(s)
+  local over = G.over(s, moves)
+  if over then
+    if (over.winner or 0) == 0 then return 0 end
+    return over.winner == me and 100000 + depth or -100000 - depth   -- (sooner wins and later losses are better)
+  end
+  if depth == 0 then return G.score(s, me) end
+  if s.turn == me then
+    local best = -1e9
+    for _, m in ipairs(moves) do
+      best = math.max(best, search(G.play(s, m), depth - 1, a, b, me))
+      a = math.max(a, best)
+      if a >= b then break end
+    end
+    return best
+  end
+  local best = 1e9
+  for _, m in ipairs(moves) do
+    best = math.min(best, search(G.play(s, m), depth - 1, a, b, me))
+    b = math.min(b, best)
+    if a >= b then break end
+  end
+  return best
+end
+function Host.Best(s, level)
+  local G = Host.G
+  local moves, best, choice = G.moves(s), -1e9, {}
+  for _, m in ipairs(moves) do
+    local v = (level or 2) <= 0 and 0 or search(G.play(s, m), (level or 2) - 1, -1e9, 1e9, s.turn)
+    if v > best then best, choice = v, { m } elseif v == best then choice[#choice + 1] = m end
+  end
+  return choice[math.random(#choice)]
+end
+local function moved(m)                                  -- the tablet's move is made: shown, and the highlight starts afresh
+  if m then Host.Play(m) end
+  if Host.on() then
+    Show(Current)
+    if State == "rest" then Status(Resting()) else Rest() end
+  end
+end
+-- Ten times a second while the tablet is thinking, or waiting for a stronger player's answer.
+function Host.Tick()
+  local G = Host.G
+  if Host.think then
+    Host.think = Host.think - 100
+    if Host.think > 0 then return end
+    Host.think = nil
+    local lv = Host.Lv()
+    local url = lv and G.remote and G.remote(Host.s, lv)
+    if url then                                            -- a stronger player than the tablet: asked, and waited for
+      Host.wait = 80                                       -- up to eight seconds
+      Vml("Fetch", url, "", "GameRemote")
+    else
+      moved(Host.Best(Host.s, (lv and lv.own) or G.level or 2))
+    end
+    Clock(Ticking)
+  elseif Host.wait then
+    Host.wait = Host.wait - 1
+    if Host.wait <= 0 then Host.Remote("", "no answer in time") end
+  end
+end
+-- The stronger player's answer has come (or has not): its move, or failing that the tablet's own.
+function Host.Remote(answer, problem)
+  if not Host.wait then return end
+  local G, m, why = Host.G, nil, nil
+  if (problem or "") == "" then m, why = G.answer(Host.s, answer) end
+  if why == "other" then return end                      -- (about a position since left)
+  Host.wait = nil
+  Host.fell = not m
+  moved(m or Host.Best(Host.s, G.level or 2))
+  Clock(Ticking)
+end
+]==], "=host", "t"))()
+-- DEVICES:END
+json = require("dkjson")                               -- for reading what Find the TV found
+PLACES = 17                                            -- on the screen now: t1 (the device, along the top) and t2 to t17,
+STD, MOST = 17, 69                                     -- which is what a board has (STD) unless it has a grid of its own
+                                                       -- (then as many as its grid and what is under it: at most MOST)
+
+-- A setting as kept on this phone; where none has been kept, a pack's own opening value for it (PACK.start: how that
+-- pack begins, which Settings can still change); and otherwise the value Buttons itself begins with.
+function Kept(key, otherwise)
+  local v = Vml("GetSetting", key)
+  if v == nil or v == "" then
+    local opens = PACK and PACK.start and PACK.start[key]
+    if opens ~= nil then return tostring(opens) end
+    return otherwise
+  end
+  return v
+end
+function Keep(key, value) Vml("SetSetting", key, tostring(value)) end
+
+-- ---- the devices as this phone has them: as they came, as fetched since, or as changed here
+TILES_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/boards/all.json"
+DRIVERS_URL = "https://raw.githubusercontent.com/wallisoft/buttons/main/drivers/all.json"
+if PACK and PACK.tiles then TILES_URL = PACK.tiles end   -- (a pack fetches its own boards; the drivers are everyone's)
+
+-- The drivers: how each kind of device is talked to, in Lua (drivers/*.lua in the repo). They come with the app
+-- and, like the boards, newer ones are fetched (Get the latest tiles), so a new kind of device needs no new app.
+-- Only ever from the repo: a board can't bring one. Fetched ones are for the app they were fetched by: after an
+-- update the app's own are the newer.
+DRIVERS = {}
+function LoadDrivers()
+  local function take(src)
+    if type(src) ~= "table" or type(src.lan) ~= "string" then return false end
+    local got = {}
+    local ok = pcall(function()
+      load(src.lan, "lan")()
+      for name, text in pairs(src) do
+        if name ~= "lan" then
+          local driver = load(text, name)()
+          if type(driver) == "table" then got[name] = driver end
+        end
+      end
+    end)
+    if ok then DRIVERS = got end
+    return ok
+  end
+  local fetched = Kept("drivers_for", "") == VERSION and json.decode(Kept("drivers", "")) or nil
+  if not (fetched and take(fetched)) then take(DRIVERSRC) end
+end
+
+-- Ask a Tapo plug or bulb (what: on, off, toggle, state, bright:60, up, down, colour:240:100, white:2700), or find
+-- them (what: find). handler is a script, run with the answer and, if there is none, why not. By the driver; or,
+-- in an app from before drivers, the way that app has built in.
+function Tapo(what, host, handler)
+  local driver = DRIVERS.tapo
+  if not (driver and Lan and Lan.works()) then return Vml("TapoPlug", what, host, TAPO_USER, TAPO_PASS, handler) end
+  local account = { user = TAPO_USER, pass = TAPO_PASS }
+  local function back(answer, problem) if handler ~= "" then Vml("RunScript", handler, answer or "", problem or "") end end
+  if what == "find" then
+    driver.find(account, function(list, problem) back((#list > 0 or problem == "") and json.encode(list) or "", problem) end)
+  else
+    driver.ask(host, what, account, back)
+  end
+end
+
+-- Whether another press straight after should give one more: a volume or channel key on its own.
+function More(ask)
+  return (not ask:find(";") and (ask:match("^tv:volume_") or ask:match("^tv:channel_"))) and true or false
+end
+
+-- A device in the shape the rest of Buttons uses: sixteen places, each a tile or empty. (A copy: what it was
+-- made from, the packaged one included, is left alone.) Volume and channel tiles take another press for more.
+-- A tile: what it says, the steps it does, and (any of them) its own script, label and style. What it is asked
+-- for when chosen is its steps and then its script.
+-- always: a touch on it does it, whichever ways of pressing are on. twice: a touch has to be followed by another.
+function Tile(name, does, script, label, style, always, twice, still)
+  script = type(script) == "string" and script ~= "" and script or nil
+  -- (still: it does nothing, and is not greyed for it: a square of a board)
+  return { still = still == true or nil, name = name, does = does, script = script, label = type(label) == "string" and label ~= "" and label or nil,
+           style = type(style) == "table" and next(style) and style or nil, always = always == true, twice = twice == true,
+           ask = script and (does ~= "" and (does .. "; run:@") or "run:@") or does, again = not script and More(does) }
+end
+
+function Tidy(dev)
+  local out = { id = dev.id, name = dev.name or dev.id, tiles = {},
+                style = type(dev.style) == "table" and dev.style or {}, scripts = type(dev.scripts) == "table" and dev.scripts or {} }
+  local bar = type(dev.bar) == "table" and dev.bar or nil  -- the bar is a tile too: as the board says, or the way Home
+  out.bar = bar and { name = bar.name or "Home", ask = bar["do"] or bar.ask or "", style = type(bar.style) == "table" and bar.style or nil }
+            or (dev.id == "home" and { name = out.name, ask = "" } or { name = "Home", ask = "go:home" })
+  out.big = dev.big == true                             -- a few big tiles, one under another, filling the screen
+  out.game = type(dev.game) == "string" and GAMESRC and GAMESRC[dev.game] and dev.game or nil   -- a game played on it (games/host.lua)
+  out.helper = dev.helper == true                       -- a board for setting up: a helper's touch stays on here
+  local c = type(dev.corner) == "table" and dev.corner or nil   -- the tile in the corner (the cog), if it has its own
+  if c and c.name then out.corner = Tile(c.name, c["do"] or "", c.script, c.label, c.style, c.always ~= false, c.twice ~= false) end
+  -- A grid of its own: "grid": [columns, rows], each 1 to 8. Its tiles are then that many, row by row, and up to four
+  -- more that go beneath (anything else, and it is an ordinary board of sixteen).
+  local g, n = dev.grid, STD - 1
+  if type(g) == "table" and tonumber(g[1]) and tonumber(g[2]) then
+    local c, r, have = math.floor(g[1]), math.floor(g[2]), #(dev.tiles or {})
+    if c >= 1 and c <= 8 and r >= 1 and r <= 8 and have >= c * r and have <= c * r + 4 then out.grid, n = { c, r }, have end
+  end
+  for i = 1, n do
+    local t = (dev.tiles or {})[i] or {}
+    if type(t) == "table" and t.name and t.name ~= "" then
+      out.tiles[i] = Tile(t.name, t["do"] or "", t.script, t.label, t.style, t.always, t.twice, t.still)
+    else
+      out.tiles[i] = {}
+    end
+  end
+  return out
+end
+
+-- DEVICES: the packaged ones in their order, then any fetched since; each as kept on this phone if it has been
+-- fetched or changed, otherwise as it came.
+function LoadDevices()
+  local came, order = {}, {}
+  for _, dev in ipairs(PACKAGED) do came[dev.id] = dev; order[#order + 1] = dev.id end
+  local more = json.decode(Kept("devs", ""))
+  if type(more) == "table" then
+    for _, id in ipairs(more) do
+      if type(id) == "string" and not came[id] then came[id] = false; order[#order + 1] = id end
+    end
+  end
+  DEVICES = {}
+  local fresh = Kept("boards_for", "") == VERSION
+  for _, id in ipairs(order) do
+    local kept = json.decode(Kept("dev_" .. id, ""))
+    -- A fetched copy of a board that comes with Buttons is only as new as the app that fetched it:
+    -- after an update the app's own copy is the newer one, unless the board was changed on this phone.
+    if came[id] and not fresh and Kept("mine_" .. id, "") ~= "1" then kept = nil end
+    local dev = type(kept) == "table" and kept or came[id]
+    if dev then dev.id = id; DEVICES[#DEVICES + 1] = Tidy(dev) end
+  end
+end
+
+function Device(id)
+  for _, dev in ipairs(DEVICES) do if dev.id == id then return dev end end
+  return DEVICES[1]
+end
+
+-- The tile in the corner of a board: its own, or Home's (the cog: two taps for Settings, always touchable).
+CORNER = Tile("⚙", "", "Go('settings'); Helper()", nil, nil, true, true)
+function Corner(dev) return dev.corner or Device("home").corner or CORNER end
+
+-- A helper's touch: while it is on, touching a tile does that tile, whichever ways of pressing are on. The cog
+-- switches it on; it lasts while the boards for setting up are showing, and no longer.
+function Helper(on)
+  HELPER = on ~= false
+  if State == "rest" and Shown == "main" then Status(Resting()) end
+end
+
+-- The device someone means by a word: its id or its name, in any case. Nil if there's none.
+function Named(word)
+  word = word:lower():gsub("^%s+", ""):gsub("%s+$", "")
+  for _, dev in ipairs(DEVICES) do
+    if dev.id:lower() == word or dev.name:lower() == word then return dev end
+  end
+end
+
+-- Whether a board came with Buttons (the others were made on this phone, or fetched since).
+function Packaged(id)
+  for _, dev in ipairs(PACKAGED) do if dev.id == id then return true end end
+  return false
+end
+
+-- A new, empty board with this name, made on this phone: kept, and added to the boards there are.
+function NewBoard(name)
+  local id = name:lower():gsub("[^%w]+", "-"):gsub("^%-+", ""):gsub("%-+$", "")
+  if id == "" then id = "board" end
+  local base, n = id, 1
+  while Device(id).id == id do n = n + 1; id = base .. "-" .. n end
+  local dev = Tidy({ id = id, name = name, tiles = {} })
+  DEVICES[#DEVICES + 1] = dev
+  SaveDevice(dev)
+  local more = json.decode(Kept("devs", ""))
+  if type(more) ~= "table" then more = {} end
+  more[#more + 1] = id
+  Keep("devs", json.encode(more))
+  return dev
+end
+
+-- Keep a device as it now is on this phone, and mark it as changed here (so fetching leaves it alone).
+function SaveDevice(dev)
+  local tiles = {}
+  for i = 1, #dev.tiles do
+    local t = dev.tiles[i]
+    tiles[i] = t.name and { name = t.name, ["do"] = t.does, script = t.script, label = t.label, style = t.style,
+                            always = t.always or nil, twice = t.twice or nil, still = t.still or nil } or {}
+  end
+  local c = dev.corner
+  if dev.game then tiles = {} end                        -- (a game's squares are the game's to say, each time)
+  Keep("dev_" .. dev.id, json.encode({ id = dev.id, name = dev.name, tiles = tiles, helper = dev.helper or nil, big = dev.big or nil, game = dev.game,
+       corner = c and { name = c.name, ["do"] = c.does, script = c.script, label = c.label, style = c.style, always = c.always, twice = c.twice } or nil,
+       bar = { name = dev.bar.name, ["do"] = dev.bar.ask, style = dev.bar.style },
+       style = next(dev.style) and dev.style or nil, scripts = next(dev.scripts) and dev.scripts or nil }))
+  Keep("mine_" .. dev.id, "1")
+end
+
+AGAIN_MS = 3000                                        -- how long a tile waits for another press (volume, device)
+SHOW_MS  = 1200                                        -- how long a choice stays green
+FLASH_MS = 300                                         -- and how long when a tile is touched directly
+HOLD_MS  = 600                                         -- after a press, further presses are ignored this long
+LAPS     = 2                                           -- left alone for this many laps, it rests
+
+-- The settings, as kept on this device. Read again whenever Settings closes.
+function Settings()
+  TV_KIND  = Kept("tv_kind", "")                        -- "androidtv", "roku" or "panasonic": what Find the TV found
+  TV_HOST  = Kept("tv_host", "")                        -- and where
+  START_MS = tonumber(Kept("start", "500")) or 500    -- from the first press to the first tile lighting
+  STEP_MS  = tonumber(Kept("step", "1500")) or 1500   -- how long each tile stays lit
+  SCAN     = Kept("scan", "on") ~= "off"              -- a press starts the highlight stepping through the tiles
+  TOUCH    = Kept("touch", "on") ~= "off"             -- a touch anywhere is a press
+  DIRECT   = Kept("direct", (PACK and PACK.touch) and "on" or "off") == "on"            -- touching a tile does that tile, like an ordinary remote
+  SOUND    = Kept("sound", "off") == "on"             -- a sound is a press
+  LEVEL    = Kept("sound_level", "5")                 -- how readily: 1 (only a loud one) to 10 (a quiet one will do)
+  HEAD_HOW = Kept("head_how", "dwell")                -- how the head pointer chooses: dwell (rest on a tile), blink, mouth
+  HEAD     = Kept("head", "off")                      -- the head pointer: off, or on as one of those
+  if HEAD ~= "off" then HEAD_HOW = HEAD end
+  HEAD_X   = math.max(1, math.min(10, tonumber(Kept("head_x", "3")) or 3))  -- how readily it moves side to side, 1 to 10
+  HEAD_Y   = math.max(1, math.min(10, tonumber(Kept("head_y", "4")) or 4))  -- and up and down (most people nod less far than they turn)
+  HEAD_DWELL = tonumber(Kept("head_dwell", "1100")) or 1100                 -- how long it rests on a tile to choose it; 0: resting chooses nothing
+  HEAD_REACH = math.max(0, math.min(5, tonumber(Kept("head_reach", "3")) or 3))   -- snap: how near a tile counts as on it, 0 (off) to 5
+  HEAD_PULL  = math.max(0, math.min(5, tonumber(Kept("head_pull", "3")) or 3))    -- and how hard the ring is drawn to the tile's middle, 0 to 5
+  HEAD_PRESS = HEAD ~= "off" and HEAD_DWELL == 0                            -- then a press (a touch, a sound) chooses what the head points at
+  if HEAD ~= "off" then DIRECT = true end              -- (what it points at is a tile, so tiles must answer)
+  TAPO_USER, TAPO_PASS = Kept("tapo_user", ""), Kept("tapo_pass", "")   -- the TP-Link account the smart plugs are set up on
+  PLUGS    = json.decode(Kept("plugs", ""))            -- the plugs found: { { name = "Fan", host = "192.168.1.60" }, ... }
+  if type(PLUGS) ~= "table" then PLUGS = {} end
+  VOICE    = Kept("voice", "on") ~= "off"             -- say each tile as it lights
+  KEYED    = Kept("keyed", "off") == "on"             -- a key has been a press here before: there's a switch (or a keyboard)
+end
+
+LOOKS = {                                              -- background, writing
+  plain  = { "#1F2937", "#FFFFFF" },
+  absent = { "#111827", "#4B5563" },
+  lit    = { "#FACC15", "#111827" },
+  chosen = { "#22C55E", "#111827" },
+}
+
+State, Lit, Left, Laps, Hold = "rest", 0, 0, 0, 0
+TILES, Current = {}, nil
+Ears, FromSound, Armed, Trouble = false, false, nil, ""     -- (Armed: the tile waiting for its second tap)
+HELPER, Notice, Code = false, "", ""                   -- a helper's touch; what setting up last said; the TV's code so far
+PlugStep, PlugAsk, PlugAgain, LightRest, PARTY, PlugHosts = "", "", false, {}, nil, {}   -- (the plug last asked, by name, and what of it; lights still to follow the first; a party going on)
+NowTile, NowBoard = nil, nil                           -- the tile whose steps are being done, and the board it is on
+Routine, Ticking, LastStep = nil, false, ""            -- a tile's steps being done one by one; the last one sent to the TV
+EditScript, EditLabel, EditStyle = nil, nil, nil        -- and its script, label and style
+EditSteps = {}                                         -- the steps of the tile being changed
+HeadClick = false                                      -- the next touch is the head pointer's own (asked for by a press)
+CogLeft = 0                                            -- how long such a tile stays ready for its second tap (with the head pointer on)
+Editing, EditAt, Kind = false, 0, 1                     -- changing the tiles; which place; which kind of thing it does
+Again, Pairing = false, false                -- the last thing asked for; whether it has been tried twice; a code is showing
+ORDER, At = { 1 }, 0                                   -- the order tiles light in: the bar (the way back) first, then the sixteen
+for i = 2, PLACES do ORDER[#ORDER + 1] = i end
+
+-- ---- the pages: the boards, and the three that need a keyboard (changing a tile, smart plugs) or are for reading (help)
+MAIN = { "t1", "btnCog", "btnStatus", "lblFoot" }
+for i = 2, MOST do MAIN[#MAIN + 1] = "t" .. i end
+HELP = { "lblHelp", "btnHelpBack" }
+for i = 1, 13 do HELP[#HELP + 1] = "h" .. i end
+HelpFrom = "main"
+PLUGPAGE = { "lblPlugs", "lblPHow", "lblPUser", "txtPUser", "lblPPass", "txtPPass", "btnPEye", "btnPFind", "lblPNote", "btnPBack" }
+EDIT = { "btnHelpE", "btnColour", "btnAlways", "lblEdit", "lblName", "txtName", "lblSteps", "btnAdd", "btnUndo", "btnKind", "lblValue", "txtValue", "lblEditNote", "btnSave", "btnClear", "btnReset", "btnBack" }
+Shown = "main"
+
+function Page(name)
+  for _, control in ipairs(MAIN) do Vml("SetProperty", control, "IsVisible", name == "main" and "true" or "false") end
+  for _, control in ipairs(EDIT) do Vml("SetProperty", control, "IsVisible", name == "edit" and "true" or "false") end
+  for _, control in ipairs(HELP) do Vml("SetProperty", control, "IsVisible", name == "help" and "true" or "false") end
+  for _, control in ipairs(PLUGPAGE) do Vml("SetProperty", control, "IsVisible", name == "plugs" and "true" or "false") end
+  Shown = name
+  if name == "main" then Show(Current) end             -- (which puts the blank places back to hidden)
+end
+
+function Paint(i, look)
+  local tile = TILES[i]
+  if not tile.name then return end
+  if look == "plain" and tile.ask == "" and not tile.still then look = "absent" end
+  local bg, fg = LOOKS[look][1], LOOKS[look][2]
+  local board, own = Current and Current.style or {}, tile.style or {}
+  if look == "plain" then
+    bg, fg = own.bg or board.bg or bg, own.fg or board.fg or fg            -- a tile's own, or its board's
+    local host = Switches(tile)
+    if host and ON[host] then fg = board.onfg or "#FACC15" end             -- a tile that switches something that is on
+  elseif look == "lit" then bg, fg = board.lit or bg, board.litfg or fg
+  elseif look == "chosen" then bg, fg = board.chosen or bg, board.chosenfg or fg end
+  Vml("SetProperty", "t" .. i, "Background", bg)
+  Vml("SetProperty", "t" .. i, "Foreground", fg)
+end
+
+-- The device a tile switches on and off (its one step is plug:NAME:toggle or light:NAME:toggle): its address, or nil.
+-- Such a tile's writing is yellow while the device is on: ON is what each was last known to be.
+ON = {}
+function Switches(tile)
+  local kind, which = tostring(tile.ask or ""):match("^(%a+):(.+):toggle$")
+  if (kind ~= "plug" and kind ~= "light") or which:find(";") or which:lower() == "all" then return nil end
+  local plug = PlugNamed(which)
+  return plug and plug.host or nil
+end
+
+-- These devices are now on (or off): their tiles say so. (Not while the highlight is going round: it paints as it goes.)
+function NowOn(hosts, on)
+  for _, host in ipairs(hosts or {}) do ON[host] = on end
+  if Shown ~= "main" or Editing or State ~= "rest" then return end
+  for i = 2, PLACES do
+    local host = TILES[i] and TILES[i].name and Switches(TILES[i])
+    if host then for _, h in ipairs(hosts or {}) do if h == host then Paint(i, "plain") end end end
+  end
+end
+
+-- Ask each device this board has a switch for how it is (someone may have used the wall switch, or the Tapo app).
+function AskOn()
+  local driver = DRIVERS.tapo
+  if not (driver and Lan and Lan.works()) or TAPO_USER == "" then return end
+  local asked = {}
+  for i = 2, PLACES do
+    local host = TILES[i] and TILES[i].name and Switches(TILES[i])
+    if host and not asked[host] then
+      asked[host] = true
+      driver.ask(host, "state", { user = TAPO_USER, pass = TAPO_PASS }, function(answer)
+        if answer == "on" or answer == "off" then NowOn({ host }, answer == "on") end
+      end)
+    end
+  end
+end
+
+-- What a tile says on it: its name, and for a tile that changes a setting, how the setting stands.
+function Label(tile)
+  if tile.label then                                   -- the tile says what it says, in Lua
+    local ok, text = Run("return " .. tile.label, tile)
+    if ok and text ~= nil then return tostring(text) end
+  end
+  local does = tile.does or tile.ask or ""
+  local what = does:match("^set:(.+)$")
+  if not what or does:find(";") then return tile.name end
+  local now
+  if what == "voice" then now = OnOff(VOICE)
+  elseif what == "sound" then now = OnOff(SOUND)
+  elseif what == "head" then now = OnOff(HEAD ~= "off")
+  elseif what == "scan" then now = OnOff(SCAN)
+  elseif what == "touch" then now = OnOff(TOUCH)
+  elseif what == "direct" then now = OnOff(DIRECT)
+  elseif what:match("^step:") then now = (STEP_MS / 1000) .. " seconds"
+  elseif what == "head:how" then now = HOWS[HEAD_HOW]
+  elseif what:match("^head:x:") then now = HEAD_X .. " of " .. #SENS
+  elseif what:match("^head:y:") then now = HEAD_Y .. " of " .. #SENS
+  elseif what:match("^head:rest:") then now = HEAD_DWELL == 0 and "disabled" or ((HEAD_DWELL / 1000) .. " seconds")
+  elseif what:match("^head:reach:") then now = HEAD_REACH == 0 and "off" or (HEAD_REACH .. " of 5")
+  elseif what:match("^head:pull:") then now = HEAD_PULL .. " of 5"
+  elseif what:match("^level:") then now = ({ ["3"] = "a loud one", ["5"] = "a clear one", ["7"] = "a quiet one", ["9"] = "barely any" })[LEVEL]
+  end
+  return now and (tile.name .. ": " .. now) or tile.name
+end
+
+-- Put a board's tiles on the screen, and its bar: on Home just its name; elsewhere the way back, and where this is.
+function Show(dev)
+  Current = dev
+  if not dev.helper then HELPER = false end
+  if not Editing then Keep("last", dev.id) end
+  local bar = dev.bar
+  TILES = { { name = bar.ask == "" and bar.name or ("‹ " .. bar.name .. "    ·    " .. dev.name), ask = bar.ask, say = bar.name, style = bar.style } }
+  Vml("SetProperty", "c", "Background", dev.style.page or "#0B1220")
+  if dev.game and not Editing then Host.Open(dev) end    -- a game: its squares as it now stands
+  -- how many places this board has: sixteen, or its own grid's (and those not in use are put away)
+  PLACES = dev.grid and (1 + #dev.tiles) or STD
+  ORDER = { 1 }
+  for i = 2, PLACES do ORDER[#ORDER + 1] = i end
+  for i = PLACES + 1, MOST do Vml("SetProperty", "t" .. i, "IsVisible", "false") end
+  local grid, cell, gap, gx = dev.grid, 0, 0, 6
+  if grid then                                           -- its squares fill the width; what is beneath goes in two columns
+    gap = math.max(grid[1], grid[2]) >= 6 and 2 or 4
+    cell = math.floor((348 + gap) / math.max(grid[1], grid[2])) - gap
+    gx = 6 + math.floor((348 - (grid[1] * (cell + gap) - gap)) / 2)
+  end
+  local big, named, at = dev.big and not Editing and not grid, 0, 0   -- a big board: the tiles it has share the screen, one under another
+  for i = 2, PLACES do if (dev.tiles[i - 1] or {}).name then named = named + 1 end end
+  if named == 0 then big = false end
+  local high = big and (math.floor(512 / named) - 4) or 60
+  for i = 2, PLACES do
+    local tile = dev.tiles[i - 1] or {}
+    TILES[i] = tile
+    local x, y, w, h = 6 + math.floor((i - 2) / 8) * 176, 56 + ((i - 2) % 8) * 64, 172, 60
+    if big and tile.name then x, y, w, h, at = 6, 56 + at * (high + 4), 348, high, at + 1 end
+    local size = big and 34 or 18
+    if grid then
+      local k = i - 2
+      if k < grid[1] * grid[2] then
+        x, y, w, h, size = gx + (k % grid[1]) * (cell + gap), 56 + math.floor(k / grid[1]) * (cell + gap), cell, cell, math.floor(cell * 0.55)
+      else
+        k = k - grid[1] * grid[2]
+        x, y, w, h = 6 + (k % 2) * 176, 56 + grid[2] * (cell + gap) + 6 + math.floor(k / 2) * 64, 172, 60
+      end
+    end
+    Vml("SetProperty", "t" .. i, "Canvas.Left", tostring(x))
+    Vml("SetProperty", "t" .. i, "Canvas.Top", tostring(y))
+    Vml("SetProperty", "t" .. i, "Width", tostring(w))
+    Vml("SetProperty", "t" .. i, "Height", tostring(h))
+    if dev.round or WasRound then Vml("SetProperty", "t" .. i, "CornerRadius", tostring((dev.round and i - 2 < (grid and grid[1] * grid[2] or 0)) and math.floor(cell / 2) or 10)) end
+    Vml("SetProperty", "t" .. i, "IsVisible", (tile.name or Editing) and "true" or "false")
+    Vml("SetProperty", "t" .. i, "Content", tile.name and Label(tile) or "+")
+    Vml("SetProperty", "t" .. i, "FontSize", tostring(tonumber(tile.style and tile.style.size or dev.style.size) or size))
+  end
+  WasRound = dev.round == true                           -- (so the next board's tiles get their corners back)
+  Vml("SetProperty", "t1", "Content", TILES[1].name)
+  local corner = Corner(dev)
+  Vml("SetProperty", "btnCog", "Content", Label(corner))
+  Vml("SetProperty", "btnCog", "Background", corner.style and corner.style.bg or "#111827")
+  Vml("SetProperty", "btnCog", "Foreground", corner.style and corner.style.fg or "#9CA3AF")
+  for i = 1, PLACES do
+    Paint(i, "plain")
+    if not TILES[i].name then                            -- (an empty place, on show while the tiles are being changed)
+      Vml("SetProperty", "t" .. i, "Background", LOOKS.absent[1])
+      Vml("SetProperty", "t" .. i, "Foreground", LOOKS.absent[2])
+    end
+  end
+  if not Editing then AskOn() end
+end
+
+function Status(text) Vml("SetProperty", "btnStatus", "Content", text) end
+function Clock(on)                                     -- on while the highlight is moving, or a tile's steps are being done
+  Ticking = on
+  Vml("SetProperty", "tmr", "IsEnabled", (on or Routine ~= nil or CogLeft > 0 or PARTY ~= nil or Host.busy()) and "true" or "false")
+end
+function Say(text)
+  if not VOICE then return end
+  Vml("HushSound", tostring(200 + 55 * #text))        -- so its own voice isn't heard as a press
+  Vml("Speak", text)
+end
+
+-- The footer: which Buttons this is; or, in amber, what went wrong with the last thing asked for.
+function Foot()
+  Vml("SetProperty", "lblFoot", "Foreground", Trouble ~= "" and "#F59E0B" or "#6B7280")
+  Vml("SetProperty", "lblFoot", "Text", Trouble ~= "" and Trouble or (PACK and (PACK.name .. " " .. VERSION .. "  ·  Buttons " .. tostring(PACK.engine)) or ("Buttons " .. VERSION .. "  ·  made with Visualised")))
+end
+
+function Resting()
+  if Notice ~= "" then return Notice end                 -- (what setting up last said stays until the next press)
+  if Host.on() and not HELPER then return Host.Says() end   -- a game: whose move it is, and what to choose
+  if HELPER then return "Touch a tile" end
+  if HEAD_PRESS then return Ears and "Look at a tile, then touch or make a sound" or "Look at a tile, then touch anywhere" end
+  if not SCAN then return "Touch a tile" end
+  if TOUCH and Ears then return "Touch, or make a sound, to start" end
+  if TOUCH then return "Touch anywhere to start" end
+  if Ears then return "Make a sound to start" end
+  if DIRECT then return "Touch a tile" end
+  return KEYED and "Press the switch to start" or "Every way of pressing is off: tap the cog twice"
+end
+
+function Rest()
+  State, Lit, Left, At, LitSet, Narrow = "rest", 0, 0, 0, {}, nil
+  for i = 1, PLACES do Paint(i, "plain") end
+  Status(Resting())
+  Clock(false)
+end
+
+-- Light the next tile that does something. True if that took it past the end and round to the start again.
+-- On a board with a grid and many squares to choose from (more than ROWS_OVER), the highlight lights a row of them at
+-- a time; a press takes the row, and the highlight then goes along it (Narrow: the row taken).
+ROWS_OVER = 8
+LitSet, Narrow = {}, nil
+function ScanItems()                                   -- what the highlight stops at, in order: each a list of tiles lit together
+  local items, g = {}, Current and Current.grid
+  local n = g and g[1] * g[2] or 0
+  local function can(i) return TILES[i] and TILES[i].name and TILES[i].ask ~= "" end
+  if Narrow then
+    for i = 2 + (Narrow - 1) * g[1], 1 + Narrow * g[1] do if can(i) then items[#items + 1] = { i } end end
+    return items
+  end
+  local squares = 0
+  for i = 2, 1 + n do if can(i) then squares = squares + 1 end end
+  if can(1) then items[1] = { 1 } end
+  if squares > ROWS_OVER then
+    for r = 1, g[2] do
+      local row = {}
+      for c = 1, g[1] do local i = 1 + (r - 1) * g[1] + c if can(i) then row[#row + 1] = i end end
+      if #row > 0 then items[#items + 1] = row end
+    end
+  else
+    local first = #items + 1
+    for i = 2, 1 + n do if can(i) then items[#items + 1] = { i } end end
+    if g and Current.sweep == "columns" then             -- (a game played by columns: left to right, whatever row each is in)
+      local part = {}
+      for k = first, #items do part[#part + 1] = items[k] end
+      table.sort(part, function(a, b) local ca, cb = (a[1] - 2) % g[1], (b[1] - 2) % g[1] if ca ~= cb then return ca < cb end return a[1] < b[1] end)
+      for k = first, #items do items[k] = part[k - first + 1] end
+    end
+  end
+  for i = 2 + n, PLACES do if can(i) then items[#items + 1] = { i } end end
+  return items
+end
+function Step()
+  local wrapped = false
+  for _, i in ipairs(LitSet) do Paint(i, "plain") end
+  local items = ScanItems()
+  At = At + 1
+  if At > #items then
+    At, wrapped = 1, true
+    if Narrow then Narrow, wrapped, items = nil, false, nil end   -- nobody pressed along the row: back to the rows
+    items = items or ScanItems()
+  end
+  LitSet = items[At] or {}
+  Lit = LitSet[1] or 0
+  if Lit == 0 then return true end                       -- (nothing here can be chosen)
+  for _, i in ipairs(LitSet) do Paint(i, "lit") end
+  if #LitSet > 1 then
+    local row = "Row " .. (math.floor((Lit - 2) / Current.grid[1]) + 1)
+    Say(row)
+    Status(row)
+  else
+    Say(TILES[Lit].say or Label(TILES[Lit]))
+    Status(Label(TILES[Lit]):match("%S") and Label(TILES[Lit]) or (TILES[Lit].say or ""))
+  end
+  return wrapped
+end
+
+-- What each thing a tile can ask for is, to each kind of TV: an Android key code, and a Roku key's name.
+KEYS = {
+  power = { 26, "Power" }, mute = { 164, "VolumeMute" },
+  volume_up = { 24, "VolumeUp" }, volume_down = { 25, "VolumeDown" },
+  channel_up = { 166, "ChannelUp" }, channel_down = { 167, "ChannelDown" },
+}
+MAKES = { androidtv = "an Android TV", roku = "a Roku TV", samsung = "a Samsung TV", panasonic = "a Panasonic TV" }
+
+APPS = { netflix = "com.netflix.ninja", youtube = "com.google.android.youtube.tv", iplayer = "bbc.iplayer.android" }
+
+-- Run some Lua (a tile's script or label, a board's script). In it: Do("tv:mute; say:Quiet") does steps, Speak(text)
+-- says something, Go("talk") shows a board, Get(key) and Put(key, value) keep things, Refresh() shows the tiles
+-- again; and everything else here is there to be used. Returns whether it ran, and what it gave back (or why not).
+function Run(src, tile)
+  local fn, why = load(src, "=script", "t")
+  if not fn then return false, why end
+  local was = NowTile
+  NowTile = tile or NowTile
+  local ok, got = pcall(fn)
+  NowTile = was
+  return ok, got
+end
+function Do(steps) for _, step in ipairs(Steps(steps)) do DoStep(step) end end
+function Speak(text)
+  text = tostring(text)
+  Vml("HushSound", tostring(200 + 55 * #text))
+  Vml("Speak", text)
+end
+function Go(board) DoStep("go:" .. tostring(board)) end
+function Get(key) return Kept("my_" .. tostring(key), "") end
+function Put(key, value) Keep("my_" .. tostring(key), value) end
+function Refresh() if Shown == "main" then Show(Current) end end
+
+-- A party is remembered (kept on the phone) by the lights that were in it. One that is switched off leaves it, and
+-- takes it up again when it is switched on: a light comes back the way it was left, party and all. (Its brightness
+-- and its colour it remembers itself.) A colour or a white ends its party.
+local function partyKept()
+  local kept = json.decode(Kept("party", ""))
+  return type(kept) == "table" and kept or {}
+end
+local function without(list, these)
+  local out = {}
+  for _, one in ipairs(list) do
+    local gone = false
+    for _, x in ipairs(these) do if x == one then gone = true end end
+    if not gone then out[#out + 1] = one end
+  end
+  return out
+end
+function PartyKeep(hosts, yes)
+  local kept = without(partyKept(), hosts)
+  if yes then for _, x in ipairs(hosts) do kept[#kept + 1] = x end end
+  Keep("party", #kept > 0 and json.encode(kept) or "")
+end
+function PartyOn(hosts)                                -- these are on: any of them that was at a party is again
+  for _, x in ipairs(hosts) do
+    if #without({ x }, partyKept()) == 0 then
+      PARTY = PARTY or { hosts = {}, hue = 0, left = 0 }
+      PARTY.hosts = without(PARTY.hosts, { x })
+      PARTY.hosts[#PARTY.hosts + 1] = x
+    end
+  end
+  Clock(Ticking)
+end
+function PartyOff(hosts)
+  if not PARTY then return end
+  PARTY.hosts = without(PARTY.hosts, hosts)
+  if #PARTY.hosts == 0 then PARTY = nil end
+  Clock(Ticking)
+end
+
+-- What the last word of a plug: or light: step asks of the device, in the phone's words: on, off, toggle; and for a
+-- bulb up, down, a brightness (1 to 100) or a colour by name. Nil if it's none of them.
+SHADES = { red = "colour:0:100", orange = "colour:28:100", yellow = "colour:55:100", green = "colour:120:100", cyan = "colour:180:100",
+            blue = "colour:240:100", purple = "colour:275:100", pink = "colour:320:75", warm = "white:2700", white = "white:4000", cool = "white:6500" }
+function PlugWhat(turn)
+  if turn == "on" or turn == "off" or turn == "toggle" or turn == "up" or turn == "down" then return turn end
+  local n = tonumber(turn)
+  if n then return n >= 1 and n <= 100 and ("bright:" .. math.floor(n)) or nil end
+  return SHADES[turn]
+end
+
+-- The plug someone means by a word: its name in the Tapo app (in any case), or its address. Nil if there's none.
+function PlugNamed(word)
+  word = word:lower():gsub("^%s+", ""):gsub("%s+$", "")
+  for _, plug in ipairs(PLUGS) do
+    if tostring(plug.name):lower() == word or plug.host == word then return plug end
+  end
+end
+
+-- What a tile does, as its steps: "tv:on; wait:3; tv:digits:702" is three, "tv:volume_down x5" is five.
+function Steps(ask)
+  local out = {}
+  for part in (ask or ""):gmatch("[^;]+") do
+    local step, times = part:gsub("^%s+", ""):gsub("%s+$", ""), 1
+    local body, n = step:match("^(.-)%s+x(%d+)$")
+    if body and not step:match("^say:") then step, times = body, math.min(tonumber(n), 20) end
+    if step ~= "" then for _ = 1, times do out[#out + 1] = step end end
+  end
+  return out
+end
+
+local function trouble(text)
+  Trouble = text
+  Foot()
+  return 0
+end
+
+-- Do one step. Returns how long to leave before the next, in milliseconds.
+function DoStep(step)
+  local played = step:match("^game:(.+)$")               -- a square of a game, or one of its tiles beneath
+  if played then return Host.Do(played) end
+  local phrase = step:match("^say:(.+)$")
+  if phrase then
+    Vml("HushSound", tostring(200 + 55 * #phrase))      -- (said whether or not the names are)
+    Vml("Speak", phrase)
+    return 400 + 65 * #phrase
+  end
+  local seconds = step:match("^wait:([%d.]+)$")
+  if seconds then return math.floor((tonumber(seconds) or 1) * 1000) end
+  local where = step:match("^go:(.+)$")
+  if where then
+    local dev = Named(where)
+    if not dev then return trouble("There's no board called " .. where) end
+    Show(dev)
+    return 300
+  end
+  local kind, which, turn = step:match("^(%a+):(.+):(%w+)$")
+  if kind == "plug" or kind == "light" then            -- a smart plug or a bulb, by name; or every bulb: all
+    if TAPO_USER == "" and PACK and PACK.setup == "plugs" then return DoStep("open:plugs") end   -- (a pack: straight to setting up)
+    if TAPO_USER == "" then return trouble("No smart plugs or lights yet: Settings, then Smart plugs") end
+    local those = {}
+    if which:lower() == "all" then
+      for _, plug in ipairs(PLUGS) do if tostring(plug.model or ""):match("^L") then those[#those + 1] = plug end end
+      if #those == 0 then return trouble("No lights found yet (Settings, Smart plugs, Find the plugs)") end
+    else
+      local plug = PlugNamed(which)
+      if not plug then return trouble("There's no plug or light called " .. which .. " (Settings, Smart plugs, Find the plugs)") end
+      those[1] = plug
+    end
+    local hosts = {}
+    for i, plug in ipairs(those) do hosts[i] = plug.host end
+    if turn == "party" then                            -- every second and a half, each of them a new colour: see Tick
+      PartyKeep(hosts, true)
+      PartyOn(hosts)
+      Trouble = ""
+      Foot()
+      return 300
+    end
+    local what = PlugWhat(turn)
+    if not what then return trouble("A plug or a light can't do that: " .. step) end
+    if what == "off" or what == "toggle" then          -- (one that comes on again takes its party up: see Plugged)
+      PartyOff(hosts)
+    elseif what:match("^colour:") or what:match("^white:") then   -- a colour of its own: the party is over for it
+      PartyKeep(hosts, false)
+      PartyOff(hosts)
+    end
+    PlugHosts = hosts
+    if #those == 1 then
+      PlugStep, PlugAsk, PlugAgain = which, what, false
+      Tapo(what, those[1].host, "Plugged")
+    else
+      PlugStep, PlugAsk, PlugAgain, LightRest = "", what, false, {}
+      if what == "toggle" then                         -- together: the first is switched, and the rest go the way it went
+        for i = 2, #those do LightRest[#LightRest + 1] = those[i].host end
+        Tapo("toggle", those[1].host, "LightsFollow")
+      else
+        for _, plug in ipairs(those) do Tapo(what, plug.host, "Plugged") end
+      end
+    end
+    return 700
+  end
+  local name = step:match("^run:(.+)$")
+  if name then                                         -- a script: the tile's own (@), or one of its board's
+    local src
+    if name == "@" then src = NowTile and NowTile.script else src = NowBoard and NowBoard.scripts[name] end
+    if type(src) ~= "string" then return trouble("There's no script called " .. name) end
+    local ok, got = Run(src, NowTile)
+    if not ok then return trouble("Script: " .. tostring(got)) end
+    if Shown == "main" and not Editing then Show(Current) end   -- (what the tiles say may have changed)
+    return tonumber(got) or 300
+  end
+  local page = step:match("^open:(.+)$")
+  if page then                                         -- one of the pages that isn't tiles
+    Routine = nil
+    if page == "tiles" then
+      Vml("WatchSound", "")
+      Head(false)
+      Editing = true
+      if Current.helper then Current = Device("home") end   -- (changing starts on Home, not among the settings: the bar goes on to the others)
+      BackToTiles()
+    elseif page == "plugs" then
+      Vml("WatchSound", "")
+      Head(false)
+      Vml("SetProperty", "txtPUser", "Text", TAPO_USER)
+      Vml("SetProperty", "txtPPass", "Text", TAPO_PASS)
+      PassShown = false                                -- (the page always opens with the password hidden)
+      Vml("SetProperty", "txtPPass", "IsPassword", "true")
+      Vml("SetProperty", "btnPEye", "Foreground", "#9CA3AF")
+      ShowPlugs("")
+      Page("plugs")
+    elseif page == "help" then
+      HelpFrom = "main"
+      Page("help")
+    else return trouble("Buttons doesn't know how to: " .. step) end
+    return 0
+  end
+  local set = step:match("^set:(.+)$")
+  if set then                                          -- a setting: changed, kept, put into effect, and the tiles shown as they now stand
+    if set == "voice" then Keep("voice", OnOff(not VOICE))
+    elseif set == "sound" then Keep("sound", OnOff(not SOUND))
+    elseif set == "head" then Keep("head", HEAD == "off" and HEAD_HOW or "off")
+    elseif set == "head:centre" then Vml("Recentre")
+    elseif set == "touch" then Keep("touch", OnOff(not TOUCH))
+    elseif set:match("^head:[xy]:") or set:match("^head:rest:") or set:match("^head:reach:") or set:match("^head:pull:") or set:match("^level:") then
+      local which, way = set:match("^(.+):(%a+)$")
+      local up = (way == "faster" or way == "longer" or way == "more") and 1 or -1
+      local function along(list, value)                -- the next (or the one before) in a list, staying inside it
+        local at = 1
+        for i, v in ipairs(list) do if tostring(v) == tostring(value) then at = i end end
+        return list[math.max(1, math.min(#list, at + up))]
+      end
+      if which == "head:x" then Keep("head_x", math.max(1, math.min(#SENS, HEAD_X + up)))
+      elseif which == "head:y" then Keep("head_y", math.max(1, math.min(#SENS, HEAD_Y + up)))
+      elseif which == "head:rest" then Keep("head_dwell", along(DWELLS, HEAD_DWELL))
+      elseif which == "head:reach" then Keep("head_reach", math.max(0, math.min(5, HEAD_REACH + up)))
+      elseif which == "head:pull" then Keep("head_pull", math.max(0, math.min(5, HEAD_PULL + up)))
+      else Keep("sound_level", along(LEVELS, LEVEL)) end
+    elseif set == "head:how" then
+      local how = After({ "dwell", "blink", "mouth" }, HEAD_HOW)
+      Keep("head_how", how)
+      if HEAD ~= "off" then Keep("head", how) end
+    elseif set == "scan" then                          -- (one of the highlight and touch-a-tile is always on)
+      Keep("scan", OnOff(not SCAN))
+      if SCAN then Keep("direct", "on") end
+    elseif set == "direct" then
+      Keep("direct", OnOff(not DIRECT))
+      if DIRECT and not SCAN then Keep("scan", "on") end
+    elseif set == "step:faster" or set == "step:slower" then
+      local at = 2
+      for i, ms in ipairs(STEPS) do if ms == STEP_MS then at = i end end
+      Keep("step", STEPS[math.max(1, math.min(#STEPS, at + (set == "step:faster" and -1 or 1)))])
+    else return trouble("Buttons doesn't know how to: " .. step) end
+    Settings()
+    if set == "sound" or set == "scan" or set:match("^level:") then Listen() end
+    if set:match("^head") then Head(true) end
+    if not Editing then Show(Current) end
+    for i = 2, PLACES do
+      if TILES[i].does == step then Say(Label(TILES[i])); Status(Label(TILES[i])) end
+    end
+    return 400
+  end
+  if step == "tiles:fetch" then                        -- the latest boards, from where Buttons keeps them
+    Note("Fetching the latest tiles...")
+    Vml("Fetch", TILES_URL, "", "Tiles")
+    Vml("Fetch", DRIVERS_URL, "", "DriversGot")
+    return 400
+  end
+  local ask = step:match("^tv:(.+)$")
+  if not ask then return trouble("Buttons doesn't know how to: " .. step) end
+  local page = ask:match("^page:(%d+)$")
+  if page then                                         -- the next page of what was found
+    ShowSets(FoundList or {}, FoundTitle or "Found", tonumber(page))
+    return 300
+  end
+  local useKind, useHost = ask:match("^use:(%a+):([%d%.]+)$")
+  if useKind then                                      -- setting up: this one, of the sets that answered
+    UseTv(useKind, useHost, "", false)
+    return 400
+  elseif ask == "network" then                         -- setting up: everything on this Wi-Fi that Buttons can see
+    WhatsHere()
+    return 400
+  end
+  if ask == "find" then                                -- setting up: look for a TV on this network
+    Pairing = false
+    Note("Looking for a TV on this Wi-Fi (about ten seconds)...")
+    FoundSaid = {}                                       -- and, meanwhile, what each thing here calls itself
+    if Lan and Lan.discover then
+      Lan.discover(function(found) for _, one in ipairs(found) do if one.host then FoundSaid[one.host] = one end end end)
+    end
+    Vml("AndroidTv", "find", "", "", "Found")
+    return 400
+  elseif ask == "pair" then                            -- ask the TV to show its code (the Pair board is for choosing it)
+    if TV_HOST == "" then Note("Find the TV first.") return 400 end
+    if TV_KIND ~= "androidtv" then Note("This TV doesn't need pairing.") return 400 end
+    Pairing, Code = false, ""
+    Note("Asking the TV for a code...")
+    Vml("AndroidTv", "pair", TV_HOST, "Buttons", "Paired")
+    return 400
+  elseif ask:match("^code:%w$") then                   -- one character of the TV's code; the sixth sends it
+    if not Pairing then Note("Choose Pair with the TV first: the TV will show a code.") return 400 end
+    Code = Code .. ask:sub(-1):upper()
+    if #Code < 6 then Note("The TV's code:  " .. Code .. string.rep(" _", 6 - #Code)) return 300 end
+    Note("Sending " .. Code .. "...")
+    Vml("AndroidTv", "code", Code, "", "Paired")
+    Code = ""
+    return 400
+  end
+  if TV_HOST == "" and PACK and PACK.setup == "tv" then return DoStep("go:setup") end   -- (a TV pack: straight to finding it)
+  if TV_HOST == "" then return trouble("No TV yet: Settings, TV and tiles, Find the TV") end
+  LastStep, Again = step, false
+  local digits, app = ask:match("^digits:(%d+)$"), ask:match("^app:(.+)$")
+  if TV_KIND == "panasonic" then                       -- by its driver (drivers/panasonic.lua): a key at a time
+    local driver = DRIVERS.panasonic
+    if not (driver and Lan and Lan.works()) then return trouble("This Buttons can't drive a Panasonic: it needs a newer one") end
+    if app then return trouble("This TV can't: " .. step) end
+    driver.ask(TV_HOST, digits and ("digits:" .. digits) or ask, nil, function(answer, problem)
+      Trouble = answer and "" or ((problem or "") ~= "" and problem or "The TV couldn't be reached.")
+      Foot()
+    end)
+    return digits and (450 * #digits + 300) or 600
+  end
+  if TV_KIND == "roku" then
+    local names = {}
+    if digits then for d in digits:gmatch("%d") do names[#names + 1] = "Lit_" .. d end
+    elseif ask == "on" then names[1] = "PowerOn"
+    elseif ask == "off" then names[1] = "PowerOff"
+    elseif KEYS[ask] then names[1] = KEYS[ask][2]
+    else return trouble("This TV can't: " .. step) end
+    for _, name in ipairs(names) do Vml("Fetch", "http://" .. TV_HOST .. ":8060/keypress/" .. name, " ", "SentWeb") end
+    return 400 * #names + 200
+  end
+  if digits then
+    local codes = {}
+    for d in digits:gmatch("%d") do codes[#codes + 1] = tostring(7 + tonumber(d)) end
+    Vml("AndroidTv", "key", TV_HOST, table.concat(codes, ","), "Sent")
+    return 350 * #codes + 300
+  elseif ask == "on" or ask == "off" then
+    Vml("AndroidTv", "power", TV_HOST, ask, "Sent")
+    return 2500
+  elseif app then
+    Vml("AndroidTv", "app", TV_HOST, app:find("://") and app or ("market://launch?id=" .. (APPS[app:lower()] or app)), "Sent")
+    return 2000
+  elseif KEYS[ask] then
+    Vml("AndroidTv", "key", TV_HOST, tostring(KEYS[ask][1]), "Sent")
+    return 450
+  end
+  return trouble("Buttons doesn't know how to: " .. step)
+end
+
+-- Do what a tile asks: one step at once; several, one after another on the clock (a press stops them).
+function Ask(tile)
+  NowTile, NowBoard = tile, Current
+  local steps = Steps(tile.ask)
+  if #steps == 1 then return DoStep(steps[1]) end
+  Routine = { steps = steps, at = 0, left = 0, tile = tile, board = Current }
+  Clock(Ticking)
+end
+
+function Choose()
+  if Lit == 0 then return Rest() end
+  if #LitSet > 1 then                                    -- a row: now along it
+    for _, i in ipairs(LitSet) do Paint(i, "plain") end
+    Narrow = math.floor((Lit - 2) / Current.grid[1]) + 1
+    At, Laps, Left, LitSet, Lit = 0, 0, 400, {}, 0
+    return Status("Row " .. Narrow .. ": press again on the one you want")
+  end
+  local tile = TILES[Lit]
+  Paint(Lit, "chosen")
+  Ask(tile)
+  if Shown ~= "main" or Editing then                   -- the tile opened another page: nothing is left lit
+    State, Lit, Left = "rest", 0, 0
+    Status(Editing and EDITING or Resting())
+    return Clock(false)
+  end
+  if tile.again then
+    State, Left = "again", AGAIN_MS
+    Status(tile.name .. ": press again for more")
+  else
+    State, Left = "chosen", SHOW_MS
+    if tile.ask:match("^game:") then State, Left = "chosen", 300; Status(Resting())   -- (a game: straight on to the next choice)
+    elseif not tile.ask:match("^set:") then Status(tile.name) end
+  end
+end
+
+-- Start (or stop) the head pointer, as the settings say: the camera follows the head, a ring on the screen follows
+-- that, and resting it on a tile (or a blink, or an open mouth) chooses the tile. Off while Settings is open.
+HEADS = { "off", "dwell", "blink", "mouth" }
+HOWS = { off = "off", dwell = "rest on a tile", blink = "blink", mouth = "open the mouth" }
+SENS = { 60, 45, 30, 20, 14, 10, 7, 5, 3, 2 }          -- 1 to 10, as how much of a full sweep of the head crosses the screen (%)
+DWELLS = { 0, 600, 800, 1100, 1500, 2000, 3000 }       -- 0: disabled
+REACHES = { [0] = 0, 4, 8, 12, 18, 25 }                -- snap's reach, as a percentage of the screen's width
+function Head(on, mode)                                -- mode "point": the ring follows and chooses nothing (while it's set up)
+  if not on or HEAD == "off" then return Vml("HeadMouse", "off") end
+  Vml("HeadMouseSpeed", tostring(SENS[HEAD_X]), tostring(SENS[HEAD_Y]))
+  Vml("HeadMouseDwell", tostring(HEAD_DWELL))
+  Vml("HeadMouseSnap", tostring(REACHES[HEAD_REACH]), tostring(HEAD_PULL * 20))
+  Vml("HeadMouseMode", mode or ((HEAD == "dwell" and HEAD_DWELL == 0) and "point" or HEAD))
+  Vml("HeadMouse", "on")
+end
+
+-- The smart plugs page: what has been found, and anything to say about it.
+function ShowPlugs(say)
+  local names = {}
+  for _, plug in ipairs(PLUGS) do names[#names + 1] = tostring(plug.name) end
+  local have = #names == 0 and "No plugs found yet." or ("Plugs: " .. table.concat(names, ", ") .. ". A tile switches one with the step plug:" .. names[1]:lower() .. ":toggle (in the tile page: switch a smart plug).")
+  Vml("SetProperty", "lblPNote", "Text", say ~= "" and (say .. "  " .. have) or have)
+end
+
+-- Start (or stop) listening for a sound, as the settings say.
+function Listen()
+  Vml("WatchSound", "")
+  Ears = SOUND and (SCAN or HEAD_PRESS)                              -- (with no highlight to start, a sound has nothing to do)
+  if Ears then Vml("WatchSound", "Heard", LEVEL) end
+end
+
+-- ---- settings: what they can be set to
+STEPS, LEVELS = { 500, 1000, 1500, 2000, 3000 }, { "3", "5", "7", "9" }
+function OnOff(on) return on and "on" or "off" end
+function After(list, value)                            -- the one after value in a list, round to the first
+  for i, v in ipairs(list) do if tostring(v) == tostring(value) then return list[i % #list + 1] end end
+  return list[1]
+end
+-- Say something about setting up (finding the TV, pairing, fetching): on the status line, until the next press.
+function Note(text)
+  Notice = text
+  if Shown == "main" and not Editing then Status(text) end
+end
+
+-- ---- finding the TV: the one that answered, choosing between several, and everything else on the network
+-- This set is the TV from now on. (name: its model, if it said; pin: a Panasonic that wants its PIN pairing.)
+function UseTv(kind, host, name, pin)
+  Keep("tv_kind", kind)
+  Keep("tv_host", host)
+  Settings()
+  if Current and Current.id == "found" and Chooser then Show(Chooser) else Refresh() end
+  if kind == "androidtv" then
+    Note("Found an Android TV at " .. host .. ". Asking if it knows this phone...")
+    Vml("AndroidTv", "key", host, "", "Known")
+  elseif kind == "panasonic" then
+    Note("Found a Panasonic TV" .. ((name or "") ~= "" and (" (" .. name .. ")") or "") .. " at " .. host
+         .. (pin and ". It wants a PIN, which Buttons can't do yet." or ". Try a tile."))
+  else
+    Note("Found a Roku TV at " .. host .. ". Try a tile.")
+  end
+end
+
+-- A board made on the spot: one tile for each thing found. A set Buttons can drive is chosen by its tile.
+-- More than the screen holds (a building's Wi-Fi can have dozens of sets): a page at a time, the last tile leading to
+-- the next, so that it can be reached by touch, by the highlight or by a switch alike.
+function ShowSets(sets, title, page)
+  FoundList, FoundTitle = sets, title
+  local room = STD - 1
+  local pages = #sets <= room and 1 or math.ceil(#sets / (room - 1))
+  page = math.max(1, math.min(tonumber(page) or 1, pages))
+  local per, tiles = pages == 1 and room or (room - 1), {}
+  for i = (page - 1) * per + 1, math.min(page * per, #sets) do
+    local set = sets[i]
+    tiles[#tiles + 1] = { name = set.label, ["do"] = set.pick and ("tv:use:" .. set.kind .. ":" .. set.host) or "wait:0.1" }
+  end
+  if pages > 1 then
+    tiles[#tiles + 1] = { name = (page < pages and "More ›" or "‹ Back to the first") .. "    (" .. page .. " of " .. pages .. ")",
+                          ["do"] = "tv:page:" .. (page < pages and page + 1 or 1), style = { bg = "#1E3A8A" } }
+    title = title .. "  " .. page .. "/" .. pages
+  end
+  local back = (Current and Current.id == "found") and Chooser or Current
+  Chooser = back
+  Show(Tidy({ id = "found", name = title, helper = true, big = #tiles <= 6, style = { size = 18 },
+              bar = { name = "Back", ["do"] = "go:" .. back.id }, tiles = tiles }))
+  Keep("last", back.id)                                -- (not a board to come back to after a restart)
+end
+
+-- What Find the TV found (sets: { kind, host, name }...): the only one Buttons can drive is taken; of several, the
+-- person chooses (on a shared Wi-Fi another may be a neighbour's).
+function FoundSets(sets, problem)
+  local can, samsung = {}, nil
+  for _, set in ipairs(sets) do
+    if set.kind == "androidtv" or set.kind == "roku" or set.kind == "panasonic" then can[#can + 1] = set
+    elseif set.kind == "samsung" then samsung = set end
+  end
+  if #can == 0 then
+    if samsung then return Note("Found a Samsung TV at " .. samsung.host .. ". Buttons can't drive those yet.") end
+    return Note((problem or "") ~= "" and problem or "No TV answered. Is it on, and on this Wi-Fi (or this phone's hotspot)?")
+  end
+  if #can == 1 then return UseTv(can[1].kind, can[1].host, can[1].name or "", can[1].pin == true) end
+  for _, set in ipairs(can) do                             -- what it calls itself first: its address says little to anyone
+    local own, what = OwnWords(FoundSaid[set.host]), ((MAKES[set.kind] or "a TV"):gsub("^an? ", ""))
+    if own == "" then own = set.name or "" end
+    set.pick = true
+    set.label = (own ~= "" and (own .. "  ·  ") or "") .. what .. "  ·  " .. set.host
+  end
+  table.sort(can, function(x, y) return x.label:lower() < y.label:lower() end)
+  ShowSets(can, "Which TV?")
+  Note(#can .. " TVs answered. Choose yours by its name or model (the label on its back): the others are someone else's.")
+end
+
+-- Everything on this Wi-Fi that answers the way a television, a speaker or a small device does, as a board. It is
+-- for whoever is setting up, to see what is there: a set Buttons can drive can be chosen from it.
+HERE_PORTS = { 6466, 8060, 55000, 8001, 8002, 8009, 1400, 80 }   -- in the order to believe them, where one thing has several
+HERE_KINDS = { [6466] = { "androidtv", "Android TV" }, [8060] = { "roku", "Roku TV" }, [55000] = { "panasonic", "Panasonic TV" },
+               [8001] = { false, "Samsung TV" }, [8002] = { false, "Samsung TV" }, [8009] = { false, "Chromecast or Google device" },
+               [1400] = { false, "Sonos speaker" }, [80] = { false, "has a web page (plug, bulb, printer, router...)" } }
+function WhatsHere()
+  if not (Lan and Lan.works()) then return Note("This Buttons can't look round the network: it needs a newer one.") end
+  Note("Looking at everything on this Wi-Fi (about ten seconds)...")
+  local rank = {}
+  for i, port in ipairs(HERE_PORTS) do rank[port] = i end
+  -- Asked first, and answered well before the look round is done: what each thing calls itself, where it says
+  local said = {}
+  if Lan.discover then
+    Lan.discover(function(found) for _, one in ipairs(found) do if one.host then said[one.host] = one end end end)
+  end
+  Lan.scan(table.concat(HERE_PORTS, ","), function(found, problem)
+    if problem ~= "" then return Note(problem) end
+    local best, list = {}, {}
+    for _, one in ipairs(found) do
+      local port = tonumber(one.port)
+      if rank[port] and (not best[one.host] or rank[port] < rank[best[one.host]]) then best[one.host] = port end
+    end
+    local function number(host)
+      local a, b, c, d = host:match("^(%d+)%.(%d+)%.(%d+)%.(%d+)$")
+      return a and (((a * 256 + b) * 256 + c) * 256 + d) or 0
+    end
+    for host, port in pairs(best) do
+      local kind, own = HERE_KINDS[port], OwnWords(said[host])
+      list[#list + 1] = { host = host, kind = kind[1] or nil, pick = kind[1] ~= false, named = own ~= "",
+                          label = (own ~= "" and (own .. "  ·  ") or "") .. ((port == 80 and own ~= "") and "" or (kind[2] .. "  ·  ")) .. host }
+    end
+    for host, one in pairs(said) do                            -- it said what it is, but has none of those doors open
+      local own = OwnWords(one)
+      if not best[host] and own ~= "" then list[#list + 1] = { host = host, pick = false, named = true, label = own .. "  ·  " .. host } end
+    end
+    if #list == 0 then return Note("Nothing answered on this Wi-Fi. Some shared networks keep devices from seeing each other.") end
+    table.sort(list, function(x, y) if x.pick ~= y.pick then return x.pick end return number(x.host) < number(y.host) end)
+    local function show()
+      ShowSets(list, "On this Wi-Fi")
+      Note(#list .. (#list == 1 and " thing" or " things") .. " answered. A TV that Buttons can drive is chosen by its tile.")
+    end
+    -- One that only has a web page is asked for it: its title (or what serves it) says what it is far better than a guess.
+    local asked, shown = 0, false
+    local function answered() asked = asked - 1 if asked <= 0 and not shown then shown = true show() end end
+    for i, one in ipairs(list) do
+      if best[one.host] == 80 and not one.named and i <= 48 then
+        asked = asked + 1
+        Lan.request("GET", "http://" .. one.host .. "/", "", "", function(status, body, headers, problem)
+          local what = WebName(Lan.text(body or ""), headers or "")
+          if what ~= "" then one.label = what .. "  ·  " .. one.host end
+          answered()
+        end)
+      end
+    end
+    if asked == 0 then shown = true show() else Note("Asking " .. asked .. (asked == 1 and " of them what it is..." or " of them what they are...")) end
+  end)
+end
+
+FoundSaid, FoundList, FoundTitle = {}, {}, ""
+-- What a device calls itself when asked (Lan.discover): its name, and its maker and model where they add anything.
+function OwnWords(d)
+  if not d then return "" end
+  local name, maker, model, number = d.name or "", d.maker or "", d.model or "", d.number or ""
+  if #number < 4 or not number:find("%a") or model:find(number, 1, true) or name:find(number, 1, true) then number = "" end   -- (a real one: TX-49EX580B)
+  local kind = (maker .. " " .. model .. " " .. number):gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", "")
+  if model ~= "" and name:find(model, 1, true) then kind = (maker .. " " .. number):gsub("%s+$", "") end
+  if name ~= "" and kind ~= "" then return (name .. " (" .. kind .. ")"):sub(1, 72) end
+  return (name ~= "" and name or kind):sub(1, 72)
+end
+
+-- What a device's own web page says it is: its title, else a maker known by what serves the page, else nothing.
+function WebName(page, headers)
+  local title = (page:match("<[Tt][Ii][Tt][Ll][Ee][^>]*>%s*(.-)%s*</[Tt][Ii][Tt][Ll][Ee]>") or ""):gsub("%s+", " "):gsub("&amp;", "&")
+  if #title > 2 and not title:find("^%d%d%d ") and not title:lower():find("document") then return title:sub(1, 36) end
+  local server = ("\n" .. headers:lower()):match("\nserver:%s*([^\r\n]*)") or ""
+  if server:find("^ship") then return "TP-Link Tapo plug or bulb" end
+  if server:find("epson") then return "Epson printer" end
+  if server:find("canon") or server:find("kkmode") then return "Canon printer" end
+  if server:find("brother") or server:find("debut") then return "Brother printer" end
+  if server:find("hp[ -]") or server:find("^hp") then return "HP printer" end
+  if server ~= "" then return "web page (" .. server:sub(1, 24) .. ")" end
+  return ""
+end
+
+-- ---- changing a tile: the steps it can be given, and the page that asks
+KINDS = {                                              -- what the button says, the step, what else to fill in
+  { "a TV channel, by number", "tv:digits:", "The channel's number" },
+  { "say something aloud", "say:", "What to say (left empty: what the tile says)" },
+  { "wait", "wait:", "How many seconds" },
+  { "go to another board", "go:", "Which board: Home, TV, Talk... or a new name, to make one" },
+  { "open an app on the TV", "tv:app:", "Which app: netflix, youtube, iplayer" },
+  { "switch a smart plug on or off", "plug:", "Which plug: its name in the Tapo app" },
+  { "TV on (if it's off)", "tv:on" },
+  { "TV off (if it's on)", "tv:off" },
+  { "TV on / off", "tv:power" },
+  { "TV volume up", "tv:volume_up" },
+  { "TV volume down", "tv:volume_down" },
+  { "TV mute", "tv:mute" },
+  { "TV channel up", "tv:channel_up" },
+  { "TV channel down", "tv:channel_down" },
+  { "run a script (Lua)", "", "The script, e.g.  Speak(os.date('It is %H:%M'))" },
+  { "steps, written out", "", "For example:  tv:on; wait:3; tv:digits:702   (the ? has more)" },
+}
+SCRIPT_KIND = #KINDS - 1
+COLOURS = { { "as the board" }, { "red", "#B91C1C" }, { "orange", "#C2410C" }, { "green", "#15803D" }, { "blue", "#1D4ED8" },
+            { "purple", "#7E22CE" }, { "dark", "#111827" } }
+EDITING = "Tap a tile to change it. Cog when done."
+
+-- A step in words, for the page.
+function Describe(step)
+  local body, n = step:match("^(.-)%s+x(%d+)$")
+  local times = ""
+  if body and not step:match("^say:") then step, times = body, ", " .. n .. " times" end
+  local text = step
+  if step:match("^say:") then text = 'say "' .. step:sub(5) .. '"'
+  elseif step:match("^wait:") then text = "wait " .. step:sub(6) .. " seconds"
+  elseif step:match("^go:") then local dev = Named(step:sub(4)); text = "go to " .. (dev and dev.name or step:sub(4))
+  elseif step:match("^tv:digits:") then text = "TV channel " .. step:sub(11)
+  elseif step:match("^tv:app:") then text = "open " .. step:sub(8) .. " on the TV"
+  elseif step:match("^plug:") then
+    local which, turn = step:match("^plug:(.+):(%a+)$")
+    text = which and ("switch the " .. which .. " plug" .. (turn == "toggle" and "" or (" " .. turn))) or step
+  elseif step:match("^light:") then
+    local which, turn = step:match("^light:(.+):(%w+)$")
+    local whose = which and (which:lower() == "all" and "the lights" or ("the " .. which .. " light"))
+    if not which then text = step
+    elseif turn == "toggle" then text = whose .. " on / off"
+    elseif turn == "up" then text = whose .. " brighter"
+    elseif turn == "down" then text = whose .. " dimmer"
+    elseif turn == "party" then text = whose .. ": party"
+    elseif tonumber(turn) then text = whose .. " at " .. turn .. "%"
+    else text = whose .. " " .. turn end
+  else for _, k in ipairs(KINDS) do if k[2] == step then text = k[1] end end end
+  return text .. times
+end
+
+function ShowEdit()
+  local lines = {}
+  for i, step in ipairs(EditSteps) do lines[i] = i .. ". " .. Describe(step) end
+  if EditScript then lines[#lines + 1] = (#lines + 1) .. ". its script" end
+  local colour = COLOURS[1]
+  for _, c in ipairs(COLOURS) do if EditStyle and c[2] == EditStyle.bg then colour = c end end
+  Vml("SetProperty", "btnColour", "Content", "Colour: " .. colour[1])
+  Vml("SetProperty", "btnAlways", "Content", "Always touchable: " .. OnOff(EditAlways))
+  Vml("SetProperty", "btnColour", "Background", colour[2] or "#1F2937")
+  Vml("SetProperty", "lblSteps", "Text", #lines == 0 and "Does nothing yet. Choose what it should do below."
+      or ("Does:  " .. table.concat(lines, "   ")))
+  Vml("SetProperty", "btnKind", "Content", (#lines == 0 and "Does: " or "Then: ") .. KINDS[Kind][1] .. "  (tap to change)")
+  Vml("SetProperty", "lblValue", "Text", KINDS[Kind][3] or "(nothing more to fill in)")
+end
+
+local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+
+-- Whether a step, written out, is one Buttons knows.
+function Valid(step)
+  local body = step:match("^(.-)%s+x%d+$")
+  if body and not step:match("^say:") then step = body end
+  if step == "tiles:fetch" or step == "tv:find" or step == "tv:pair" or step:match("^tv:code:%w$") or step:match("^say:.+") or step:match("^go:.+") or step:match("^set:.+") or step:match("^open:%a+$") or step:match("^run:.+") or step:match("^plug:.+:%a+$") or step:match("^tv:digits:%d+$") or step:match("^tv:app:.+") then return true end
+  if step:match("^wait:") then return tonumber(step:sub(6)) ~= nil end
+  local key = step:match("^tv:(.+)$")
+  return key ~= nil and (key == "on" or key == "off" or KEYS[key] ~= nil)
+end
+
+-- Add to the steps of the tile being changed: one, or several written out with semicolons between.
+function AddSteps(text)
+  for part in text:gmatch("[^;]+") do
+    local step = trim(part)
+    if step ~= "" then EditSteps[#EditSteps + 1] = step end
+  end
+end
+
+-- The step the page is showing (its kind, and what's typed in the box): the step, or nil and what's wrong with it.
+function Pending()
+  local k, value = KINDS[Kind], trim(Vml("GetProperty", "txtValue", "Text"))
+  if not k[3] then return k[2] end
+  if Kind == SCRIPT_KIND then                          -- a script: it has to be Lua that can be read
+    if value == "" then return nil, "Write the script in the box." end
+    local fn, why = load(value, "=script", "t")
+    if not fn then return nil, "That isn't Lua Buttons can read: " .. tostring(why) end
+    EditScript = value
+    return ""
+  end
+  if Kind == #KINDS then                               -- written out: every step must be one Buttons knows
+    if value == "" then return nil, "Write the steps in the box. The ? shows what they can be." end
+    for part in value:gmatch("[^;]+") do
+      if trim(part) ~= "" and not Valid(trim(part)) then return nil, "Buttons doesn't know this step: " .. trim(part) end
+    end
+    return value
+  end
+  if Kind == 2 and value == "" then value = trim(Vml("GetProperty", "txtName", "Text")) end
+  if value == "" then return nil, "Fill in the box: " .. k[3]:lower() end
+  if Kind == 1 and not value:match("^%d+$") then return nil, "The channel's number, in digits: 1, 14, 702..." end
+  if Kind == 3 and not tonumber(value) then return nil, "How many seconds, as a number: 2, 3.5..." end
+  if k[2] == "plug:" then return "plug:" .. (value:gsub("[;:]", " ")) .. ":toggle" end
+  if Kind == 4 then
+    local dev = Named(value)
+    if not dev then                                    -- a name there's no board for yet makes one
+      dev = NewBoard(value)
+      Made = dev
+      return k[2] .. dev.id, nil, dev
+    end
+    value = dev.id
+  end
+  return k[2] .. (value:gsub(";", ","))
+end
+
+-- Open the page for the tile at a place on the screen (2 to 17).
+function OpenEdit(at)
+  local tile = TILES[at]
+  EditAt, Kind, EditSteps, Made = at, 1, {}, nil       -- (Made: a board this tile's steps have just made)
+  EditScript, EditLabel, EditAlways, EditTwice = tile.script, tile.label, tile.always == true, tile.twice == true
+  EditStyle = tile.style and { bg = tile.style.bg, fg = tile.style.fg, size = tile.style.size } or nil
+  for part in (tile.does or ""):gmatch("[^;]+") do
+    if trim(part) ~= "" then EditSteps[#EditSteps + 1] = trim(part) end
+  end
+  Vml("SetProperty", "lblEdit", "Text", Current.name .. ": place " .. (at - 1) .. " of " .. (PLACES - 1))
+  Vml("SetProperty", "txtName", "Text", tile.name or "")
+  Vml("SetProperty", "txtValue", "Text", "")
+  Vml("SetProperty", "lblEditNote", "Text", "")
+  Vml("SetProperty", "btnReset", "Content", Packaged(Current.id) and "Put this whole board back as it came" or "Remove this whole board")
+  ShowEdit()
+  Page("edit")
+end
+
+-- Back from that page to the tiles, still changing them.
+function BackToTiles()
+  Page("main")
+  Status(EDITING)
+end
+
+VERSION = Vml("GetProperty", "Buttons", "Version") or ""
+if VERSION == "" then VERSION = "0.7" end              -- (a phone page may not know its window's Version)
+LoadDrivers()
+
+-- A new install opens on Home (the first board); after that, on the board it was left on.
+Settings()
+LoadDevices()
+Current = Device(Kept("last", ""))
+Page("main")
+Vml("KeepAwake", "true")
+Listen()
+Head(true)
+Foot()
+Rest()
+if PACK and PACK.setup == "plugs" and TAPO_USER == "" then DoStep("open:plugs") end   -- a pack's first run: its account
+if PACK and PACK.setup == "tv" and TV_HOST == "" then DoStep("go:setup") end           -- or finding its TV
+LUA
+
+@Script Press
+Interpreter=lua
+<<LUA
+-- A press: a touch (on what, the engine says in event_control) or a sound. What it means depends on what the
+-- screen is doing, and on which ways of pressing Settings has switched on.
+local who = FromSound and "" or (Vml("GetSetting", "event_control") or "")
+local sound = FromSound
+FromSound = false
+if Shown ~= "main" then return end
+local at = tonumber(who:match("^t(%d+)$") or "")
+local tile = who == "btnCog" and Corner(Current) or (at and TILES[at]) or nil   -- the tile touched, if it was one
+if Armed and Armed ~= tile then                        -- a tile waiting for its second tap stands down at any other press
+  Armed, CogLeft = nil, 0
+  if State == "rest" then Status(Resting()) end
+end
+Notice = ""
+
+-- a press while a tile's steps are still being done stops them: one switch must always be able to
+if Routine and not Editing then
+  Routine = nil
+  Clock(Ticking)
+  Hold = HOLD_MS
+  if State == "rest" then Status("Stopped") end
+  return
+end
+
+-- while the tiles are being changed, a touch on one opens it, and the bar goes on to the next device
+if Editing then
+  local place = at
+  if who == "btnCog" then                              -- the cog: that's the changing done
+    Editing = false
+    Show(Current)
+    Listen()
+    Head(true)
+    return Rest()
+  elseif place == 1 then
+    local i = 1
+    for k, dev in ipairs(DEVICES) do if dev == Current then i = k end end
+    Show(DEVICES[i % #DEVICES + 1])
+  elseif place then
+    OpenEdit(place)
+  end
+  return
+end
+
+-- the head points and a press chooses (resting on a tile is disabled): the press is passed to whatever the head is
+-- pointing at, which then arrives here as a touch on that tile
+local always = tile ~= nil and not sound and (tile.always or HELPER)   -- this touch does its tile, whatever is switched on
+if HeadClick then
+  HeadClick = false
+elseif HEAD_PRESS and not always then
+  if Vml("HeadMouseClick") == "1" then HeadClick = true end
+  return
+end
+
+-- touching a tile, when that is on, does that tile at once: an ordinary remote
+if (DIRECT or always) and tile and not sound then
+  if tile.name and tile.ask ~= "" then                 -- (the bar and the cog are tiles like the rest)
+    if tile.twice and Armed ~= tile then               -- one that wants two taps: this was the first
+      Armed, CogLeft = tile, HEAD ~= "off" and 900 or 0   -- (with the head pointer on, the second must be quick: a finger's)
+      if State ~= "rest" then Rest() else Clock(Ticking) end
+      Status("Tap " .. (tile.say or tile.name) .. " again" .. (HEAD ~= "off" and ", quickly" or ""))
+      return
+    end
+    Armed, CogLeft = nil, 0
+    if Lit > 0 then Paint(Lit, "plain") end
+    Lit = at or 0
+    if at then Paint(at, "chosen") end
+    Status(tile.name)
+    if at and not tile.ask:match("^say:") and not tile.ask:match("^set:") and not tile.ask:match("^game:") then Say(tile.say or tile.name) end
+    Ask(tile)
+    if Shown ~= "main" or Editing then                 -- (the tile opened another page)
+      State, Lit = "rest", 0
+      return Status(Editing and EDITING or Resting())
+    end
+    State, Left, Hold = "flash", FLASH_MS, 0
+    Clock(true)
+  end
+  return
+end
+
+if not SCAN then return end                            -- the stepping highlight is off: only a touch on a tile does anything
+if not sound and not TOUCH then return end             -- touch anywhere is off
+if Hold > 0 then return end                            -- one press counts once, however long or shaky it is
+Hold = HOLD_MS
+if State == "rest" or State == "flash" then
+  if Lit > 0 then Paint(Lit, "plain") end
+  State, Left, Laps, Lit, At = "wait", START_MS, 0, 0, 0
+  Status("Starting...")
+  Clock(true)
+elseif State == "scan" then
+  Choose()
+elseif State == "again" then
+  Ask(TILES[Lit])
+  Left = AGAIN_MS
+end
+LUA
+
+@Script GameRemote
+Interpreter=lua
+<<LUA
+-- a stronger player's answer to a move a game asked for (games/host.lua)
+Host.Remote(args[1], args[2])
+LUA
+
+@Script Key
+Interpreter=lua
+<<LUA
+-- A key is a press: a switch plugged into the phone through a switch interface types one (Space or Enter, usually),
+-- and so does a keyboard. Held down, it is still one press. It counts whether or not touch anywhere is on.
+if (Vml("GetSetting", "event_repeat") or "") == "true" then return end
+local key = Vml("GetSetting", "event_key") or ""
+if key ~= "Space" and key ~= "Enter" and #key ~= 1 then return end
+if not KEYED then KEYED = true; Keep("keyed", "on") end  -- (remembered, so the status line can say "press the switch")
+FromSound = true                                       -- (like a sound: a press that is on no tile in particular)
+Vml("RunScript", "Press")
+LUA
+
+@Script Heard
+Interpreter=lua
+<<LUA
+-- From WatchSound: a sound that stood out from the room counts as a press. If the microphone can't be used
+-- (no permission, or not a phone), Buttons carries on without it.
+if args[1] == "sound" then
+  FromSound = true
+  Vml("RunScript", "Press")
+elseif Ears then
+  Ears = false
+  if State == "rest" and Shown == "main" then Status(Resting()) end
+end
+LUA
+
+@Script Tick
+Interpreter=lua
+<<LUA
+-- Ten times a second while anything is happening.
+if Host.busy() then Host.Tick() end                    -- a game: the tablet thinking, or a stronger player's answer awaited
+if PARTY then                                          -- a party: each light a new colour, every second and a half
+  PARTY.left = PARTY.left - 100
+  if PARTY.left <= 0 then
+    PARTY.left, PARTY.hue = 1500, (PARTY.hue + 67) % 360
+    for i, host in ipairs(PARTY.hosts) do
+      Tapo("colour:" .. ((PARTY.hue + (i - 1) * 120) % 360) .. ":100", host, "")
+    end
+  end
+end
+if CogLeft > 0 then                                    -- the second tap didn't come in time: the tile stands down
+  CogLeft = CogLeft - 100
+  if CogLeft <= 0 then
+    Armed = nil
+    if State == "rest" then Status(Resting()) end
+    Clock(Ticking)
+  end
+end
+if Routine then                                        -- a tile's steps: the next one, when the last has had its time
+  Routine.left = Routine.left - 100
+  if Routine.left <= 0 then
+    Routine.at = Routine.at + 1
+    local step = Routine.steps[Routine.at]
+    NowTile, NowBoard = Routine.tile, Routine.board
+    if step then
+      Routine.left = DoStep(step)
+    else
+      Routine = nil
+      Clock(Ticking)
+    end
+  end
+end
+if Hold > 0 then Hold = Hold - 100 end
+Left = Left - 100
+if Left > 0 then return end
+if State == "wait" then
+  State, Left = "scan", STEP_MS
+  Step()
+elseif State == "scan" then
+  if Step() then Laps = Laps + 1 end
+  if Laps >= LAPS then return Rest() end
+  Left = STEP_MS
+elseif State == "chosen" or State == "again" or State == "flash" then
+  Rest()
+end
+LUA
+
+@Script Sent
+Interpreter=lua
+<<LUA
+-- What came of asking an Android TV for a key. If it couldn't, the footer says why, in amber, until something
+-- works again. A TV that can't be reached may only have been given a new address: look for it once, and ask again.
+if args[1] == "ok" then
+  Trouble = ""
+elseif args[2] == "not paired" then
+  Trouble = "The TV doesn't know this phone yet: Settings, TV and tiles, Pair with the TV"
+elseif not Again and LastStep ~= "" then
+  Again = true
+  Vml("AndroidTv", "find", "", "", "Moved")
+  return
+else
+  Trouble = (args[2] or "") ~= "" and args[2] or "The TV couldn't be reached."
+end
+Foot()
+LUA
+
+@Script Found
+Interpreter=lua
+<<LUA
+-- What Find the TV found (the app looks for Android TVs, Rokus and Samsungs; a Panasonic's driver looks for those).
+local sets, problem = json.decode(args[1] or ""), ""
+if type(sets) ~= "table" then sets, problem = {}, (args[2] or "") ~= "" and args[2] or "Couldn't look for a TV." end
+local driver = DRIVERS.panasonic
+if not (driver and Lan and Lan.works()) then return FoundSets(sets, problem) end
+Note("Looking for a Panasonic too...")
+driver.find(function(list)
+  for _, tv in ipairs(list) do
+    sets[#sets + 1] = { kind = "panasonic", host = tv.host, pin = tv.pin,
+                        name = (tv.name ~= "" and tv.model ~= "" and tv.name ~= tv.model) and (tv.name .. " (" .. tv.model .. ")") or (tv.model ~= "" and tv.model or tv.name) }
+  end
+  FoundSets(sets, problem)
+end)
+LUA
+
+@Script SentWeb
+Interpreter=lua
+<<LUA
+-- What came of asking a Roku TV for a key (it is asked over the web).
+Trouble = (args[2] or "") == "" and "" or "The TV couldn't be reached."
+Foot()
+LUA
+
+@Script Moved
+Interpreter=lua
+<<LUA
+-- The TV couldn't be reached, so the network was searched: if a TV of the same kind is at another address, it has
+-- probably only been given a new one. Remember it and ask again (once).
+local sets = json.decode(args[1] or "")
+if type(sets) == "table" then
+  for _, set in ipairs(sets) do
+    if set.kind == TV_KIND and set.host ~= TV_HOST then
+      Keep("tv_host", set.host)
+      Settings()
+      DoStep(LastStep)
+      Again = true                                   -- (once: two sets must not send it to and fro)
+      return
+    end
+  end
+end
+Trouble = "The TV couldn't be reached. Is it on?"
+Foot()
+LUA
+
+@Script Known
+Interpreter=lua
+<<LUA
+-- An Android TV, just found, was asked whether it knows this phone.
+if args[1] == "ok" then
+  Note("Found your Android TV, and it knows this phone. Try a tile.")
+elseif args[2] == "not paired" then
+  Note("Found an Android TV. It hasn't met this phone: choose Pair with the TV.")
+else
+  Note("Found an Android TV at " .. TV_HOST .. ", but: " .. tostring(args[2]))
+end
+LUA
+
+@Script Paired
+Interpreter=lua
+<<LUA
+-- Pairing, in two steps: the TV shows a code ("code"), and the code is sent back ("paired").
+local function board(id)                               -- on to a board, with nothing lit
+  local dev = Named(id)
+  if dev and Shown == "main" and not Editing then Show(dev); Rest() end
+end
+if args[1] == "code" then
+  Pairing, Code = true, ""
+  board("pair")
+  Note("The TV is showing a code. Choose its six characters.")
+elseif args[1] == "paired" then
+  Pairing = false
+  board("setup")
+  Note("Paired. Try a tile.")
+elseif Pairing and (args[2] or ""):find("isn't the code") and not (args[2] or ""):find("refused") then
+  Code = ""
+  Note(args[2] .. " Try it again.")
+else
+  Pairing = false
+  Note((args[2] or "") ~= "" and args[2] or "The TV didn't answer.")
+end
+LUA
+
+@Script DriversGot
+Interpreter=lua
+<<LUA
+-- The latest drivers, fetched with the tiles: kept if every one of them is Lua that reads, and used from now.
+local all = json.decode(args[1] or "")
+if type(all) ~= "table" or type(all.lan) ~= "string" then return end
+for _, text in pairs(all) do
+  if type(text) ~= "string" or not load(text) then return end
+end
+Keep("drivers", args[1])
+Keep("drivers_for", VERSION)
+LoadDrivers()
+LUA
+
+@Script Tiles
+Interpreter=lua
+<<LUA
+-- The latest tiles, fetched: every device there is taken, except any changed on this phone, which stay as they are.
+local all = json.decode(args[1] or "")
+if type(all) ~= "table" or #all == 0 then
+  return Note("Couldn't fetch the tiles" .. ((args[2] or "") ~= "" and (": " .. args[2]) or ". Is the phone online?"))
+end
+local ids, took, kept = {}, 0, 0
+for _, dev in ipairs(all) do
+  if type(dev) == "table" and type(dev.id) == "string" and type(dev.tiles) == "table" then
+    ids[#ids + 1] = dev.id
+    if Kept("mine_" .. dev.id, "") == "1" then
+      kept = kept + 1
+    else
+      Keep("dev_" .. dev.id, json.encode(dev))
+      took = took + 1
+    end
+  end
+end
+local had, seen = json.decode(Kept("devs", "")), {}        -- (boards made on this phone stay, after the fetched ones)
+for _, id in ipairs(ids) do seen[id] = true end
+if type(had) == "table" then
+  for _, id in ipairs(had) do if type(id) == "string" and not seen[id] then ids[#ids + 1] = id; seen[id] = true end end
+end
+Keep("devs", json.encode(ids))
+Keep("boards_for", VERSION)
+local showing = Current.id
+LoadDevices()
+Current = Device(showing)
+if Shown == "main" and not Editing then Show(Current) end
+Note(took .. " boards fetched" .. (kept > 0 and ("; " .. kept .. " changed on this phone left alone") or "") .. ".")
+LUA
+
+@Script EditKind
+Interpreter=lua
+<<LUA
+-- The "Does:" button: on to the next kind of step.
+Kind = Kind % #KINDS + 1
+Vml("SetProperty", "lblEditNote", "Text", "")
+ShowEdit()
+LUA
+
+@Script SaveTile
+Interpreter=lua
+<<LUA
+-- Save: the tile becomes what the page says, on this phone from now on. With no steps added yet, the one the
+-- page is showing is taken, if it's complete: so a tile that does one thing needs only Save.
+local name = ((Vml("GetProperty", "txtName", "Text") or "") :gsub("^%s+", ""):gsub("%s+$", ""))
+if name == "" then return Vml("SetProperty", "lblEditNote", "Text", "Give the tile something to say on it.") end
+if #EditSteps == 0 and not EditScript then
+  local step, why = Pending()
+  if step then AddSteps(step)
+  elseif Kind >= SCRIPT_KIND and (Vml("GetProperty", "txtValue", "Text") or "") ~= "" then
+    return Vml("SetProperty", "lblEditNote", "Text", why)   -- (written out, with something that isn't known: say so)
+  end
+end
+Current.tiles[EditAt - 1] = Tile(name, table.concat(EditSteps, "; "), EditScript, EditLabel, EditStyle, EditAlways, EditTwice)
+SaveDevice(Current)
+if Made then Current, Made = Made, nil end            -- a board was made for this tile: on to it, to give it tiles
+BackToTiles()
+LUA
+
+@Script ClearTile
+Interpreter=lua
+<<LUA
+-- Leave this place empty.
+Current.tiles[EditAt - 1] = {}
+SaveDevice(Current)
+BackToTiles()
+LUA
+
+@Script ResetDevice
+Interpreter=lua
+<<LUA
+-- Put this device back as it came: forget what was changed (and what was fetched) for it on this phone.
+Keep("dev_" .. Current.id, "")
+Keep("mine_" .. Current.id, "")
+local showing = Current.id
+LoadDevices()
+Current = Device(showing)
+BackToTiles()
+LUA
+
+@Script BackEdit
+Interpreter=lua
+<<LUA
+BackToTiles()
+LUA
+
+@Script AddStep
+Interpreter=lua
+<<LUA
+-- Add this step: what the page is showing joins the tile's steps.
+local step, why, made = Pending()
+if not step then return Vml("SetProperty", "lblEditNote", "Text", why) end
+AddSteps(step)
+Vml("SetProperty", "txtValue", "Text", "")
+Vml("SetProperty", "lblEditNote", "Text", made and ("A new board, " .. made.name .. ", was made. Save, and you'll be on it to give it tiles.") or "")
+ShowEdit()
+LUA
+
+@Script UndoStep
+Interpreter=lua
+<<LUA
+-- Remove last step (its script counts as the last).
+if EditScript then EditScript = nil else EditSteps[#EditSteps] = nil end
+ShowEdit()
+LUA
+
+@Script Help
+Interpreter=lua
+<<LUA
+-- The ? on Settings and on the page for changing a tile: what a tile's steps can be, with examples.
+HelpFrom = (Vml("GetSetting", "event_control") or "") == "btnHelpE" and "edit" or "main"
+Page("help")
+LUA
+
+@Script HelpBack
+Interpreter=lua
+<<LUA
+Page(HelpFrom)
+LUA
+
+@Script EditAlways
+Interpreter=lua
+<<LUA
+-- Always touchable: a touch on this tile does it, even when touching a tile is otherwise off.
+EditAlways = not EditAlways
+ShowEdit()
+LUA
+
+@Script EditColour
+Interpreter=lua
+<<LUA
+-- The colour button: on to the next colour for this tile (the first is none of its own: as its board has it).
+local at = 1
+for i, c in ipairs(COLOURS) do if EditStyle and c[2] == EditStyle.bg then at = i end end
+local colour = COLOURS[at % #COLOURS + 1]
+EditStyle = EditStyle or {}
+EditStyle.bg = colour[2]
+if not next(EditStyle) then EditStyle = nil end
+ShowEdit()
+LUA
+
+@Script PlugsFind
+Interpreter=lua
+<<LUA
+-- Find the plugs: keep the account, and ask the phone to look for its devices on this network.
+local function trim(v) return ((v or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+local user, pass = trim(Vml("GetProperty", "txtPUser", "Text")), Vml("GetProperty", "txtPPass", "Text") or ""
+if user == "" or pass == "" then return ShowPlugs("Fill in the email and the password first.") end
+Keep("tapo_user", user)
+Keep("tapo_pass", pass)
+Settings()
+Vml("SetProperty", "lblPNote", "Text", "Looking for plugs on this Wi-Fi (up to half a minute)...")
+TAPO_USER, TAPO_PASS = user, pass
+Tapo("find", "", "PlugsFound")
+LUA
+
+@Script PlugsFound
+Interpreter=lua
+<<LUA
+-- What the search for plugs found (asked for from the plugs page, or because one had moved).
+local found = json.decode(args[1] or "")
+if type(found) == "table" then
+  local plugs = {}
+  for _, plug in ipairs(found) do
+    if type(plug) == "table" and plug.host then plugs[#plugs + 1] = { name = plug.name ~= "" and plug.name or plug.host, host = plug.host, model = plug.model } end
+  end
+  if #plugs > 0 or Shown == "plugs" then Keep("plugs", json.encode(plugs)) end
+  Settings()
+end
+if Shown == "plugs" then
+  if type(found) ~= "table" then return ShowPlugs((args[2] or "") ~= "" and args[2] or "Couldn't look for plugs.") end
+  return ShowPlugs(#found == 0 and "None answered. Are they on this Wi-Fi, and is Third-Party Compatibility on in the Tapo app?" or (#found .. " found."))
+end
+if PlugAgain and PlugStep ~= "" then                    -- a plug had moved: ask again, now it has been looked for
+  local plug = PlugNamed(PlugStep)
+  if plug then return Tapo(PlugAsk, plug.host, "Plugged") end
+  Trouble = "The plug couldn't be reached. Is it plugged in?"
+  Foot()
+end
+LUA
+
+@Script Plugged
+Interpreter=lua
+<<LUA
+-- What came of asking a plug. One that can't be reached may only have a new address: look once, and ask again.
+if args[1] == "on" or args[1] == "off" then
+  Trouble = ""
+  if args[1] == "on" and (PlugAsk == "on" or PlugAsk == "toggle") then PartyOn(PlugHosts or {}) end
+  if #LightRest == 0 then NowOn(PlugHosts, args[1] == "on") end
+elseif args[2] == "not yours" then
+  Trouble = "The plug doesn't know that TP-Link account (Settings, Smart plugs)"
+elseif not PlugAgain and PlugStep ~= "" then
+  PlugAgain = true
+  return Tapo("find", "", "PlugsFound")
+else
+  Trouble = (args[2] or "") ~= "" and args[2] or "The plug couldn't be reached."
+end
+Foot()
+LUA
+
+@Script LightsFollow
+Interpreter=lua
+<<LUA
+-- All the lights together: the first has been switched, and the rest go the way it went.
+if args[1] == "on" or args[1] == "off" then
+  for _, host in ipairs(LightRest or {}) do Tapo(args[1], host, "Plugged") end
+  if args[1] == "on" then PartyOn(PlugHosts or {}) end
+  NowOn(PlugHosts, args[1] == "on")
+  Trouble = ""
+else
+  Trouble = (args[2] or "") ~= "" and args[2] or "The light couldn't be reached."
+end
+LightRest = {}
+Foot()
+LUA
+
+@Script PlugsEye
+Interpreter=lua
+<<LUA
+-- The eye: show the password as it is typed, or hide it again.
+PassShown = not PassShown
+Vml("SetProperty", "txtPPass", "IsPassword", PassShown and "false" or "true")
+Vml("SetProperty", "btnPEye", "Foreground", PassShown and "#FACC15" or "#9CA3AF")
+LUA
+
+@Script PlugsBack
+Interpreter=lua
+<<LUA
+-- Back from the plugs page to the tiles.
+Page("main")
+Listen()
+Head(true)
+Rest()
+LUA

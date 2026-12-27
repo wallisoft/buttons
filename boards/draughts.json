@@ -1,0 +1,10 @@
+{
+ "id": "draughts",
+ "name": "Draughts",
+ "game": "draughts",
+ "bar": {
+  "name": "Games",
+  "do": "go:games"
+ },
+ "tiles": []
+}

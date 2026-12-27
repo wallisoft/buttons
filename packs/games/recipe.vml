@@ -1,0 +1,11 @@
+# BoredGames: a pack of Buttons (the Games board and its nine games, touched like any game; one press, a sound or the
+# head pointer are a cog away). In Bob: the project's name > "From a folder..." > this folder. tools/pack.py makes
+# BoredGames.vml from pack.json. (What Bob builds and runs is found from the top of the repo, where its commands run.)
+
+@Recipe BoredGames
+Version=BoredGames.vml:Version
+
+@Build Android
+Machine=here
+Kind=apk
+Form=packs/games/BoredGames.vml

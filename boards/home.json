@@ -31,7 +31,10 @@
    "name": "Lamp and light",
    "do": "go:lamp"
   },
-  {},
+  {
+   "name": "Games",
+   "do": "go:games"
+  },
   {
    "name": "What's the time?",
    "do": "",

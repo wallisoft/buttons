@@ -66,6 +66,9 @@ def main(argv):
     folder = HERE / "boards"
     devs = [json.loads((folder / name).read_text(encoding="utf-8")) for name in json.loads((folder / "index.json").read_text())]
     for dev in devs:
+        if dev.get("game"):                                  # (a game's squares are made as it is played: games/host.lua)
+            dev.setdefault("tiles", [])
+            continue
         if len(dev["tiles"]) != 16:
             sys.exit(f"{dev['id']}: {len(dev['tiles'])} tiles; there are 16 places (use {{}} for an empty one)")
     packed = json.dumps(devs, ensure_ascii=False)
@@ -78,9 +81,18 @@ def main(argv):
     (dfolder / "all.json").write_text(drivers, encoding="utf-8")
     if "]==]" in packed:
         sys.exit("a board has ]==] in it, which can't be carried")
+    # the games (games/*.lua, as games/index.json lists them) and their host, carried the same way but never fetched:
+    # rules are code, and code comes with the app
+    gfolder = HERE / "games"
+    games = json.dumps({name: (gfolder / (name + ".lua")).read_text(encoding="utf-8") for name in json.loads((gfolder / "index.json").read_text())}, ensure_ascii=False)
+    host = (gfolder / "host.lua").read_text(encoding="utf-8")
+    if "]==]" in games + host:
+        sys.exit("a game has ]==] in it, which can't be carried")
     lines = [BEGIN + " (made from boards/*.json by tools/boards.py: change those, not this)",
              'json = json or require("dkjson")', "PACKAGED = json.decode([==[" + packed + "]==])",
-             "DRIVERSRC = json.decode([==[" + drivers + "]==])", END]
+             "DRIVERSRC = json.decode([==[" + drivers + "]==])",
+             "GAMESRC = json.decode([==[" + games + "]==])",
+             "assert(load([==[" + host + "]==], \"=host\", \"t\"))()", END]
     block = "\n".join(lines)
     form = HERE / "Buttons.vml"
     text = form.read_text(encoding="utf-8")

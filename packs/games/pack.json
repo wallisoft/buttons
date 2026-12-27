@@ -1,0 +1,38 @@
+{
+ "name": "BoredGames",
+ "version": "0.7",
+ "icon": "icon.png",
+ "start": {
+  "scan": "off",
+  "direct": "on",
+  "voice": "off"
+ },
+ "boards": [
+  "games",
+  "draughts",
+  "four",
+  "pairs",
+  "reversi",
+  "noughts",
+  "chess",
+  "battleships",
+  "solitaire",
+  "slide"
+ ],
+ "change": {
+  "games": {
+   "name": "BoredGames",
+   "corner": {
+    "name": "⚙",
+    "do": "",
+    "script": "Go('settings'); Helper()",
+    "always": true,
+    "twice": true,
+    "style": {
+     "bg": "#111827",
+     "fg": "#9CA3AF"
+    }
+   }
+  }
+ }
+}

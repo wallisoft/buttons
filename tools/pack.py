@@ -93,7 +93,7 @@ def make(folder):
             board["id"] = "home"
             if "bar" not in pack.get("change", {}).get(board_id, {}):     # (Buttons' own bar leads to Buttons' Home: not here;
                 board.pop("bar", None)                                    #  one the pack gives its first board is kept)
-        if len(board["tiles"]) != 16:
+        if not board.get("game") and len(board["tiles"]) != 16:
             sys.exit(f"{folder.name}: {board_id} has {len(board['tiles'])} tiles; there are 16 places")
         boards.append(board)
     # everything else Buttons can do comes too, out of the way: the boards for setting up (Settings and what it
@@ -110,13 +110,14 @@ def make(folder):
     engine = re.search(r"^Version=(\S+)", text, re.M).group(1)
     a, b = text.index(BEGIN), text.index(END)
     drivers = next(line for line in text[a:b].splitlines() if line.startswith("DRIVERSRC = "))
+    code = text[text.index("GAMESRC = ", a):b]               # (the games and their host, as Buttons carries them)
     says = {"name": name, "engine": engine, "setup": pack.get("setup", ""), "touch": pack.get("touch") is True, "start": opening(folder, pack),
             "tiles": f"https://raw.githubusercontent.com/wallisoft/buttons/main/packs/{folder.name}/all.json"}
     packed, said = json.dumps(boards, ensure_ascii=False), json.dumps(says, ensure_ascii=False)
     if "]==]" in packed + said:
         sys.exit(f"{folder.name}: a board has ]==] in it, which can't be carried")
     block = "\n".join([BEGIN + f" (the {name} pack: made from packs/{folder.name}/pack.json by tools/pack.py)", 'json = json or require("dkjson")',
-                       "PACKAGED = json.decode([==[" + packed + "]==])", drivers, "PACK = json.decode([==[" + said + "]==])", ""])
+                       "PACKAGED = json.decode([==[" + packed + "]==])", drivers, "PACK = json.decode([==[" + said + "]==])", code.rstrip("\n"), ""])
     text = text[:a] + block + text[b:]
 
     def once(pattern, new):

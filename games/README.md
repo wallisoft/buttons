@@ -1,0 +1,47 @@
+# Games
+
+A game is one Lua file of rules here, and a board that names it. The rules know nothing of screens, switches or
+pressing: `host.lua` turns the game as it stands into the board's tiles, and Buttons does the rest, so every way of
+pressing Buttons has (touch, one press, a sound, the head pointer, a switch) works in every game.
+
+## What a rules file answers
+
+    local G = { id = "noughts", name = "Noughts and Crosses", players = { "Crosses", "Noughts" } }
+    function G.start(opt)        -- a new game: a table with b (the squares, row by row) and turn (1 or 2)
+    function G.moves(s)          -- every move that can be made now: { to = square } or { from = square, to = square }
+    function G.play(s, m)        -- the game after that move (a new table: s is left alone)
+    function G.over(s, moves)    -- nil while it goes on; else { winner = 1, 2 or 0 (a draw), why = "three in a row" }
+    function G.piece(s, i)       -- what is on square i, to draw: its mark and whose (nil: nothing)
+    function G.dark(i)           -- whether square i is one of the dark ones
+    return G
+
+That is a whole game. Any of these make it better:
+
+    G.size(s)        columns, rows (eight by eight unless it says)
+    G.score(s, me)   how good the board is for a player: then the tablet can play it (G.level: how far it looks ahead)
+    G.say(s, m, after)   a move in words, said aloud
+    G.words = { piece = "a peg", to = "where it jumps to" }      what the status line asks for
+    G.look = { light =, dark =, to =, lit =, marks = { "#...", "#..." } }    its colours
+    G.tile(s, i)     a square's own colour (a card showing, a counter)
+    G.alone, G.solo, G.hidden, G.sizes, G.levels, G.aim, G.sweep, G.alert: see pairs.lua, slide.lua, chess.lua, four.lua
+
+`noughts.lua` is the shortest to read (56 lines); `four.lua` is the next step up.
+
+## Adding one
+
+1. Copy `noughts.lua` to `snap.lua` and change its rules. Try them with no screen at all: `lua tests/rules.lua`-style
+   checks (start a game, ask for the moves, play one, see who has won).
+2. Add its name to `games/index.json`.
+3. Give it a board, `boards/snap.json`: `{ "id": "snap", "name": "Snap", "game": "snap", "bar": { "name": "Games", "do": "go:games" }, "tiles": [] }`,
+   list that in `boards/index.json`, and put a tile for it on `boards/games.json`: `{ "name": "Snap", "do": "go:snap" }`.
+4. `python3 tools/boards.py` puts it all in the app (and in every pack).
+
+Rules come with the app, from this folder: a board fetched as "the latest tiles" can name a game the app already
+has, but cannot bring one.
+
+## What fits, and what does not yet
+
+A game here is turns on a grid: someone chooses a square (or a piece, then a square), and the game moves on. Draughts,
+chess, pairs, patience games, battleships, word and number puzzles all fit. A game of speed does not yet: Snap is
+won by whoever shouts first, and nothing here happens until somebody chooses. (Turn-taking Snap, where each player in
+turn says "snap" or "no", would fit today.)

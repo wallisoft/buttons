@@ -1,0 +1,10 @@
+{
+ "id": "noughts",
+ "name": "Noughts and Crosses",
+ "game": "noughts",
+ "bar": {
+  "name": "Games",
+  "do": "go:games"
+ },
+ "tiles": []
+}

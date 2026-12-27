@@ -124,12 +124,16 @@ the width (up to eight by eight), with up to four ordinary tiles beneath. A tile
 and is not greyed for it (a square of a board), and the highlight steps past it. Without `grid` a board is the
 sixteen places it always was. (`tests/grid.js` shows one.)
 
+A board can be a game: `"game": "four"` and it is played on by `games/four.lua`, a file of rules that knows nothing
+of screens (there are nine, on the Games board). `games/README.md` says what a rules file answers and how to add one.
+
 A pack also says how it begins: `start` in `pack.json` gives any of Buttons' settings an opening value for that pack
 (`"start": { "scan": "off", "direct": "on", "voice": "off" }`: an ordinary touch remote, no stepping, no speech), and
 `setup` says what its first run opens (`plugs`: the smart-plug account; `tv`: finding the TV). So the same boards can
 be one app for one press and another for everybody else; Settings can still change any of it afterwards.
 `tools/pack.py` lists the settings and checks a pack's against them.
 
+`packs/games/` is BoredGames: the Games board and its nine games as an app of its own, touched like any game.
 `packs/tv/` is TV Remote: the TV board and the radio, touched like an ordinary remote. `packs/lights/` was the first: two big tiles, a lamp and a light, on and off, with the dimmer, the colours and a
 party behind the sun. Everything else Buttons can do is still there, out of the way: a cog on the second board leads to Settings, and from
 there to smart plugs, changing the tiles, and the latest tiles and drivers (so a new kind of device needs no new app).

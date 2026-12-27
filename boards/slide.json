@@ -1,0 +1,10 @@
+{
+ "id": "slide",
+ "name": "Sliding Puzzle",
+ "game": "slide",
+ "bar": {
+  "name": "Games",
+  "do": "go:games"
+ },
+ "tiles": []
+}

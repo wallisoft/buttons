@@ -1,0 +1,49 @@
+{
+ "id": "games",
+ "name": "Games",
+ "tiles": [
+  {
+   "name": "Draughts",
+   "do": "go:draughts"
+  },
+  {
+   "name": "Four in a Row",
+   "do": "go:four"
+  },
+  {
+   "name": "Pairs",
+   "do": "go:pairs"
+  },
+  {
+   "name": "Reversi",
+   "do": "go:reversi"
+  },
+  {
+   "name": "Noughts and Crosses",
+   "do": "go:noughts"
+  },
+  {
+   "name": "Chess",
+   "do": "go:chess"
+  },
+  {
+   "name": "Battleships",
+   "do": "go:battleships"
+  },
+  {
+   "name": "Solitaire",
+   "do": "go:solitaire"
+  },
+  {
+   "name": "Sliding Puzzle",
+   "do": "go:slide"
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
+}

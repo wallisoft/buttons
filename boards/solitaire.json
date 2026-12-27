@@ -1,0 +1,10 @@
+{
+ "id": "solitaire",
+ "name": "Solitaire",
+ "game": "solitaire",
+ "bar": {
+  "name": "Games",
+  "do": "go:games"
+ },
+ "tiles": []
+}

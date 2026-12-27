@@ -1,0 +1,10 @@
+{
+ "id": "reversi",
+ "name": "Reversi",
+ "game": "reversi",
+ "bar": {
+  "name": "Games",
+  "do": "go:games"
+ },
+ "tiles": []
+}

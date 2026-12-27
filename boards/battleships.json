@@ -1,0 +1,10 @@
+{
+ "id": "battleships",
+ "name": "Battleships",
+ "game": "battleships",
+ "bar": {
+  "name": "Games",
+  "do": "go:games"
+ },
+ "tiles": []
+}
