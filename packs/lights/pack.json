@@ -28,5 +28,8 @@
    }
   }
  },
- "touch": true
+ "touch": true,
+ "hide": [
+  "TV and tiles"
+ ]
 }

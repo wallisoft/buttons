@@ -8,7 +8,7 @@ const under = () => { const out = []; for (let i = 2; i <= 69; i++) if (isOn(btn
 const look = name => [() => tap(name), null, () => note(name + ": " + tilesOn() + " tiles, " + marked() + " marked || " + stat() + " || beneath: " + under())];
 const back = [() => tap("‹"), null];
 const steps = [
-  () => tap("⚙"), () => tap("⚙"), () => tap("Touch a tile:"), () => tap("‹"),
+  () => tap("⚙"), () => tap("⚙"), () => tap("Ways to press"), () => tap("Touch a tile:"), () => tap("‹"), () => tap("‹"),
   () => tap("Games"), null,
   ...look("Draughts"), () => btn(42).click(), null, () => note("  a piece picked: " + stat()), () => btn(35).click(), null, null, null, null, null, () => note("  moved, and the answer: " + marked() + " marked || " + stat()), ...back,
   ...look("Pairs"), () => btn(2).click(), null, () => btn(3).click(), null, () => note("  two cards turned: " + btn(2).textContent.trim() + " " + btn(3).textContent.trim() + " || " + stat()), ...back,

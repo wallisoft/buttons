@@ -24,6 +24,8 @@ A pack is a folder, packs/NAME/, with pack.json:
                          head    off/on;  head_how dwell/blink/mouth;  head_x, head_y 1 to 10;  head_dwell ms;
                          head_reach, head_pull 0 to 5
     touch            (optional) true: the same as "direct": "on" in start (kept for packs written before start)
+    hide             (optional) tiles of the boards for setting up that this pack has no use for, by name:
+                     [ "TV and tiles", "Smart plugs" ] and they are not on its Settings
     site             (optional) its name at vml.onl, for the Website card
 
 and this writes packs/NAME/NAME.vml (the whole app: Buttons.vml as it is, with those boards, and the boards for
@@ -102,6 +104,7 @@ def make(folder):
         board = json.loads((HERE / "boards" / file).read_text(encoding="utf-8"))
         if board.get("helper") and board["id"] not in pack["boards"]:
             board = steps(board, start)
+            board["tiles"] = [({} if t.get("name") in (pack.get("hide") or []) else t) for t in board["tiles"]]
             if pack.get("setup") == "tv" and board["id"] == "setup":      # where a TV pack's first run lands: its way
                 board["bar"] = {"name": boards[0]["name"], "do": "go:home"}   # back is to the remote, not to Settings
             boards.append(board)

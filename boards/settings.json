@@ -1,72 +1,49 @@
 {
-  "id": "settings",
-  "name": "Settings",
-  "about": "Every setting, as tiles, so they can be changed the same way as anything else is chosen. The cog (two taps) comes here with a helper's touch: touching a tile does it, whichever ways of pressing are on.",
-  "tiles": [
-    {
-      "name": "Say the names",
-      "do": "set:voice"
-    },
-    {
-      "name": "Sound switch",
-      "do": "set:sound"
-    },
-    {
-      "name": "Head pointer",
-      "do": "set:head"
-    },
-    {
-      "name": "Centre the head pointer",
-      "do": "set:head:centre"
-    },
-    {
-      "name": "Highlight faster",
-      "do": "set:step:faster"
-    },
-    {
-      "name": "Highlight slower",
-      "do": "set:step:slower"
-    },
-    {
-      "name": "Set up the head pointer",
-      "do": "go:head"
-    },
-    {
-      "name": "Help",
-      "do": "open:help"
-    },
-    {
-      "name": "Highlight steps",
-      "do": "set:scan"
-    },
-    {
-      "name": "Touch anywhere",
-      "do": "set:touch"
-    },
-    {
-      "name": "Touch a tile",
-      "do": "set:direct"
-    },
-    {
-      "name": "Change the tiles",
-      "do": "open:tiles"
-    },
-    {
-      "name": "TV and tiles",
-      "do": "go:setup"
-    },
-    {
-      "name": "Sound needed, less",
-      "do": "set:level:less"
-    },
-    {
-      "name": "Sound needed, more",
-      "do": "set:level:more"
-    },
-    {
-      "name": "Smart plugs",
-      "do": "open:plugs"
-    }
-  ],
-  "helper": true
+ "id": "settings",
+ "name": "Settings",
+ "helper": true,
+ "big": true,
+ "style": {
+  "size": 22
+ },
+ "about": "What the cog opens: a short list. How it is pressed (one press, a sound, the head pointer), changing the tiles, the devices, the latest tiles, help, and which Buttons this is.",
+ "tiles": [
+  {
+   "name": "Ways to press",
+   "do": "go:press"
+  },
+  {
+   "name": "Change the tiles",
+   "do": "open:tiles"
+  },
+  {
+   "name": "TV and tiles",
+   "do": "go:setup"
+  },
+  {
+   "name": "Smart plugs",
+   "do": "open:plugs"
+  },
+  {
+   "name": "Get the latest tiles",
+   "do": "tiles:fetch"
+  },
+  {
+   "name": "Help",
+   "do": "open:help"
+  },
+  {
+   "name": "About",
+   "script": "Note((PACK and (PACK.name .. ' ' .. VERSION .. ', made from Buttons ' .. tostring(PACK.engine)) or ('Buttons ' .. VERSION)) .. '  ·  buttons.vml.onl')"
+  },
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {},
+  {}
+ ]
 }

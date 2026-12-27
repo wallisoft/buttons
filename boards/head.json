@@ -3,8 +3,8 @@
   "name": "Head pointer",
   "about": "Setting the head pointer up, as tiles: each shows how it now stands.",
   "bar": {
-    "name": "Settings",
-    "do": "go:settings"
+    "name": "Ways to press",
+    "do": "go:press"
   },
   "tiles": [
     {

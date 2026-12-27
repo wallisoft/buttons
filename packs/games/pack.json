@@ -35,5 +35,9 @@
     }
    }
   }
- }
+ },
+ "hide": [
+  "TV and tiles",
+  "Smart plugs"
+ ]
 }

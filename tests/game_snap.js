@@ -3,7 +3,7 @@
 const btn = i => document.querySelector('[data-name="t' + i + '"]') || document.getElementById("t" + i);
 const cards = () => btn(2).textContent.trim() + " | " + btn(3).textContent.trim();
 const steps = [
-  () => tap("⚙"), () => tap("⚙"), () => tap("Touch a tile:"), () => tap("‹"),
+  () => tap("⚙"), () => tap("⚙"), () => tap("Ways to press"), () => tap("Touch a tile:"), () => tap("‹"), () => tap("‹"),
   () => tap("Games"), null, () => tap("Snap"), null,
   () => note("opened: [" + cards() + "] || " + stat()),
   null, null, null, null, null, null, () => note("two seconds on: [" + cards() + "]"),

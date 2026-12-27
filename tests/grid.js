@@ -7,7 +7,7 @@ const tilesOn = () => { let n = 0; for (let i = 2; i <= 69; i++) if (isOn(btn(i)
 const boxOf = i => { const r = btn(i).getBoundingClientRect(), p = btn(2).getBoundingClientRect(); return Math.round(r.left - p.left) + "," + Math.round(r.top - p.top) + " " + Math.round(r.width) + "x" + Math.round(r.height); };
 const steps = [
   () => note("home: " + tilesOn() + " tiles on show"),
-  () => tap("⚙"), () => tap("⚙"), () => tap("Touch a tile:"), () => tap("‹"),          // (a helper's touch, as tests/tiles.js does it)
+  () => tap("⚙"), () => tap("⚙"), () => tap("Ways to press"), () => tap("Touch a tile:"), () => tap("‹"), () => tap("‹"),          // (a helper's touch, as tests/tiles.js does it)
   () => tap("Settings"), () => tap("TV and tiles"), () => tap("Get the latest tiles"), null, null, null,
   () => note("fetched: " + stat()),
   () => tap("‹"), () => tap("‹"), () => snap("home again"),

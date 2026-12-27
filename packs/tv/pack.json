@@ -39,5 +39,8 @@
     "do": "go:tv"
    }
   }
- }
+ },
+ "hide": [
+  "Smart plugs"
+ ]
 }

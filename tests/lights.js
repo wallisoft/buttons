@@ -1,5 +1,5 @@
 // Lights: bulbs by name and all together, dimming, colours, a party and its end; a light that isn't there.
-const steps = [() => tap("⚙"), () => tap("⚙"), () => tap("Touch a tile:"), () => tap("‹"),
+const steps = [() => tap("⚙"), () => tap("⚙"), () => tap("Ways to press"), () => tap("Touch a tile:"), () => tap("‹"), () => tap("‹"),
   () => tap("Lights"), () => tap("Lamp"), () => note("no account yet: " + vis().slice(-1)[0]), () => tap("‹"), () => tap("‹"),
   () => tap("Settings"), () => tap("Smart plugs"), () => type(0, "me@example.com"), () => type(1, "right"), () => tap("Find the plugs"), null,
   () => note("found: " + vis().slice(-2, -1)[0]), () => tap("Back"), () => tap("‹"),

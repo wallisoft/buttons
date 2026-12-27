@@ -1,0 +1,64 @@
+{
+ "id": "press",
+ "name": "Ways to press",
+ "about": "How Buttons is pressed, and what it says: one press and its highlight, a touch, a sound, the head pointer, the voice. Each a tile, so they are changed the same way as anything else is chosen.",
+ "tiles": [
+  {
+   "name": "Say the names",
+   "do": "set:voice"
+  },
+  {
+   "name": "Sound switch",
+   "do": "set:sound"
+  },
+  {
+   "name": "Head pointer",
+   "do": "set:head"
+  },
+  {
+   "name": "Centre the head pointer",
+   "do": "set:head:centre"
+  },
+  {
+   "name": "Highlight faster",
+   "do": "set:step:faster"
+  },
+  {
+   "name": "Highlight slower",
+   "do": "set:step:slower"
+  },
+  {
+   "name": "Set up the head pointer",
+   "do": "go:head"
+  },
+  {},
+  {
+   "name": "Highlight steps",
+   "do": "set:scan"
+  },
+  {
+   "name": "Touch anywhere",
+   "do": "set:touch"
+  },
+  {
+   "name": "Touch a tile",
+   "do": "set:direct"
+  },
+  {},
+  {},
+  {
+   "name": "Sound needed, less",
+   "do": "set:level:less"
+  },
+  {
+   "name": "Sound needed, more",
+   "do": "set:level:more"
+  },
+  {}
+ ],
+ "helper": true,
+ "bar": {
+  "name": "Settings",
+  "do": "go:settings"
+ }
+}
