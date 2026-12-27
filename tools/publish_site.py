@@ -62,6 +62,9 @@ def main(argv):
                     z.writestr("index.html", text)
                 elif f.is_file():
                     z.write(f, f.name)
+            # the app itself, to try in a browser before installing it: the very page the app is made of
+            with zipfile.ZipFile(APK) as inside_apk:
+                z.writestr("play/index.html", inside_apk.read("assets/app/index.html"))
         got = mcp._call("POST", {"site": SITE, "merge": "1"}, {"zip": str(pages), "apk": str(APK)})
     if not got.get("ok"):
         print("vml.onl said no: " + str(got.get("error") or got))

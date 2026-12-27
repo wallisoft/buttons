@@ -9,3 +9,8 @@ Version=BoredGames.vml:Version
 Machine=here
 Kind=apk
 Form=packs/games/BoredGames.vml
+
+@Build Website
+Machine=here
+Kind=command
+Run=python3 tools/publish_site.py {version} games
