@@ -119,6 +119,11 @@ icon. A pack is a folder, `packs/NAME/`, with a `pack.json` (its name, version, 
 being where it opens) and a `recipe.vml` for Bob. `python3 tools/pack.py` makes the pack's app (`NAME.vml`) from
 `Buttons.vml` as it stands, so a pack is never a copy to keep up: it is as new as the Buttons it was made from.
 
+A board can have a grid of its own: `"grid": [7, 6]` and its tiles are then that many squares, row by row, filling
+the width (up to eight by eight), with up to four ordinary tiles beneath. A tile marked `"still": true` does nothing
+and is not greyed for it (a square of a board), and the highlight steps past it. Without `grid` a board is the
+sixteen places it always was. (`tests/grid.js` shows one.)
+
 A pack also says how it begins: `start` in `pack.json` gives any of Buttons' settings an opening value for that pack
 (`"start": { "scan": "off", "direct": "on", "voice": "off" }`: an ordinary touch remote, no stepping, no speech), and
 `setup` says what its first run opens (`plugs`: the smart-plug account; `tv`: finding the TV). So the same boards can
