@@ -76,4 +76,5 @@ function P.say(s, m, after)
   if not s.first then return name end
   return name .. (after.pair and ": a pair!" or ": no match")
 end
+P.sizenames = { [2] = "Very easy", [4] = "Easy", [6] = "Hard", [8] = "Very hard" }   -- (how hard is how many)
 return P

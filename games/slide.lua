@@ -2,7 +2,7 @@
 -- and the aim is to put them in order, the gap last. Three by three (eight tiles), four by four (the "fifteen puzzle")
 -- or five by five. For one player. A move is { to = the tile to slide }. It is mixed up by sliding, so it can always
 -- be done.
-local L = { id = "slide", name = "Sliding Puzzle", players = { "You", "You" }, alone = true, solo = true, sizes = { 3, 4, 5 }, scale = 0.45,
+local L = { id = "slide", name = "Sliding Puzzle", players = { "You", "You" }, alone = true, solo = true, sizes = { 2, 3, 4, 5 }, scale = 0.45,
             words = { to = "a tile to slide" },
             look = { dark = "#D6D3D1", light = "#D6D3D1", to = "#5EEAD4", last = "#D6D3D1", marks = { "#1C1917", "#1C1917" } } }
 local GAP = "#1C1917"
@@ -58,4 +58,5 @@ function L.tile(s, i)
 end
 function L.dark() return true end
 function L.say(s, m) return string.format("%d", s.b[m.to]) end
+L.sizenames = { [2] = "Very easy", [3] = "Easy", [4] = "Hard", [5] = "Very hard" }
 return L

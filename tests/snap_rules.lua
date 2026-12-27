@@ -2,7 +2,7 @@ local S = dofile(arg[1] .. "/games/snap.lua")
 math.randomseed(7)
 local ok, bad = 0, 0
 local function check(name, cond) if cond then ok = ok + 1 else bad = bad + 1 print("FAIL " .. name) end end
-local s = S.start()
+local s = S.start({ level = S.levels[3] })              -- (Medium: a card every 1.7 seconds)
 check("thirty cards, none down", #s.deck == 30 and #S.moves(s) == 0 and S.press(s) == nil)
 local turned, said = 0, {}
 local function run(ms) local n = 0 while n < ms do local t, w = S.tick(s, 100) if t then s = t if w then said[#said + 1] = w end end n = n + 100 end end
@@ -16,7 +16,7 @@ t = S.play(s, { to = 2 }); check("right snap: yours", t.score[1] == 5 and S.say(
 local u, w = S.tick(s, 100); check("the tablet has not seen it yet", u == nil)
 s.t = 1150; u, w = S.tick(s, 100); check("then it has", u and u.score[2] == 5 and w:find("tablet") ~= nil)
 -- a whole game, nobody snapping but the tablet: it ends, and every card is accounted for or left on the table
-s = S.start(); local guard = 0
+s = S.start({ level = S.levels[5] }); local guard = 0
 while not S.over(s) and guard < 2000 do run(100) guard = guard + 1 end
 local o = S.over(s)
 check("a game ends", o ~= nil and s.score[1] == 0 and s.score[1] + s.score[2] + s.pile == 30)

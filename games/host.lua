@@ -71,7 +71,7 @@ end
 function Host.New()
   local G = Host.G
   if #(Host.hist or {}) > 0 then keepg("last_" .. G.id, table.concat(Host.hist, " ")) end
-  Host.s = G.start({ size = tonumber(keptg("size_" .. G.id, "")), two = Host.mode == "friend" })
+  Host.s = G.start({ size = tonumber(keptg("size_" .. G.id, "")), two = Host.mode == "friend", level = Host.Lv() })
   Host.hist, Host.past, Host.think, Host.wait, Host.fell = {}, {}, nil, nil, nil
   Host.Turn()
 end
@@ -152,6 +152,7 @@ function Host.Size()
     keepg("level_" .. G.id, tostring(at % #G.levels + 1))
     Host.fell = nil
     Say(Host.Lv().name)
+    if G.restart then Host.New() end                       -- (a game whose level is how it is set out: a new one)
   elseif G.sizes then
     local n, at = sized(), 1
     for k, v in ipairs(G.sizes) do if v == n then at = k end end
@@ -236,7 +237,10 @@ function Host.Open(dev)
                              or (Host.mode == "tablet" and "Against: the tablet" or "Against: a friend"), "game:mode")
   end
   if level then under[#under + 1] = Tile(level.name .. ((Host.fell and level.skill) and ": offline" or ""), "game:size")
-  elseif G.sizes then under[#under + 1] = Tile(sized() .. " by " .. sized(), "game:size") end
+  elseif G.sizes then
+    local n = sized()
+    under[#under + 1] = Tile(((G.sizenames and G.sizenames[n]) and (G.sizenames[n] .. ": ") or "") .. n .. " by " .. n, "game:size")
+  end
   for _, t in ipairs(under) do tiles[#tiles + 1] = t end
   dev.tiles, dev.grid, dev.round, dev.sweep = tiles, { cols, rows }, G.round == true, G.sweep
   dev.style.lit = G.look and G.look.lit or nil
@@ -320,7 +324,8 @@ function Host.Tick()
       Host.wait = 80                                       -- up to eight seconds
       Vml("Fetch", url, "", "GameRemote")
     else
-      moved(Host.Best(Host.s, (lv and lv.own) or G.level or 2))
+      local slip = lv and lv.slip and math.random() < lv.slip    -- (an easy level: now and then, any move at all)
+      moved(Host.Best(Host.s, slip and 0 or ((lv and lv.own) or G.level or 2)))
     end
     Clock(Ticking)
   elseif Host.wait then

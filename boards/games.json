@@ -3,44 +3,44 @@
  "name": "Games",
  "tiles": [
   {
-   "name": "Draughts",
-   "do": "go:draughts"
-  },
-  {
-   "name": "Four in a Row",
-   "do": "go:four"
+   "name": "Snap",
+   "do": "go:snap"
   },
   {
    "name": "Pairs",
    "do": "go:pairs"
   },
   {
-   "name": "Reversi",
-   "do": "go:reversi"
-  },
-  {
    "name": "Noughts and Crosses",
    "do": "go:noughts"
   },
   {
-   "name": "Chess",
-   "do": "go:chess"
-  },
-  {
-   "name": "Battleships",
-   "do": "go:battleships"
-  },
-  {
-   "name": "Solitaire",
-   "do": "go:solitaire"
+   "name": "Four in a Row",
+   "do": "go:four"
   },
   {
    "name": "Sliding Puzzle",
    "do": "go:slide"
   },
   {
-   "name": "Snap",
-   "do": "go:snap"
+   "name": "Battleships",
+   "do": "go:battleships"
+  },
+  {
+   "name": "Reversi",
+   "do": "go:reversi"
+  },
+  {
+   "name": "Draughts",
+   "do": "go:draughts"
+  },
+  {
+   "name": "Solitaire",
+   "do": "go:solitaire"
+  },
+  {
+   "name": "Chess",
+   "do": "go:chess"
   },
   {},
   {},
@@ -48,5 +48,6 @@
   {},
   {},
   {}
- ]
+ ],
+ "about": "The games, the easiest to pick up first. Each has its own levels, Very easy to Very hard."
 }

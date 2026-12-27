@@ -122,4 +122,8 @@ function D.say(s, m, after)
   return text .. (crowned and ", and is crowned" or "")
 end
 
+-- How hard: five steps, the same names in every game. own: how many moves ahead the tablet looks. slip: how often
+-- (0 to 1) it plays any move at all instead of its best, which is what lets a beginner win.
+D.levels = { { name = "Very easy", own = 1, slip = 0.5 }, { name = "Easy", own = 2, slip = 0.2 },
+             { name = "Medium", own = 2 }, { name = "Hard", own = 4 }, { name = "Very hard", own = 6 } }
 return D

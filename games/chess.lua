@@ -204,11 +204,12 @@ function C.piece(s, i)
 end
 function C.dark(i) local r, c = rc(i) return (r + c) % 2 == 1 end
 
--- ---- how strong the tablet plays. The first two are its own play, here on the tablet (own: how far it looks ahead).
+-- ---- how strong the tablet plays. The first three are its own play, here on the tablet (own: how far it looks
+-- ahead; slip: how often it plays any move at all instead of its best).
 -- The rest ask Stockfish, a chess program on our server, for the move (skill: its own scale, 0 to 20): that needs the
 -- internet, and when there is none, or the server is busy, the tablet simply plays its own move instead.
-C.levels = { { name = "Gentle", own = 1 }, { name = "Steady", own = 2 }, { name = "Club", skill = 2 },
-             { name = "Strong", skill = 9 }, { name = "Master", skill = 20 } }
+C.levels = { { name = "Very easy", own = 1, slip = 0.5 }, { name = "Easy", own = 1 }, { name = "Medium", own = 2 },
+             { name = "Hard", skill = 3 }, { name = "Very hard", skill = 10 }, { name = "Grandmaster", skill = 20 } }
 local ENGINE = "https://stockfish.eur.im/move"         -- (a free service of ours: see that address for what it is)
 local FEN = { "P", "N", "B", "R", "Q", "K", "p", "n", "b", "r", "q", "k" }
 -- The position as chess programs write it (FEN). The move number is not kept, and nothing here needs it: 1.

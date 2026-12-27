@@ -6,7 +6,7 @@ const faces = () => { let n = 0; for (let i = 2; i <= 65; i++) if (isOn(btn(i)) 
 const steps = [
   () => tap("⚙"), () => tap("⚙"), () => tap("Ways to press"), () => tap("Touch a tile:"), () => tap("‹"), () => tap("‹"),
   () => tap("Games"), null, () => tap("Pairs"), null,
-  () => tap("4 by 4"), null, () => tap("6 by 6"), null, () => note("size: " + [...document.querySelectorAll("button")].map(b => b.textContent.trim()).filter(t => / by /.test(t)).join("") + " || " + stat()),
+  () => tap("Easy: 4 by 4"), null, () => tap("Hard: 6 by 6"), null, () => note("size: " + [...document.querySelectorAll("button")].map(b => b.textContent.trim()).filter(t => / by /.test(t)).join("") + " || " + stat()),
   () => press(), null, null, null, null, null, null, () => note("first stop: " + amber() + " || " + stat()),
   null, null, null, null, () => note("next: " + amber() + " || " + stat()),
   null, null, null, null, () => note("next: " + amber() + " || " + stat()),

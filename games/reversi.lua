@@ -100,4 +100,8 @@ function V.say(s, m, after)
   if after.missed then text = text .. ". " .. V.players[3 - s.turn] .. " cannot go" end
   return text
 end
+-- How hard: five steps, the same names in every game. own: how many moves ahead the tablet looks. slip: how often
+-- (0 to 1) it plays any move at all instead of its best, which is what lets a beginner win.
+V.levels = { { name = "Very easy", own = 1, slip = 0.5 }, { name = "Easy", own = 1, slip = 0.2 },
+             { name = "Medium", own = 2 }, { name = "Hard", own = 3 }, { name = "Very hard", own = 4 } }
 return V

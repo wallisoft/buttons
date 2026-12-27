@@ -8,14 +8,25 @@ local N, OFF = 7, "#1C1917"                                -- (the corners of th
 local function rc(i) return math.floor((i - 1) / N) + 1, (i - 1) % N + 1 end
 local function at(r, c) return (r >= 1 and r <= N and c >= 1 and c <= N) and ((r - 1) * N + c) or nil end
 
+-- How hard: how many pegs it starts with. The small ones are the old named problems (each can be brought down to one
+-- peg); the last is the whole board. A level is how the game is set out, so changing it starts a new one (restart).
+S.restart = true
+S.levels = { { name = "Very easy", pegs = { "24", "33", "34", "35", "44", "54" } },                                -- the cross: six
+             { name = "Easy", pegs = { "24", "34", "42", "43", "44", "45", "46", "54", "64" } },                   -- the plus: nine
+             { name = "Medium", pegs = { "13", "14", "15", "23", "24", "25", "33", "34", "35", "43", "45" } },     -- the fireplace: eleven
+             { name = "Hard", pegs = { "24", "33", "34", "35", "42", "43", "44", "45", "46", "51", "52", "53", "54", "55", "56", "57" } },   -- the pyramid: sixteen
+             { name = "Very hard" } }                                                                              -- all thirty-two
 function S.size() return N, N end
-function S.start()
+function S.start(opt)
+  local lv = (opt and opt.level) or S.levels[2]
   local b = {}
   for i = 1, N * N do
     local r, c = rc(i)
-    b[i] = ((r >= 3 and r <= 5) or (c >= 3 and c <= 5)) and 1 or -1      -- -1 no hole, 0 an empty hole, 1 a peg
+    local hole = (r >= 3 and r <= 5) or (c >= 3 and c <= 5)
+    b[i] = hole and (lv.pegs and 0 or 1) or -1             -- -1 no hole, 0 an empty hole, 1 a peg
   end
-  b[25] = 0
+  if lv.pegs then for _, rc2 in ipairs(lv.pegs) do b[at(tonumber(rc2:sub(1, 1)), tonumber(rc2:sub(2, 2)))] = 1 end
+  else b[25] = 0 end
   return { b = b, turn = 1 }
 end
 function S.moves(s)

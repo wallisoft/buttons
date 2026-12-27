@@ -103,4 +103,8 @@ function F.say(s, m)
   local _, c = rc(m.to)
   return F.players[s.turn] .. ", column " .. c
 end
+-- How hard: five steps, the same names in every game. own: how many moves ahead the tablet looks. slip: how often
+-- (0 to 1) it plays any move at all instead of its best, which is what lets a beginner win.
+F.levels = { { name = "Very easy", own = 1, slip = 0.5 }, { name = "Easy", own = 2, slip = 0.2 },
+             { name = "Medium", own = 3 }, { name = "Hard", own = 5 }, { name = "Very hard", own = 7 } }
 return F

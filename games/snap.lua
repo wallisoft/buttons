@@ -7,8 +7,13 @@
 local S = { id = "snap", name = "Snap", players = { "You", "The tablet" }, alone = true, solo = true, hidden = true, scale = 0.6,
             look = { dark = "#115E59", light = "#115E59", to = "#115E59", marks = { "#1C1917", "#1C1917" } } }
 local FACES = { { "🐶", "dog" }, { "🐱", "cat" }, { "🍎", "apple" }, { "⭐", "star" }, { "🚗", "car" }, { "🌻", "sunflower" } }
-local EACH, PACE = 5, 1700                                 -- five of each picture; a card every 1.7 seconds
-local QUICK, SLOW = 900, 1600                              -- how long the tablet takes to notice a pair: between these
+local EACH = 5                                             -- five of each picture
+-- How hard: how long a card stays before the next (pace), and how long the tablet takes to notice a pair (between
+-- quick and slow, in milliseconds). A level is how the game is set out, so changing it starts a new one (restart).
+S.restart = true
+S.levels = { { name = "Very easy", pace = 3000, quick = 2600, slow = 3600 }, { name = "Easy", pace = 2200, quick = 1700, slow = 2500 },
+             { name = "Medium", pace = 1700, quick = 1100, slow = 1700 }, { name = "Hard", pace = 1400, quick = 700, slow = 1100 },
+             { name = "Very hard", pace = 1100, quick = 400, slow = 700 } }
 
 local function copy(s)
   local t = {}
@@ -17,12 +22,14 @@ local function copy(s)
   return t
 end
 function S.size() return 2, 1 end
-function S.start()
+function S.start(opt)
+  local lv = (opt and opt.level) or S.levels[2]
   local deck = {}
   for f = 1, #FACES do for _ = 1, EACH do deck[#deck + 1] = f end end
   for k = #deck, 2, -1 do local j = math.random(k) deck[k], deck[j] = deck[j], deck[k] end
   -- b: the two cards on show (0: none yet). at: the next card of the deck. pile: how many are on the table.
-  return { b = { 0, 0 }, deck = deck, at = 1, pile = 0, score = { 0, 0 }, turn = 1, t = 0, react = 0 }
+  return { b = { 0, 0 }, deck = deck, at = 1, pile = 0, score = { 0, 0 }, turn = 1, t = 0, react = 0,
+           pace = lv.pace or 2200, quick = lv.quick or 1700, slow = lv.slow or 2500 }
 end
 local function pair(s) return s.b[1] ~= 0 and s.b[1] == s.b[2] end
 function S.moves(s)
@@ -44,7 +51,7 @@ function S.tick(s, ms)
   if pair(s) and t >= s.react then                         -- the tablet has seen it
     return take(s, 2), "Snap, says the tablet"
   end
-  if t < PACE then s.t = t return nil end                  -- (only the clock has moved: nothing to show)
+  if t < s.pace then s.t = t return nil end                  -- (only the clock has moved: nothing to show)
   local n = copy(s)
   if n.at > #n.deck then                                   -- no more cards: what is on the table is nobody's
     n.done = true
@@ -52,7 +59,7 @@ function S.tick(s, ms)
   end
   n.b = { s.b[2], n.deck[n.at] }
   n.at, n.pile, n.t, n.took = n.at + 1, n.pile + 1, 0, nil
-  n.react = QUICK + math.random(SLOW - QUICK)
+  n.react = s.quick + math.random(s.slow - s.quick)
   return n, FACES[n.b[2]][2]
 end
 function S.over(s)

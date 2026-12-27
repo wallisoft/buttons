@@ -53,4 +53,8 @@ end
 function N.dark() return true end
 function N.note(s, m) return (s.turn == 1 and "X" or "O") .. m.to end
 function N.say(s, m) return N.players[s.turn] .. ", " .. WHERE[m.to] end
+-- How hard: five steps, the same names in every game. own: how many moves ahead the tablet looks. slip: how often
+-- (0 to 1) it plays any move at all instead of its best, which is what lets a beginner win.
+N.levels = { { name = "Very easy", own = 1, slip = 0.6 }, { name = "Easy", own = 1, slip = 0.2 },
+             { name = "Medium", own = 2 }, { name = "Hard", own = 4 }, { name = "Very hard", own = 9 } }
 return N
