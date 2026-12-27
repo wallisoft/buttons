@@ -1,0 +1,43 @@
+{
+ "name": "TVRemote",
+ "version": "1.0",
+ "icon": "icon.png",
+ "site": "tvremote",
+ "setup": "tv",
+ "start": {
+  "scan": "off",
+  "direct": "on",
+  "voice": "off"
+ },
+ "boards": [
+  "tv",
+  "radio"
+ ],
+ "change": {
+  "tv": {
+   "name": "TV",
+   "corner": {
+    "name": "⚙",
+    "do": "",
+    "script": "Go('settings'); Helper()",
+    "always": true,
+    "twice": true,
+    "style": {
+     "bg": "#111827",
+     "fg": "#9CA3AF"
+    }
+   },
+   "bar": {
+    "name": "Radio",
+    "do": "go:radio"
+   }
+  },
+  "radio": {
+   "name": "Radio",
+   "bar": {
+    "name": "TV",
+    "do": "go:tv"
+   }
+  }
+ }
+}

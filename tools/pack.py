@@ -10,8 +10,20 @@ A pack is a folder, packs/NAME/, with pack.json:
     icon             its picture (a PNG beside pack.json)
     boards           the boards it has (boards/ID.json), the first being where it opens: its Home
     change           (optional) for a board, anything of it to be different here: { "lights": { "corner": {...} } }
-    setup            (optional) "plugs": the first run, and any press before there is an account, opens Smart plugs
-    touch            (optional) true: touching a tile does that tile, from the start (there may be no Settings to say so)
+    setup            (optional) what the first run opens, and any press before it is done: "plugs" (Smart plugs: the
+                     account) or "tv" (TV and tiles: finding the TV)
+    start            (optional) how the pack begins: any of Buttons' own settings, as this pack's opening values, so the
+                     same boards can be one app for one press and another for an ordinary touch. Settings still changes
+                     them; this only says where they start. { "scan": "off", "direct": "on", "voice": "off" }:
+                         scan    on/off   a press starts the highlight stepping through the tiles
+                         touch   on/off   a touch anywhere is a press
+                         direct  on/off   touching a tile does that tile, like an ordinary remote
+                         voice   on/off   each tile said as it lights
+                         sound   on/off   a sound is a press;  sound_level 1 to 10
+                         start, step      milliseconds: before the first tile lights, and on each tile
+                         head    off/on;  head_how dwell/blink/mouth;  head_x, head_y 1 to 10;  head_dwell ms;
+                         head_reach, head_pull 0 to 5
+    touch            (optional) true: the same as "direct": "on" in start (kept for packs written before start)
     site             (optional) its name at vml.onl, for the Website card
 
 and this writes packs/NAME/NAME.vml (the whole app: Buttons.vml as it is, with those boards, and the boards for
@@ -39,6 +51,34 @@ def steps(thing, start):
     return thing
 
 
+# the settings a pack may give opening values for, and what each can be (anything else in "start" is a slip)
+ONOFF = ("on", "off")
+START = {"scan": ONOFF, "touch": ONOFF, "direct": ONOFF, "voice": ONOFF, "sound": ONOFF, "head": ONOFF,
+         "head_how": ("dwell", "blink", "mouth"), "sound_level": (1, 10), "start": (0, 10000), "step": (300, 20000),
+         "head_x": (1, 10), "head_y": (1, 10), "head_dwell": (0, 10000), "head_reach": (0, 5), "head_pull": (0, 5)}
+
+
+def opening(folder, pack):
+    """A pack's "start", checked: every name one of Buttons' settings, every value one it can take. As text, which is
+    how settings are kept."""
+    out = {}
+    for key, value in (pack.get("start") or {}).items():
+        can = START.get(key)
+        if can is None:
+            sys.exit(f"{folder.name}: start has {key!r}, which is not one of Buttons' settings ({', '.join(sorted(START))})")
+        if isinstance(value, bool):
+            value = "on" if value else "off"
+        if isinstance(can[0], str):
+            if str(value) not in can:
+                sys.exit(f"{folder.name}: start's {key} is {value!r}; it can be {' or '.join(can)}")
+        elif not (isinstance(value, (int, float)) and can[0] <= value <= can[1]):
+            sys.exit(f"{folder.name}: start's {key} is {value!r}; it is a number from {can[0]} to {can[1]}")
+        out[key] = str(int(value)) if isinstance(value, (int, float)) else str(value)
+    if pack.get("setup", "") not in ("", "plugs", "tv"):
+        sys.exit(f"{folder.name}: setup is {pack['setup']!r}; it can be plugs or tv")
+    return out
+
+
 def make(folder):
     pack = json.loads((folder / "pack.json").read_text(encoding="utf-8"))
     name, start = pack["name"], pack["boards"][0]
@@ -51,7 +91,8 @@ def make(folder):
         board = steps(board, start)
         if board_id == start:
             board["id"] = "home"
-            board.pop("bar", None)
+            if "bar" not in pack.get("change", {}).get(board_id, {}):     # (Buttons' own bar leads to Buttons' Home: not here;
+                board.pop("bar", None)                                    #  one the pack gives its first board is kept)
         if len(board["tiles"]) != 16:
             sys.exit(f"{folder.name}: {board_id} has {len(board['tiles'])} tiles; there are 16 places")
         boards.append(board)
@@ -60,13 +101,16 @@ def make(folder):
     for file in json.loads((HERE / "boards" / "index.json").read_text()):
         board = json.loads((HERE / "boards" / file).read_text(encoding="utf-8"))
         if board.get("helper") and board["id"] not in pack["boards"]:
-            boards.append(steps(board, start))
+            board = steps(board, start)
+            if pack.get("setup") == "tv" and board["id"] == "setup":      # where a TV pack's first run lands: its way
+                board["bar"] = {"name": boards[0]["name"], "do": "go:home"}   # back is to the remote, not to Settings
+            boards.append(board)
     (folder / "all.json").write_text(json.dumps(boards, ensure_ascii=False), encoding="utf-8")   # what this pack fetches as its latest tiles
     text = (HERE / "Buttons.vml").read_text(encoding="utf-8")
     engine = re.search(r"^Version=(\S+)", text, re.M).group(1)
     a, b = text.index(BEGIN), text.index(END)
     drivers = next(line for line in text[a:b].splitlines() if line.startswith("DRIVERSRC = "))
-    says = {"name": name, "engine": engine, "setup": pack.get("setup", ""), "touch": pack.get("touch") is True,
+    says = {"name": name, "engine": engine, "setup": pack.get("setup", ""), "touch": pack.get("touch") is True, "start": opening(folder, pack),
             "tiles": f"https://raw.githubusercontent.com/wallisoft/buttons/main/packs/{folder.name}/all.json"}
     packed, said = json.dumps(boards, ensure_ascii=False), json.dumps(says, ensure_ascii=False)
     if "]==]" in packed + said:

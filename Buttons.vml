@@ -44,7 +44,7 @@
 
 @Window Buttons
 Title=Buttons
-Version=0.44
+Version=0.45
 Icon=buttons.png
 Width=360
 Height=640
@@ -905,9 +905,15 @@ DRIVERSRC = json.decode([==[{"lan": "-- Lan: what every driver of a device needs
 json = require("dkjson")                               -- for reading what Find the TV found
 PLACES = 17                                            -- on the screen: t1 (the device, along the top) and t2 to t17
 
+-- A setting as kept on this phone; where none has been kept, a pack's own opening value for it (PACK.start: how that
+-- pack begins, which Settings can still change); and otherwise the value Buttons itself begins with.
 function Kept(key, otherwise)
   local v = Vml("GetSetting", key)
-  if v == nil or v == "" then return otherwise end
+  if v == nil or v == "" then
+    local opens = PACK and PACK.start and PACK.start[key]
+    if opens ~= nil then return tostring(opens) end
+    return otherwise
+  end
   return v
 end
 function Keep(key, value) Vml("SetSetting", key, tostring(value)) end
@@ -1624,6 +1630,7 @@ function DoStep(step)
     Code = ""
     return 400
   end
+  if TV_HOST == "" and PACK and PACK.setup == "tv" then return DoStep("go:setup") end   -- (a TV pack: straight to finding it)
   if TV_HOST == "" then return trouble("No TV yet: Settings, TV and tiles, Find the TV") end
   LastStep, Again = step, false
   local digits, app = ask:match("^digits:(%d+)$"), ask:match("^app:(.+)$")
@@ -2035,7 +2042,7 @@ function BackToTiles()
 end
 
 VERSION = Vml("GetProperty", "Buttons", "Version") or ""
-if VERSION == "" then VERSION = "0.44" end              -- (a phone page may not know its window's Version)
+if VERSION == "" then VERSION = "0.45" end              -- (a phone page may not know its window's Version)
 LoadDrivers()
 
 -- A new install opens on Home (the first board); after that, on the board it was left on.
@@ -2049,6 +2056,7 @@ Head(true)
 Foot()
 Rest()
 if PACK and PACK.setup == "plugs" and TAPO_USER == "" then DoStep("open:plugs") end   -- a pack's first run: its account
+if PACK and PACK.setup == "tv" and TV_HOST == "" then DoStep("go:setup") end           -- or finding its TV
 LUA
 
 @Script Press

@@ -1,0 +1,16 @@
+# TV Remote: a pack of Buttons (the TV board and the radio, touched like an ordinary remote: no stepping, no speech).
+# In Bob: the project's name > "From a folder..." > this folder. tools/pack.py makes TVRemote.vml from pack.json.
+# (What Bob builds and runs is found from the top of the repo, where its commands run.)
+
+@Recipe TVRemote
+Version=TVRemote.vml:Version
+
+@Build Android
+Machine=here
+Kind=apk
+Form=packs/tv/TVRemote.vml
+
+@Build Website
+Machine=here
+Kind=command
+Run=python3 tools/publish_site.py {version} tv

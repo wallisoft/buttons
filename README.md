@@ -119,6 +119,12 @@ icon. A pack is a folder, `packs/NAME/`, with a `pack.json` (its name, version, 
 being where it opens) and a `recipe.vml` for Bob. `python3 tools/pack.py` makes the pack's app (`NAME.vml`) from
 `Buttons.vml` as it stands, so a pack is never a copy to keep up: it is as new as the Buttons it was made from.
 
-`packs/lights/` is the first: two big tiles, a lamp and a light, on and off, with the dimmer, the colours and a
+A pack also says how it begins: `start` in `pack.json` gives any of Buttons' settings an opening value for that pack
+(`"start": { "scan": "off", "direct": "on", "voice": "off" }`: an ordinary touch remote, no stepping, no speech), and
+`setup` says what its first run opens (`plugs`: the smart-plug account; `tv`: finding the TV). So the same boards can
+be one app for one press and another for everybody else; Settings can still change any of it afterwards.
+`tools/pack.py` lists the settings and checks a pack's against them.
+
+`packs/tv/` is TV Remote: the TV board and the radio, touched like an ordinary remote. `packs/lights/` was the first: two big tiles, a lamp and a light, on and off, with the dimmer, the colours and a
 party behind the sun. Everything else Buttons can do is still there, out of the way: a cog on the second board leads to Settings, and from
 there to smart plugs, changing the tiles, and the latest tiles and drivers (so a new kind of device needs no new app).
