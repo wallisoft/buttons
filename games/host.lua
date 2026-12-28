@@ -25,8 +25,109 @@ function Host.Load(id)                                   -- a game's rules, made
   return Host.mods[id] or nil
 end
 -- (busy: the clock is wanted. The tablet thinking, an answer awaited, or a game with a clock of its own on show)
-function Host.busy() return Host.think ~= nil or Host.wait ~= nil or (Host.on() and Host.G.tick ~= nil and Host.phase ~= "over") end
+function Host.busy()
+  return Host.think ~= nil or Host.wait ~= nil or (Host.on() and Host.G.tick ~= nil and Host.phase ~= "over")
+         or (Host.far ~= nil and Host.far.stage ~= "ready" and Host.on())
+end
 function Host.on() return Shown == "main" and Current ~= nil and Host.G ~= nil and Current.game == Host.G.id end
+
+-- ---- a friend far away. Two tablets are joined by both pressing at the same moment (server/play.php: within five
+-- seconds, and only if exactly two pressed), with no names and no accounts. All that then passes between them is
+-- moves, each checked here against the rules before it is played, so nothing but a legal move can arrive. Both are
+-- shown the same picture, to tell a friend on the phone from a stranger who happened to press just then.
+FAR = "https://api.tiny-web.uk/play.php"
+CANFAR = { draughts = true, four = true, reversi = true, noughts = true, chess = true }
+local PICTURES = { { "🐶", "dog" }, { "🐱", "cat" }, { "🐸", "frog" }, { "🐧", "penguin" }, { "🐝", "bee" }, { "🐙", "octopus" },
+                   { "🍎", "apple" }, { "🍌", "banana" }, { "⭐", "star" }, { "🚗", "car" }, { "🌈", "rainbow" }, { "🌻", "sunflower" } }
+local function ask(url)
+  Host.far.busy, Host.far.quiet = true, 0
+  Vml("Fetch", url, "", "GameFar")
+end
+function Host.FarGo()                                    -- I have pressed
+  local far = Host.far
+  if not far or far.stage ~= "ready" or far.busy then return end
+  far.stage, far.why, far.fails = "pressing", nil, 0
+  ask(FAR .. "?a=go&game=" .. Host.G.id)
+  Clock(Ticking)
+end
+function Host.FarLeave(why)                              -- back to waiting to join (and my friend is told, if I was playing)
+  local far = Host.far
+  if not far then return end
+  if far.stage == "playing" and far.me then Vml("Fetch", FAR .. "?a=leave&me=" .. far.me, "", "") end
+  Host.far = { stage = "ready", out = {}, why = why and (why .. " Press together to join up again") or nil }
+  Host.Turn()
+end
+function Host.FarTick()                                  -- ten times a second: what is waiting to be sent, or asked
+  local far = Host.far
+  if far.busy then                                       -- (an answer that never comes is given up on after ten seconds)
+    far.quiet = far.quiet + 100
+    if far.quiet > 10000 then far.busy = false; Host.Far("", "no answer") end
+    return
+  end
+  if far.stage == "playing" and #far.out > 0 then return ask(table.remove(far.out, 1)) end
+  far.poll = (far.poll or 0) - 100
+  if far.poll > 0 then return end
+  if far.stage == "waiting" then far.poll = 700; ask(FAR .. "?a=who&me=" .. far.me)
+  elseif far.stage == "playing" then far.poll = 1500; ask(FAR .. "?a=moves&me=" .. far.me .. "&after=" .. far.n) end
+end
+local function theirs(m)                                 -- a move from my friend, as one of the moves that can be made here
+  local a, b = tostring(m):match("^(%d+)-(%d+)$")
+  local from, to = tonumber(a), tonumber(b or m)
+  if not to then return nil end
+  local best
+  for _, mv in ipairs(Host.moves or {}) do
+    if mv.from == from and mv.to == to and (not best or #(mv.takes or {}) > #(best.takes or {})) then best = mv end
+  end
+  return best
+end
+function Host.Far(answer, problem)                       -- the server's answer
+  local far = Host.far
+  if not far or far.stage == "ready" then return end
+  far.busy = false
+  local got = (problem or "") == "" and json.decode(answer or "") or nil
+  if type(got) ~= "table" then
+    far.fails = (far.fails or 0) + 1
+    if far.fails >= 5 or far.stage ~= "playing" then Host.FarLeave("No connection."); Host.Refresh() end
+    return
+  end
+  far.fails = 0
+  if far.stage == "pressing" then
+    if not got.me then Host.FarLeave(got.error == "busy" and "Too many presses: wait a minute." or "That did not work."); return Host.Refresh() end
+    far.me, far.stage, far.poll = got.me, "waiting", 500
+  elseif far.stage == "waiting" then
+    if got.state == "joined" and PICTURES[got.picture or 0] then
+      local pic = PICTURES[got.picture]
+      far.stage, far.seat, far.n, far.poll = "playing", got.seat == 2 and 2 or 1, 0, 1500
+      Host.New()
+      Notice = "Joined! You both have the " .. pic[2] .. " " .. pic[1] .. "  You are " .. Host.G.players[far.seat]
+      Say("Joined up. You both have the " .. pic[2] .. ". You are " .. Host.G.players[far.seat] .. ".")
+      Host.Refresh()
+    elseif got.state == "crowded" then Host.FarLeave("Too many pressed at once."); Host.Refresh()
+    elseif got.state == "expired" then Host.FarLeave("Nobody else pressed."); Host.Refresh() end
+  elseif far.stage == "playing" then
+    if got.ok == false then Host.FarLeave("The two boards fell out of step."); return Host.Refresh() end
+    local changed = false
+    for _, mv in ipairs(type(got.moves) == "table" and got.moves or {}) do
+      if mv.n == far.n + 1 then
+        far.n = mv.n
+        if mv.seat ~= far.seat then
+          if mv.m == "new" then Host.New(); Say("Your friend has started a new game.")
+          else
+            local m = Host.s.turn ~= far.seat and Host.phase ~= "over" and theirs(mv.m) or nil
+            if not m then Host.FarLeave("The two boards fell out of step."); return Host.Refresh() end
+            Host.Play(m)
+          end
+          changed = true
+        end
+      end
+    end
+    if got.gone then Host.FarLeave("Your friend has left."); changed = true end
+    if changed and Host.on() then
+      Show(Current)
+      if State == "rest" then Status(Resting()) else Rest() end
+    end
+  end
+end
 
 -- ---- whose turn, and what they may do
 local function choices()
@@ -54,8 +155,9 @@ function Host.Turn()
     return
   end
   Host.mine = G.alone or not (Host.mode == "tablet" and s.turn == 2)   -- (the tablet plays the second side)
+  if Host.far then Host.mine = Host.far.stage == "playing" and s.turn == Host.far.seat end   -- (a friend far away: only my own side)
   choices()
-  if not Host.mine then
+  if not Host.mine and not Host.far then
     Host.think = 700                                       -- (a moment, so the last move can be seen first)
     Clock(Ticking)
   end
@@ -66,6 +168,11 @@ function Host.Play(m)
   Host.s = G.play(before, m)
   if G.note then Host.hist[#Host.hist + 1] = G.note(before, m, Host.s) end
   if G.say then Say(G.say(before, m, Host.s) or "") end
+  local far = Host.far
+  if far and far.stage == "playing" and before.turn == far.seat then   -- mine: told to my friend
+    far.n = far.n + 1
+    far.out[#far.out + 1] = FAR .. "?a=move&me=" .. far.me .. "&n=" .. far.n .. "&m=" .. (m.from and (m.from .. "-" .. m.to) or tostring(m.to))
+  end
   Host.Turn()
 end
 function Host.New()
@@ -78,6 +185,11 @@ end
 function Host.Use(G)                                     -- this game: where it was left, or a new one
   Host.G, Host.mode = G, keptg("mode", "tablet")
   Host.hist, Host.past, Host.think, Host.wait, Host.fell = {}, {}, nil, nil, nil
+  Host.far = nil
+  if Host.mode == "far" then
+    if CANFAR[G.id] and not G.alone then Host.far = { stage = "ready", out = {} }; return Host.New() end
+    Host.mode = "tablet"                                   -- (a game that cannot be played far apart: against the tablet)
+  end
   local saved = json.decode(keptg("state_" .. G.id, "")) or {}
   local s = saved.s
   local fits = type(s) == "table" and type(s.b) == "table"
@@ -125,7 +237,7 @@ end
 -- Oops: the last move taken back. Against the tablet that is the player's own last move and the tablet's answer to it.
 function Host.Oops()
   local G = Host.G
-  if G.hidden or #Host.past == 0 then return end
+  if G.hidden or #Host.past == 0 or Host.far then return end   -- (not with a friend far away: their board would not follow)
   local was
   repeat was = table.remove(Host.past)
   until #Host.past == 0 or G.alone or Host.mode ~= "tablet" or was.s.turn ~= 2
@@ -165,13 +277,26 @@ end
 function Host.Do(what)
   if not Host.G then return 0 end
   local G = Host.G
-  if what == "new" then Host.New(); Say("New game of " .. G.name .. ".")
+  if what == "join" then Host.FarGo()
+  elseif what == "leave" then Host.FarLeave("You have left.")
+  elseif what == "new" and Host.far then
+    if Host.far.stage == "playing" then                    -- both boards start again
+      Host.far.n = Host.far.n + 1
+      Host.far.out[#Host.far.out + 1] = FAR .. "?a=move&me=" .. Host.far.me .. "&n=" .. Host.far.n .. "&m=new"
+      Host.New(); Say("New game of " .. G.name .. ".")
+    end
+  elseif what == "new" then Host.New(); Say("New game of " .. G.name .. ".")
   elseif what == "oops" then Host.Oops()
   elseif what == "size" then Host.Size()
   elseif what == "mode" then
-    Host.mode = Host.mode == "tablet" and "friend" or "tablet"
+    if Host.far then Host.FarLeave() end
+    local order = (CANFAR[G.id] and not G.alone) and { tablet = "friend", friend = "far", far = "tablet" } or { tablet = "friend", friend = "tablet", far = "tablet" }
+    Host.mode = order[Host.mode] or "tablet"
     keepg("mode", Host.mode)
-    if G.alone then Host.New() else Host.think, Host.wait = nil, nil; Host.Turn() end
+    Host.far = nil
+    if Host.mode == "far" then Host.far = { stage = "ready", out = {} }; Host.New(); Say("A friend far away. Press together to join up.")
+    elseif G.alone then Host.New()
+    else Host.think, Host.wait = nil, nil; Host.Turn() end
   elseif tonumber(what) then Host.Touch(tonumber(what)) end
   Host.Refresh()
   return 300
@@ -185,7 +310,11 @@ end
 -- ---- what the status line says when nothing is lit
 function Host.Says()
   local G, s = Host.G, Host.s
+  local far = Host.far
+  if far and far.stage == "ready" then return far.why or "Press together with your friend to join up" end
+  if far and (far.stage == "pressing" or far.stage == "waiting") then return "Pressed. Waiting for your friend to press..." end
   if Host.phase == "over" then return Host.overText end
+  if far and not Host.mine then return G.players[s.turn] .. " (your friend) to move" end
   if G.status then return G.status(s) end                -- (a game that words its own)
   if not Host.mine then return G.players[s.turn] .. " (the tablet) is thinking..." end
   if Host.from then return "Now where it goes (or the piece again, to put it back)" end
@@ -231,12 +360,15 @@ function Host.Open(dev)
   end
   local level = Host.Lv()
   local under = { Tile("New game", "game:new") }
-  if not G.hidden then under[#under + 1] = Tile("Oops", "game:oops") end
+  local far = Host.far
+  if far then under[#under + 1] = far.stage == "playing" and Tile("Leave", "game:leave") or Tile("Join up", "game:join")
+  elseif not G.hidden then under[#under + 1] = Tile("Oops", "game:oops") end
   if not G.solo then
     under[#under + 1] = Tile(G.alone and (Host.mode == "tablet" and "Players: one" or "Players: two")
-                             or (Host.mode == "tablet" and "Against: the tablet" or "Against: a friend"), "game:mode")
+                             or (far and "Friend far away" or (Host.mode == "tablet" and "Against: the tablet" or "Against: a friend")), "game:mode")
   end
-  if level then under[#under + 1] = Tile(level.name .. ((Host.fell and level.skill) and ": offline" or ""), "game:size")
+  if far then                                            -- (how strong the tablet plays is nothing to do with a friend)
+  elseif level then under[#under + 1] = Tile(level.name .. ((Host.fell and level.skill) and ": offline" or ""), "game:size")
   elseif G.sizes then
     local n = sized()
     under[#under + 1] = Tile(((G.sizenames and G.sizenames[n]) and (G.sizenames[n] .. ": ") or "") .. n .. " by " .. n, "game:size")
@@ -250,6 +382,7 @@ end
 -- A game of speed: any press at all is its move (press(s) gives it), with no highlight to wait for. True if it was.
 function Host.Quick()
   local G = Host.G
+  if Host.on() and Host.far and Host.far.stage == "ready" then Host.FarGo(); Host.Refresh(); return true end   -- joining up: any press is the press
   if not (Host.on() and G.press) or Host.phase == "over" or not Host.mine then return false end
   local m = G.press(Host.s)
   if not m then return false end
@@ -304,6 +437,7 @@ end
 -- Ten times a second while the tablet is thinking, or waiting for a stronger player's answer.
 function Host.Tick()
   local G = Host.G
+  if Host.far then Host.FarTick() end
   if G.tick and Host.on() and Host.phase ~= "over" and not Host.think and not Host.wait then
     local t, words = G.tick(Host.s, 100)                 -- the game's own clock: a new game back when something has happened
     if t then

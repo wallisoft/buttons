@@ -36,6 +36,15 @@ A game of speed has a clock of its own:
 
 `snap.lua` is the one to read for those.
 
+## A friend far away
+
+A game for two with no chance in how it is set out (draughts, four in a row, reversi, noughts and crosses, chess)
+can be played between two tablets anywhere. "Against" has a third choice, Friend far away: both press at the same
+moment and they are joined (`server/play.php`: within five seconds, only if exactly two pressed, no names, no
+accounts). All that passes between them is moves, and each tablet checks a move against the rules before playing
+it. Both are shown the same picture, so friends on the phone know they have each other. `tests/far.lua` plays one
+side for real.
+
 ## Adding one
 
 1. Copy `noughts.lua` to `snap.lua` and change its rules. Try them with no screen at all: `lua tests/rules.lua`-style
