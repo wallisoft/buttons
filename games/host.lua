@@ -27,7 +27,7 @@ end
 -- (busy: the clock is wanted. The tablet thinking, an answer awaited, or a game with a clock of its own on show)
 function Host.busy()
   return Host.think ~= nil or Host.wait ~= nil or (Host.on() and Host.G.tick ~= nil and Host.phase ~= "over")
-         or (Host.far ~= nil and Host.far.stage ~= "ready" and Host.on())
+         or (Host.far ~= nil and Host.far.stage ~= "ready" and Host.on()) or Host.Listening()
 end
 function Host.on() return Shown == "main" and Current ~= nil and Host.G ~= nil and Current.game == Host.G.id end
 
@@ -43,11 +43,47 @@ local function ask(url)
   Host.far.busy, Host.far.quiet = true, 0
   Vml("Fetch", url, "", "GameFar")
 end
-function Host.FarGo()                                    -- I have pressed
+-- Who I am to a friend: a picture (one of PICTURES, given at random until chosen) and, if someone has typed one, a
+-- name. And this tablet's own secret, which the server gives it once (a=hello) and is what a friendship hangs on.
+function Host.Me()
+  local av = tonumber(keptg("avatar", ""))
+  if not av or not PICTURES[av] then av = math.random(#PICTURES); keepg("avatar", av) end
+  return { avatar = av, name = keptg("name", ""), dev = keptg("dev", "") }
+end
+local function called(name, avatar)                      -- a person, as shown: their picture and their name (or its word)
+  local pic = PICTURES[tonumber(avatar) or 0]
+  local word = (name or "") ~= "" and name or (pic and (pic[2]:sub(1, 1):upper() .. pic[2]:sub(2)) or "a friend")
+  return (pic and (pic[1] .. " ") or "") .. word
+end
+local function mine()                                    -- (what is sent of me with a press, an asking or a yes)
+  local me = Host.Me()
+  return (me.dev ~= "" and ("&dev=" .. me.dev) or "") .. "&avatar=" .. me.avatar .. "&name=" .. me.name:gsub("[^%w]", function(ch) return string.format("%%%02X", ch:byte()) end)
+end
+function Host.Friends() return json.decode(keptg("friends", "")) or {} end
+local function friend(fid) for _, f in ipairs(Host.Friends()) do if f.fid == fid then return f end end end
+local function befriend(fid)                             -- the friend I am playing is kept (both of us said so)
+  local far = Host.far
+  if not fid or not far or far.fid == fid then return end
+  far.fid = fid
+  local list, them = Host.Friends(), far.them or {}
+  local had = false
+  for _, f in ipairs(list) do if f.fid == fid then f.name, f.avatar, had = them.name or f.name, them.avatar or f.avatar, true end end
+  if not had then
+    list[#list + 1] = { fid = fid, name = them.name or "", avatar = them.avatar or 0 }
+    Notice = called(them.name, them.avatar) .. " is now a friend"
+    Say(Notice)
+  end
+  keepg("friends", json.encode(list))
+end
+function Host.FarGo(fid)                                 -- I have pressed (or, with a friend named, asked them)
   local far = Host.far
   if not far or far.stage ~= "ready" or far.busy then return end
-  far.stage, far.why, far.fails = "pressing", nil, 0
-  ask(FAR .. "?a=go&game=" .. Host.G.id)
+  far.why, far.fails, far.asking = nil, 0, fid
+  if Host.Me().dev == "" and not far.nodev then far.stage = "hello"; ask(FAR .. "?a=hello")     -- (first time: this tablet's own secret)
+  else
+    far.stage = "pressing"
+    ask(FAR .. (fid and ("?a=ask&fid=" .. fid) or "?a=go") .. "&game=" .. Host.G.id .. mine())
+  end
   Clock(Ticking)
 end
 function Host.FarLeave(why)                              -- back to waiting to join (and my friend is told, if I was playing)
@@ -91,22 +127,35 @@ function Host.Far(answer, problem)                       -- the server's answer
     return
   end
   far.fails = 0
+  if far.stage == "hello" then                           -- this tablet's own secret has come: now the press itself
+    if type(got.dev) == "string" and #got.dev == 32 then keepg("dev", got.dev) else far.nodev = true end   -- (none given: played without, and no friends kept)
+    far.stage = "ready"
+    return Host.FarGo(far.asking)
+  end
   if far.stage == "pressing" then
+    if far.asking and not got.me then Host.FarLeave(got.error == "not a friend" and "They are no longer a friend." or "That did not work."); return Host.Refresh() end
     if not got.me then Host.FarLeave(got.error == "busy" and "Too many presses: wait a minute." or "That did not work."); return Host.Refresh() end
     far.me, far.stage, far.poll = got.me, "waiting", 500
   elseif far.stage == "waiting" then
     if got.state == "joined" and PICTURES[got.picture or 0] then
       local pic = PICTURES[got.picture]
       far.stage, far.seat, far.n, far.poll = "playing", got.seat == 2 and 2 or 1, 0, 1500
+      far.them = type(got.them) == "table" and { name = tostring(got.them.name or ""):gsub("[^%w ]", ""):sub(1, 12), avatar = tonumber(got.them.avatar) or 0 } or {}
       Host.New()
-      Notice = "Joined! You both have the " .. pic[2] .. " " .. pic[1] .. "  You are " .. Host.G.players[far.seat]
-      Say("Joined up. You both have the " .. pic[2] .. ". You are " .. Host.G.players[far.seat] .. ".")
+      local who = far.asking and friend(far.asking) or (type(got.fid) == "string" and friend(got.fid)) or nil
+      if type(got.fid) == "string" then far.fid = got.fid end
+      -- (a friend already: no need of the picture. Otherwise the picture both have, and who it is)
+      Notice = who and ("Joined with " .. called(who.name, who.avatar) .. ". You are " .. Host.G.players[far.seat])
+               or ("Joined with " .. called(far.them.name, far.them.avatar) .. ". You both have " .. pic[1] .. " " .. pic[2])
+      Say(who and ("Joined with " .. ((who.name ~= "" and who.name) or "your friend") .. ". You are " .. Host.G.players[far.seat] .. ".")
+          or ("Joined up. You both have the " .. pic[2] .. ". You are " .. Host.G.players[far.seat] .. "."))
       Host.Refresh()
     elseif got.state == "crowded" then Host.FarLeave("Too many pressed at once."); Host.Refresh()
-    elseif got.state == "expired" then Host.FarLeave("Nobody else pressed."); Host.Refresh() end
+    elseif got.state == "expired" then Host.FarLeave(far.asking and "Your friend did not answer." or "Nobody else pressed."); Host.Refresh() end
   elseif far.stage == "playing" then
     if got.ok == false then Host.FarLeave("The two boards fell out of step."); return Host.Refresh() end
     local changed = false
+    if type(got.fid) == "string" and got.fid ~= far.fid then befriend(got.fid); changed = true end
     for _, mv in ipairs(type(got.moves) == "table" and got.moves or {}) do
       if mv.n == far.n + 1 then
         far.n = mv.n
@@ -125,6 +174,71 @@ function Host.Far(answer, problem)                       -- the server's answer
     if changed and Host.on() then
       Show(Current)
       if State == "rest" then Status(Resting()) else Rest() end
+    end
+  end
+end
+
+-- ---- friends: the list, and being asked. Only a friend can ask (the server will carry an asking from nobody else),
+-- and it is listened for only while the games are on show and nothing is being played with anyone.
+function Host.FriendsBoard()                             -- a board of its own: each friend to ask, then my picture and name
+  local G, me, tiles = Host.G, Host.Me(), {}
+  for _, f in ipairs(Host.Friends()) do
+    if #tiles < 11 then
+      tiles[#tiles + 1] = Host.forgetting and { name = "Forget " .. called(f.name, f.avatar), ["do"] = "game:forget:" .. f.fid, style = { bg = "#7F1D1D" } }
+                          or { name = "Ask " .. called(f.name, f.avatar), ["do"] = "game:ask:" .. f.fid }
+    end
+  end
+  if #tiles == 0 then tiles[1] = { name = "No friends yet: join up, then Keep as friend", ["do"] = "wait:0.1", style = { size = 15 } } end
+  tiles[#tiles + 1] = { name = "My picture: " .. PICTURES[me.avatar][1], ["do"] = "game:picture" }
+  tiles[#tiles + 1] = { name = "My name: " .. (me.name ~= "" and me.name or "(none)"), ["do"] = "game:name" }
+  if #Host.Friends() > 0 then tiles[#tiles + 1] = { name = Host.forgetting and "Done" or "Forget a friend...", ["do"] = "game:forgetting" } end
+  Show(Tidy({ id = "friends", name = "Friends", big = #tiles <= 6, style = { size = 18 }, bar = { name = G.name, ["do"] = "go:" .. G.id }, tiles = tiles }))
+  if State == "rest" then Status(Resting()) end
+  return 300
+end
+function Host.Listening()
+  if Shown ~= "main" or not Current or Editing then return false end
+  if not (Current.id == "games" or (Host.on() and Host.far and Host.far.stage == "ready")) then return false end
+  return keptg("dev", "") ~= "" and keptg("friends", "") ~= "" and #Host.Friends() > 0
+end
+function Host.Listen()                                   -- every five seconds: has a friend asked?
+  Host.lis = Host.lis or { poll = 0 }
+  local lis = Host.lis
+  if Host.invite then                                    -- (an asking lasts a minute)
+    Host.invite.left = Host.invite.left - 100
+    if Host.invite.left <= 0 then Host.invite, Notice = nil, ""; if State == "rest" then Status(Resting()) end end
+  end
+  if lis.busy then lis.quiet = (lis.quiet or 0) + 100; if lis.quiet > 10000 then lis.busy = false end return end
+  lis.poll = lis.poll - 100
+  if lis.poll > 0 then return end
+  lis.poll, lis.busy, lis.quiet = 5000, true, 0
+  Vml("Fetch", FAR .. "?a=asked&dev=" .. keptg("dev", ""), "", "GameAsked")
+end
+function Host.Asked(answer, problem)                     -- who has asked; or, after a yes, the game to join
+  if Host.lis then Host.lis.busy = false end
+  local got = (problem or "") == "" and json.decode(answer or "") or nil
+  if type(got) ~= "table" then return end
+  if got.me and got.game and CANFAR[got.game] then       -- my yes was taken: to that game, joined
+    DoStep("go:" .. got.game)
+    if not Host.G or Host.G.id ~= got.game then return end
+    Host.mode = "far"
+    keepg("mode", "far")
+    Host.far = { stage = "waiting", me = got.me, out = {}, poll = 200, fails = 0 }
+    Host.New()
+    Clock(Ticking)
+    return Host.Refresh()
+  end
+  if got.ok == false then Notice = "They have stopped asking"; if State == "rest" then Status(Resting()) end return end
+  if Host.invite or type(got.asks) ~= "table" then return end
+  for _, k in ipairs(got.asks) do
+    local f = type(k.fid) == "string" and friend(k.fid)
+    local g = CANFAR[k.game] and Host.Load(k.game)
+    if f and g then
+      Host.invite = { ask = k.ask, fid = k.fid, game = k.game, left = 55000 }
+      Notice = called(f.name, f.avatar) .. " asks: " .. g.name .. "? " .. ((DIRECT and not SCAN) and "Touch here for yes" or "Press for yes")
+      Say(((f.name ~= "" and f.name) or "A friend") .. " asks you to play " .. g.name .. ". Press for yes.")
+      if State == "rest" then Status(Resting()) end
+      return
     end
   end
 end
@@ -278,6 +392,34 @@ function Host.Do(what)
   if not Host.G then return 0 end
   local G = Host.G
   if what == "join" then Host.FarGo()
+  elseif what == "keep" then                             -- I would like to keep this friend (it takes both of us)
+    local far = Host.far
+    if far and far.stage == "playing" and not far.kept then
+      far.kept = true
+      far.out[#far.out + 1] = FAR .. "?a=keep&me=" .. far.me
+      Notice = "Asked. If " .. called(far.them and far.them.name, far.them and far.them.avatar) .. " says keep too, you are friends"
+    end
+  elseif what == "friends" then Host.forgetting = false; return Host.FriendsBoard()
+  elseif what == "picture" then                          -- my picture: the next one
+    keepg("avatar", Host.Me().avatar % #PICTURES + 1)
+    return Host.FriendsBoard()
+  elseif what == "name" then                             -- my name: typed (by me, or by someone for me)
+    local typed = Vml("PromptDialog", "Your name", "The name a friend you join will see (twelve letters at most), or leave it empty", Host.Me().name)
+    keepg("name", (tostring(typed or ""):gsub("[^%w ]", ""):sub(1, 12)))
+    return Host.FriendsBoard()
+  elseif what:match("^ask:") then                        -- ask this friend to play the game I was on
+    local fid = what:sub(5)
+    DoStep("go:" .. G.id)
+    if Host.far and Host.far.stage == "ready" then Host.FarGo(fid) end
+  elseif what == "forgetting" then                       -- (the list turns to who to forget, and back)
+    Host.forgetting = not Host.forgetting
+    return Host.FriendsBoard()
+  elseif what:match("^forget:") then
+    local fid, list = what:sub(8), {}
+    for _, f in ipairs(Host.Friends()) do if f.fid ~= fid then list[#list + 1] = f end end
+    keepg("friends", json.encode(list))
+    if Host.Me().dev ~= "" then Vml("Fetch", FAR .. "?a=forget&dev=" .. Host.Me().dev .. "&fid=" .. fid, "", "") end
+    return Host.FriendsBoard()
   elseif what == "leave" then Host.FarLeave("You have left.")
   elseif what == "new" and Host.far then
     if Host.far.stage == "playing" then                    -- both boards start again
@@ -294,7 +436,15 @@ function Host.Do(what)
     Host.mode = order[Host.mode] or "tablet"
     keepg("mode", Host.mode)
     Host.far = nil
-    if Host.mode == "far" then Host.far = { stage = "ready", out = {} }; Host.New(); Say("A friend far away. Press together to join up.")
+    if Host.mode == "far" then
+      Host.far = { stage = "ready", out = {} }
+      Host.New()
+      Say("A friend far away. Press together to join up.")
+      if keptg("named", "") == "" and not SCAN then          -- the first time, for someone who can type: their name
+        keepg("named", "1")                                  -- (with one press on it is not asked: the picture will do, and Friends has the name)
+        Host.Do("name")
+        DoStep("go:" .. G.id)
+      end
     elseif G.alone then Host.New()
     else Host.think, Host.wait = nil, nil; Host.Turn() end
   elseif tonumber(what) then Host.Touch(tonumber(what)) end
@@ -361,13 +511,17 @@ function Host.Open(dev)
   local level = Host.Lv()
   local under = { Tile("New game", "game:new") }
   local far = Host.far
-  if far then under[#under + 1] = far.stage == "playing" and Tile("Leave", "game:leave") or Tile("Join up", "game:join")
+  if far and far.stage == "playing" then under[#under + 1] = Tile("Leave", "game:leave")
+  elseif far then under = { Tile("Join up", "game:join"), Tile("Friends", "game:friends") }
   elseif not G.hidden then under[#under + 1] = Tile("Oops", "game:oops") end
   if not G.solo then
     under[#under + 1] = Tile(G.alone and (Host.mode == "tablet" and "Players: one" or "Players: two")
                              or (far and "Friend far away" or (Host.mode == "tablet" and "Against: the tablet" or "Against: a friend")), "game:mode")
   end
   if far then                                            -- (how strong the tablet plays is nothing to do with a friend)
+    if far.stage == "playing" and not far.fid and Host.Me().dev ~= "" then
+      under[#under + 1] = Tile(far.kept and "Asked to keep" or "Keep as friend", far.kept and "" or "game:keep")
+    end
   elseif level then under[#under + 1] = Tile(level.name .. ((Host.fell and level.skill) and ": offline" or ""), "game:size")
   elseif G.sizes then
     local n = sized()
@@ -382,6 +536,13 @@ end
 -- A game of speed: any press at all is its move (press(s) gives it), with no highlight to wait for. True if it was.
 function Host.Quick()
   local G = Host.G
+  if Host.invite then                                    -- a friend has asked: a press is yes
+    local inv, me = Host.invite, Host.Me()
+    Host.invite, Notice = nil, "Joining..."
+    Host.lis.busy = true
+    Vml("Fetch", FAR .. "?a=accept&ask=" .. inv.ask .. mine(), "", "GameAsked")
+    return true
+  end
   if Host.on() and Host.far and Host.far.stage == "ready" then Host.FarGo(); Host.Refresh(); return true end   -- joining up: any press is the press
   if not (Host.on() and G.press) or Host.phase == "over" or not Host.mine then return false end
   local m = G.press(Host.s)
@@ -437,6 +598,8 @@ end
 -- Ten times a second while the tablet is thinking, or waiting for a stronger player's answer.
 function Host.Tick()
   local G = Host.G
+  if Host.Listening() then Host.Listen() end
+  if not G then return end
   if Host.far then Host.FarTick() end
   if G.tick and Host.on() and Host.phase ~= "over" and not Host.think and not Host.wait then
     local t, words = G.tick(Host.s, 100)                 -- the game's own clock: a new game back when something has happened

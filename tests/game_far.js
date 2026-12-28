@@ -6,6 +6,9 @@ const steps = [
   () => tap("Against: the tablet"), null, () => tap("Against: a friend"), null,
   () => snap("friend far away"),
   () => tap("Join up"), null, null, null, () => note("after a press with nobody there: " + stat()),
+  () => tap("Friends"), null, () => snap("friends"),
+  () => tap("My picture"), null, () => note("my picture, the next one: " + vis().filter(t => t.startsWith("My picture")).join("")),
+  () => tap("‹"), null, () => note("back in the game: " + first()),
   () => tap("Friend far away"), null, () => snap("back to the tablet"),
   () => tap("‹"), null, () => tap("Pairs"), null, () => tap("Players: one"), null, () => note("a game not for far apart: " + vis().filter(t => t.startsWith("Players")).join("")),
 ];

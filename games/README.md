@@ -62,3 +62,13 @@ has, but cannot bring one.
 Turns on a grid (someone chooses a square, or a piece and then a square, and the game moves on): draughts, chess,
 pairs, patience games, battleships, word and number puzzles. And, with `tick`, games against the clock: Snap, a
 reaction game, a quiz with a time limit, anything that deals or counts down by itself.
+
+## Friends
+
+A tablet has a secret of its own (the server gives it one the first time a friend far away is pressed for), a picture
+(one of twelve, changed on the Friends board) and, if someone types one, a name of at most twelve letters, digits and
+spaces. Two who join by pressing together are told each other's name and picture and nothing else. If both then choose
+"Keep as friend" they are friends, and each has the other on their Friends board. Only a friend can ask for a game
+without pressing together: the asking shows on the status line while the games are on show, any press (or a touch on
+the line) is yes, and it lapses after a minute. "Forget a friend" ends it for both. Nothing anyone writes, other than
+that name, ever reaches another person. Tested by tests/far.lua against the live server.

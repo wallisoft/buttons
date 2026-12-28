@@ -14,10 +14,19 @@ Resting = function() return Host.Says() end
 Tile = function(n, d) return { name = n, ask = d } end
 Ticking, State, Shown, SCAN, DIRECT, Notice = false, "rest", "main", true, false, ""
 Vml = function(what, url, body, handler)
+  if what == "PromptDialog" then return "Steve <b>" end   -- (what someone types for a name: more than is allowed)
   if what ~= "Fetch" then return "" end
   local t = web(url)
   if handler == "GameFar" then Host.Far(t, t == "" and "no answer" or "") end
+  if handler == "GameAsked" then Host.Asked(t, t == "" and "no answer" or "") end
   return ""
+end
+Editing = false
+Tidy = function(d) return d end
+DoStep = function(step)                                  -- (go:BOARD is all a game asks of Buttons here)
+  local id = step:match("^go:(.+)$")
+  if id then Current = { id = id, game = GAMESRC[id] and id or nil, style = {} }; if Current.game then Host.Open(Current) end end
+  return 0
 end
 GAMESRC = {}
 do local f = io.open(arg[1] .. "/games/four.lua") GAMESRC.four = f:read("a") f:close() end
@@ -65,6 +74,48 @@ friend("a=who&me=" .. B)
 friend("a=leave&me=" .. B)
 ticks(20)
 check("my friend leaving is said", Host.far.stage == "ready" and (Host.far.why or ""):find("has left") ~= nil)
+-- ---- friends: joined once more, both say keep, and from then on one can ask the other
+Host.Do("friends"); Host.Do("name"); DoStep("go:four")
+check("a typed name is cut to letters, digits and spaces", Host.Me().name == "Steve b" and Host.Me().avatar >= 1)
+local BD = friend("a=hello").dev                         -- my friend's tablet has a secret of its own
+B = friend("a=go&game=four&name=Sue&avatar=4&dev=" .. BD).me
+Host.Do("join")
+ticks(14)
+check("joined, and told who it is: a name and a picture", Host.far.stage == "playing" and Host.far.them.name == "Sue" and Host.far.them.avatar == 4 and Notice:find("Sue") ~= nil)
+check("my tablet has its own secret now", #Host.Me().dev == 32)
+friend("a=who&me=" .. B)
+Host.Do("keep")
+ticks(20)
+check("one saying keep does not make a friend", #Host.Friends() == 0 and Host.far.kept == true)
+friend("a=keep&me=" .. B)
+ticks(20)
+local fr = Host.Friends()[1]
+check("both saying keep does", fr ~= nil and fr.name == "Sue" and fr.avatar == 4 and #fr.fid == 24 and Host.far.fid == fr.fid)
+Host.Do("leave")
+-- my friend asks me, while I am looking at the list of games
+DoStep("go:games")
+check("on the games, a friend's asking is listened for", Host.Listening() == true and Host.busy() == true)
+local B2 = friend("a=ask&game=four&name=Sue&avatar=4&dev=" .. BD .. "&fid=" .. fr.fid).me
+ticks(2)
+check("the asking arrives, by my name for them", Host.invite ~= nil and Host.invite.game == "four" and Notice:find("Sue asks") ~= nil)
+check("a press is yes", Host.Quick() == true)
+ticks(6)
+check("and I am in the game, joined, second to move", Current.id == "four" and Host.far and Host.far.stage == "playing" and Host.far.seat == 2 and Host.far.fid == fr.fid)
+check("my friend is joined too", friend("a=who&me=" .. B2).state == "joined")
+Host.Do("leave")
+-- I ask my friend
+Host.Do("ask:" .. fr.fid)
+check("asking a friend waits for them", Host.far.stage == "waiting" and Host.far.asking == fr.fid)
+local asked = friend("a=asked&dev=" .. BD).asks
+check("my friend sees it", asked and asked[1] and asked[1].fid == fr.fid and asked[1].game == "four")
+local B3 = friend("a=accept&name=Sue&avatar=4&dev=" .. BD .. "&ask=" .. asked[1].ask).me
+ticks(10)
+check("and their yes joins us, me first", Host.far.stage == "playing" and Host.far.seat == 1 and Host.mine == true)
+Host.Do("leave")
+-- forgetting ends it for both
+Host.Do("forget:" .. fr.fid); DoStep("go:four")
+check("forgotten here", #Host.Friends() == 0)
+check("and there: they can no longer ask", friend("a=ask&game=four&dev=" .. BD .. "&fid=" .. fr.fid).ok == false)
 -- and pressing alone joins nobody (not waited out here: the server gives up after twenty-five seconds)
 Host.Do("mode")
 check("and back to the tablet", Host.mode == "tablet" and Host.far == nil and Host.mine == true)
