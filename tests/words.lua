@@ -13,7 +13,14 @@ Say = function() end; Clock = function() end; Show = function() end; Status = fu
 Resting = function() return Host.Says() end
 Tile = function(n, d) return { name = n, ask = d } end
 Ticking, State, Shown, SCAN, DIRECT, Notice, Editing = false, "rest", "main", false, true, "", false
+local carries = false                                    -- whether the app has its word list with it
 Vml = function(what, url, body, handler)
+  if what == "Carried" then
+    local text = ""
+    if carries then local f = io.open(arg[1] .. "/" .. url) text = f:read("a") f:close() end
+    Host.Carried(text, text == "" and "not with the app" or "")
+    return ""
+  end
   if what ~= "Fetch" then return "" end
   local t = web(url)
   if handler == "GameRemote" then Host.Remote(t, t == "" and "no answer" or "") end
@@ -89,5 +96,30 @@ check("and is there when the board is opened again", Host.s.sc[1] == 18 and Host
 -- a whole game: the tablet's side played both ways until it ends (my turns: swap or pass)
 for _ = 1, 40 do if Host.phase == "over" then break end Host.Touch(64); ticks(12) end
 check("a game of passing ends, with a result", Host.phase == "over" and Host.overText ~= nil)
+print("  " .. tostring(Host.overText))
+-- ---- and again with the word list carried: no internet at all
+online, carries = false, true
+Host.fetched, Host.G, Host.s, store.game_state_words = nil, nil, nil, nil
+Host.Open(Current)
+check("a new game, with the list carried", Host.s.n == 1 and Host.s.sc[1] == 0)
+rack("xqzvwkj"); lay("xqz", 26, 1); Host.Touch(64); ticks(12)
+check("carried: not a word, said so with no internet", Host.s.turn == 1 and #Host.s.put == 0 and Host.s.msg:find("XQZ is not in the word list") ~= nil and not Host.fell)
+rack("houseqz"); lay("house", 1, 1); Host.Touch(64); ticks(12)
+check("carried: the first word must cover the star", Host.s.turn == 1 and Host.s.msg:find("star") ~= nil)
+lay("house", 26, 1)
+local t0 = os.clock()
+Host.Touch(64); ticks(12)
+local took = os.clock() - t0
+s = Host.s
+check("carried: HOUSE scores 18 and the tablet answers", s.sc[1] == 18 and s.turn == 1 and s.n == 2 and #s.last >= 1 and s.sc[2] > 0 and #s.r2 == 7)
+print("  " .. Host.Says() .. "   [" .. math.floor(took * 1000) .. " ms]")
+store.game_level_words = "1"
+rack("gardenx"); 
+local r, c
+for i = 1, 56 do if Host.s.b[i] == "" then r = i end end
+Host.Touch(64); ticks(12)                                 -- (swap: the tablet's turn at Very easy)
+print("  very easy: " .. Host.Says())
+for _ = 1, 60 do if Host.phase == "over" then break end Host.Touch(64); ticks(12) end
+check("carried: a game played out offline ends with a result", Host.phase == "over" and Host.overText ~= nil)
 print("  " .. tostring(Host.overText))
 print(ok .. " passed, " .. bad .. " failed")

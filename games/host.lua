@@ -480,10 +480,21 @@ function Host.Says()
   return text:sub(1, 1):upper() .. text:sub(2)
 end
 
+-- A file a game carries with the app (G.carries: too big to be in its rules), asked for once and given to it.
+function Host.Carried(text, problem)
+  local G = Host.carrying and Host.Load(Host.carrying)
+  Host.carrying = nil
+  if G and G.carried and (problem or "") == "" and (text or "") ~= "" then G.carried(text) end
+end
 -- ---- the board's tiles, from the game as it stands: called by Show for a board with a game
 function Host.Open(dev)
   local G = Host.Load(dev.game)
   if not G then return end
+  Host.fetched = Host.fetched or {}
+  if G.carries and not Host.fetched[G.id] and not Host.carrying then
+    Host.fetched[G.id], Host.carrying = true, G.id
+    Vml("Carried", G.carries, "GameCarried")
+  end
   if Host.G ~= G or not Host.s then Host.Use(G) end
   local s, C = Host.s, {}
   for k, v in pairs(COL0) do C[k] = (G.look and G.look[k]) or v end
@@ -620,8 +631,10 @@ function Host.Tick()
     if Host.think > 0 then return end
     Host.think = nil
     local lv = Host.Lv()
-    local url = lv and G.remote and G.remote(Host.s, lv)
-    if url then                                            -- a stronger player than the tablet: asked, and waited for
+    local own = G.mind and G.mind(Host.s, lv)              -- (a game that judges and answers by itself, from what it carries)
+    local url = not own and lv and G.remote and G.remote(Host.s, lv)
+    if own then Host.fell = nil; moved(own)
+    elseif url then                                            -- a stronger player than the tablet: asked, and waited for
       Host.wait = 80                                       -- up to eight seconds
       Vml("Fetch", url, "", "GameRemote")
     else

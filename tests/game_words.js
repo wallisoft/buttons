@@ -1,5 +1,6 @@
-// Word Cross on the page (--fetch tests/words-answer.json: the server's answer is a canned one, "your word scores 7,
-// the tablet has nothing"): the board and the letters, a letter put on the star and taken back, put again and played.
+// Word Cross on the page: the board and the letters, a letter put on the star and taken back, put again and played.
+// As the app is, it carries its word list and judges for itself. With --no-carried --fetch tests/words-answer.json
+// it has no list and asks the server, whose answer here is a canned one ("your word scores 7, the tablet has nothing").
 const btn = i => document.querySelector('[data-name="t' + i + '"]') || document.getElementById("t" + i);
 const txt = i => (btn(i).innerText || btn(i).textContent || "").trim();
 const isOn = e => e && getComputedStyle(e).display != "none" && e.getBoundingClientRect().width > 0;
@@ -16,6 +17,9 @@ const steps = [
   () => btn(29).click(), null, () => note("taken back: star " + txt(29) + "; my letters: " + rackNow()),
   () => btn(58).click(), null, () => btn(29).click(), null, () => btn(65).click(), null, null, null, null, null, null, null, null, null, null, null, null,
   () => note("played: " + stat() + " || my letters: " + rackNow() + "; star: " + txt(29)),
+  // (with the word list carried, a letter by itself is turned down here and now; then the tablet is given the first go)
+  () => btn(65).click(), null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+  () => note("after the play square with nothing down: " + stat() + " || letters on the board: " + [...Array(56).keys()].filter(k => /^[A-Z]/.test(txt(k + 2))).length),
   () => tap("Easy"), null, () => snap("after the level tile"),
   () => tap("‹"), null, () => note("out: " + first()),
 ];

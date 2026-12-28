@@ -42,6 +42,11 @@ turns what comes back into a move (chess asks Stockfish this way). `G.tablet = t
 against the tablet. `words.lua` (Word Cross) uses all three: its word list lives on the server (`server/words.php`,
 made by `tools/wordlist.py`), which checks the player's word and finds the tablet's.
 
+A game can carry a file too big for its rules: `G.carries = "wordlist.txt"` (a file beside Buttons.vml, named in its
+`Carry=`), given to `G.carried(text)` once it is read; and `G.mind(s, level)` is the tablet's answer worked out there
+and then. Word Cross carries its word list this way, so it plays with no internet; the server is what a copy without
+the list falls back on.
+
 ## A friend far away
 
 A game for two with no chance in how it is set out (draughts, four in a row, reversi, noughts and crosses, chess)

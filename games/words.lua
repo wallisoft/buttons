@@ -1,7 +1,8 @@
 -- Word Cross: letters put on a board to make words that cross, against the tablet. The board is eight wide and
 -- seven deep, with the player's seven letters in the row beneath it and one square to play the word (or, with no
--- letters put down, to swap them). The words are checked, and the tablet's own word found, by server/words.php: the
--- word list is too big to carry in the app. So this game needs the internet, and says so when it has none.
+-- letters put down, to swap them). The app carries the word list (wordlist.txt, beside Buttons.vml), so the words are
+-- checked and the tablet's own word found here, with no internet; server/words.php does the same for a copy of the
+-- app that has not got the list with it.
 --   squares 1..56 the board, 57..63 the player's letters, 64 the play square
 local G = { id = "words", name = "Word Cross", players = { "You", "The tablet" }, tablet = true, hidden = true, level = 0, scale = 0.5 }
 local WORDS = "https://api.tiny-web.uk/words.php"
@@ -192,5 +193,179 @@ function G.answer(s, text)
   if type(got) ~= "table" or got.error then return nil end
   if tonumber(got.n) ~= s.n then return nil, "other" end
   return { to = PLAY, reply = got }
+end
+
+-- ---- the word list, and the tablet's own play. The app carries the list (wordlist.txt: a line for each set of
+-- letters, aet=ate:5 eat:9 tea:7, each word with how many books it was found in), so the game needs no internet.
+-- What follows is server/words.php over again; the server is only asked when the list is not with the app.
+G.carries = "wordlist.txt"
+local W, A = nil, nil                                    -- word -> books; letters in order -> its line
+local ROWS, STAR, ALL7 = 7, 28, 30
+local ENOUGH = { 150, 60, 15, 3, 0 }                     -- a level plays words found in at least this many books
+function G.carried(text)
+  local w, a = {}, {}
+  for key, line in text:gmatch("(%l+)=([^\n]+)") do
+    a[key] = line
+    for word, n in line:gmatch("(%l+):(%d+)") do w[word] = tonumber(n) end
+  end
+  if next(w) then W, A = w, a end
+end
+local function inline(a, b, d) return b >= 1 and b <= BOARD and (d == COLS or (a - 1) // COLS == (b - 1) // COLS) end
+local function run(g, i, d)                              -- the run of letters through square i, across (d = 1) or down (d = COLS)
+  local a = i
+  while inline(a, a - d, d) and g[a - d] ~= "" do a = a - d end
+  local cells = { a }
+  while inline(a, a + d, d) and g[a + d] ~= "" do a = a + d; cells[#cells + 1] = a end
+  return cells
+end
+-- New letters (square -> letter) on board g: true, the words, the score, the fewest books; or false and why.
+local function judge(g, new)
+  local sq, rows, cols, nr, nc = {}, {}, {}, 0, 0
+  for i in pairs(new) do sq[#sq + 1] = i end
+  table.sort(sq)
+  for _, i in ipairs(sq) do
+    local r, c = (i - 1) // COLS, (i - 1) % COLS
+    if not rows[r] then rows[r], nr = true, nr + 1 end
+    if not cols[c] then cols[c], nc = true, nc + 1 end
+  end
+  if nr > 1 and nc > 1 then return false, "The letters must be in one line" end
+  local empty = true
+  for i = 1, BOARD do if g[i] ~= "" then empty = false break end end
+  for i, l in pairs(new) do g[i] = l end
+  local function done(...) for i in pairs(new) do g[i] = "" end return ... end       -- (the board is given back as it was)
+  local d = nr > 1 and COLS or 1
+  if #sq == 1 and #run(g, sq[1], 1) < 2 then d = COLS end
+  local main, inmain = run(g, sq[1], d), {}
+  for _, i in ipairs(main) do inmain[i] = true end
+  for _, i in ipairs(sq) do if not inmain[i] then return done(false, "The letters must make one word, with no gaps") end end
+  local found = {}
+  if #main > 1 then found[1] = main end
+  for _, i in ipairs(sq) do
+    local c = run(g, i, d == 1 and COLS or 1)
+    if #c > 1 then found[#found + 1] = c end
+  end
+  if #found == 0 then return done(false, "A word needs two letters or more") end
+  if empty then
+    if not new[STAR] then return done(false, "The first word must cover the star") end
+  else
+    local joined = false
+    for _, c in ipairs(found) do for _, i in ipairs(c) do if not new[i] then joined = true end end end
+    if not joined then return done(false, "The word must join on to letters already there") end
+  end
+  local words, score, books = {}, 0, math.huge
+  for _, c in ipairs(found) do
+    local w, sum, times = {}, 0, 1
+    for _, i in ipairs(c) do
+      w[#w + 1] = g[i]
+      local p = new[i] and PREM:sub(i, i) or "."
+      sum = sum + VAL[g[i]] * (p == "d" and 2 or (p == "t" and 3 or 1))
+      times = times * (p == "D" and 2 or (p == "T" and 3 or 1))
+    end
+    local word = table.concat(w)
+    if not W[word] then return done(false, word:upper() .. " is not in the word list") end
+    words[#words + 1], score, books = word:upper(), score + sum * times, math.min(books, W[word])
+  end
+  return done(true, words, score + (#sq == 7 and ALL7 or 0), books)
+end
+-- Every word the tablet's letters make, everywhere one could go.
+local function plays(g, rack)
+  local mine, subs = {}, {}
+  for l in rack:gmatch("%l") do mine[#mine + 1] = l end
+  table.sort(mine)
+  for m = 1, (1 << #mine) - 1 do                         -- its letters, taken 1, 2, ... at a time (each lot once)
+    local lot = {}
+    for k = 1, #mine do if (m >> (k - 1)) & 1 == 1 then lot[#lot + 1] = mine[k] end end
+    subs[#lot] = subs[#lot] or {}
+    subs[#lot][table.concat(lot)] = true
+  end
+  local bare = true
+  for i = 1, BOARD do if g[i] ~= "" then bare = false break end end
+  local list = {}
+  for _, d in ipairs({ 1, COLS }) do
+    local lines, len, across = d == 1 and ROWS or COLS, d == 1 and COLS or ROWS, d == 1 and COLS or 1
+    for ln = 0, lines - 1 do
+      local function at(k) return d == 1 and (ln * COLS + k + 1) or (k * COLS + ln + 1) end
+      for s = 0, len - 2 do
+        if s == 0 or g[at(s - 1)] == "" then
+          for e = s + 1, len - 1 do
+            if e == len - 1 or g[at(e + 1)] == "" then
+              local fixed, gaps, joins = {}, {}, false
+              for k = s, e do
+                local i = at(k)
+                if g[i] ~= "" then fixed[#fixed + 1] = g[i]; joins = true
+                else
+                  gaps[#gaps + 1] = k - s
+                  if bare then if i == STAR then joins = true end
+                  else
+                    for step = -across, across, 2 * across do      -- a letter beside this square, across the line?
+                      local o = i + step
+                      if o >= 1 and o <= BOARD and (across == COLS or (o - 1) // COLS == (i - 1) // COLS) and g[o] ~= "" then joins = true end
+                    end
+                  end
+                end
+              end
+              if joins and #gaps > 0 and subs[#gaps] then
+                for lot in pairs(subs[#gaps]) do
+                  local key = {}
+                  for _, l in ipairs(fixed) do key[#key + 1] = l end
+                  for l in lot:gmatch("%l") do key[#key + 1] = l end
+                  table.sort(key)
+                  local line = A[table.concat(key)]
+                  for w in (line or ""):gmatch("(%l+):") do
+                    local fits = true
+                    for k = 0, e - s do
+                      local l = g[at(s + k)]
+                      if l ~= "" and l ~= w:sub(k + 1, k + 1) then fits = false break end
+                    end
+                    if fits then
+                      local new = {}
+                      for _, k in ipairs(gaps) do new[at(s + k)] = w:sub(k + 1, k + 1) end
+                      local ok, words, score, books = judge(g, new)
+                      if ok then list[#list + 1] = { new = new, words = words, score = score, books = books } end
+                    end
+                  end
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  return list
+end
+-- The whole of a turn, with no server: my word judged, and the tablet's found (the answer the server would give).
+function G.mind(s, level)
+  if not W or s.turn ~= 2 then return nil end
+  local g, new, r = {}, {}, { n = s.n }
+  for i = 1, BOARD do g[i] = s.b[i] end
+  if #s.put > 0 then
+    for _, p in ipairs(s.put) do new[p[1]], g[p[1]] = g[p[1]], "" end
+    local ok, words, score = judge(g, new)
+    if not ok then r.you = { ok = false, why = words }; return { to = PLAY, reply = r } end
+    r.you = { ok = true, words = words, score = score }
+    for i, l in pairs(new) do g[i] = l end
+  end
+  local all, skill = plays(g, s.r2), (level and level.skill) or 3
+  if #all > 0 then
+    local from = {}
+    for _, p in ipairs(all) do if p.books >= ENOUGH[skill] then from[#from + 1] = p end end
+    local known = #from > 0
+    if not known then from = all end
+    table.sort(from, function(x, y) return x.score > y.score end)        -- best first
+    local n, lo, hi = #from, 1, 1
+    if not known and skill <= 2 then lo, hi = n, n         -- (nothing well known: its least)
+    elseif skill >= 4 then lo, hi = 1, 1                   -- hard: its best
+    elseif skill == 3 then lo, hi = 1, n // 4 + 1          -- medium: among its better ones
+    elseif skill == 2 then lo, hi = n // 3 + 1, 2 * n // 3 + 1     -- easy: middling
+    else lo, hi = n // 2 + 1, n end                        -- very easy: among its poorer ones
+    local p = from[math.random(math.min(lo, n), math.min(hi, n))]
+    local sq, put = {}, {}
+    for i in pairs(p.new) do sq[#sq + 1] = i end
+    table.sort(sq)
+    for _, i in ipairs(sq) do put[#put + 1] = { i, p.new[i] } end
+    r.me = { put = put, words = p.words, score = p.score }
+  end
+  return { to = PLAY, reply = r }
 end
 return G

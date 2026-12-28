@@ -134,6 +134,13 @@ def make(folder):
     once(r"^Icon=\S+$", "Icon=" + pack["icon"])
     once(r'^if VERSION == "" then VERSION = "[^"]*" end', f'if VERSION == "" then VERSION = "{pack["version"]}" end')
     text = re.sub(r"^Android(Package|Key)=.*\n", "", text, flags=re.M)          # (Buttons' own: a pack is another app)
+    for carried in re.findall(r"^Carry=(.*)$", text, re.M):                     # what Buttons carries: a pack with the word game
+        if any(b.get("game") == "words" for b in boards):                       # takes the word list along; any other leaves it
+            for file in [f.strip() for f in carried.split(",") if f.strip()]:
+                if not (folder / file).is_file() or (folder / file).read_bytes() != (HERE / file).read_bytes():
+                    (folder / file).write_bytes((HERE / file).read_bytes())
+        else:
+            text = re.sub(r"^Carry=.*\n", "", text, flags=re.M)
     out = folder / (name + ".vml")
     if out.is_file():                                                           # its own, once it has them
         mine = re.findall(r"^Android(?:Package|Key)=.*$", out.read_text(encoding="utf-8"), re.M)

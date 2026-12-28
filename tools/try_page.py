@@ -98,6 +98,14 @@ def main(argv):
         print("the app didn't build:\n" + (made.stdout + made.stderr)[-600:])
         return 1
     page = zipfile.ZipFile(apk).read("assets/app/index.html").decode("utf-8")
+    with zipfile.ZipFile(apk) as inside:                         # the files the app carries, beside the page as in the app
+        for entry in inside.namelist():
+            if entry.startswith("assets/app/carried/") and "--no-carried" not in argv:
+                (work / "carried").mkdir(exist_ok=True)
+                (work / "carried" / entry.rsplit("/", 1)[1]).write_bytes(inside.read(entry))
+    if "--no-carried" in argv:
+        for old in (work / "carried").glob("*") if (work / "carried").is_dir() else []:
+            old.unlink()
     if page.count("let hm = null;") == 1:                        # (so the steps can drive the head pointer's own loop)
         page = page.replace("let hm = null;", "let hm = null; window.__hmLoop = () => hmLoop(); window.__hmGet = () => hmCtl();")
     i = page.index("<head>") + 6
