@@ -36,6 +36,12 @@ A game of speed has a clock of its own:
 
 `snap.lua` is the one to read for those.
 
+A game can mix the two kinds of move (a piece to pick up and put somewhere, and a square that is a move by itself),
+and can have its moves judged somewhere else: `G.remote(s, level)` gives the address to ask and `G.answer(s, text)`
+turns what comes back into a move (chess asks Stockfish this way). `G.tablet = true` is a game only ever played
+against the tablet. `words.lua` (Word Cross) uses all three: its word list lives on the server (`server/words.php`,
+made by `tools/wordlist.py`), which checks the player's word and finds the tablet's.
+
 ## A friend far away
 
 A game for two with no chance in how it is set out (draughts, four in a row, reversi, noughts and crosses, chess)

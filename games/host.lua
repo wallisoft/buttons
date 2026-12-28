@@ -246,11 +246,12 @@ end
 -- ---- whose turn, and what they may do
 local function choices()
   Host.from, Host.cands = nil, {}
-  local two = Host.moves[1] and Host.moves[1].from
+  local two = false                                      -- (some games mix the two: a piece to pick up, or a square that is a move by itself)
+  for _, m in ipairs(Host.moves) do if m.from then two = true end end
   Host.phase = two and "piece" or "to"
   local seen = {}
   for _, m in ipairs(Host.moves) do
-    local i = two and m.from or m.to
+    local i = two and (m.from or m.to) or m.to
     if not seen[i] then seen[i] = true; Host.cands[#Host.cands + 1] = i end
   end
   table.sort(Host.cands)
@@ -298,6 +299,7 @@ function Host.New()
 end
 function Host.Use(G)                                     -- this game: where it was left, or a new one
   Host.G, Host.mode = G, keptg("mode", "tablet")
+  if G.tablet then Host.mode = "tablet" end              -- (a game only ever played against the tablet)
   Host.hist, Host.past, Host.think, Host.wait, Host.fell = {}, {}, nil, nil, nil
   Host.far = nil
   if Host.mode == "far" then
@@ -338,12 +340,14 @@ function Host.Touch(i)
   if G.aim then i = G.aim(Host.s, i) or i end
   if Host.phase == "piece" then
     if has(Host.cands, i) then
+      for _, m in ipairs(Host.moves) do if not m.from and m.to == i then return Host.Play(m) end end   -- (a move by itself)
       pick(i)
       if #Host.cands == 1 and SCAN and not DIRECT then go(Host.cands[1]) end   -- (one press, one place to go: no need to ask)
     end
   elseif Host.from and i == Host.from then choices()                          -- (put back)
   elseif has(Host.cands, i) then go(i)
   elseif Host.from then
+    for _, m in ipairs(Host.moves) do if not m.from and m.to == i then return Host.Play(m) end end
     for _, m in ipairs(Host.moves) do if m.from == i then return pick(i) end end
   end
 end
@@ -493,7 +497,7 @@ function Host.Open(dev)
   local touchAll = G.aim and Host.mine and DIRECT and not SCAN       -- (an ordinary touch: anywhere in a column will do)
   local tiles = {}
   for i = 1, cols * rows do
-    local mark, whose = G.piece(s, i)
+    local mark, whose, small = G.piece(s, i)             -- (small: a label on a square, not a piece)
     local own = G.tile and G.tile(s, i)
     local bg = own or (G.dark(i) and C.dark or C.light)
     if s.last and has(s.last, i) and not own then bg = C.last end
@@ -503,7 +507,7 @@ function Host.Open(dev)
     if won and not own then bg = C.chosen end
     if won and own and not mark then mark = "★" end        -- (a counter that is its square's colour: marked, in the line that won)
     local can = cands[i] or Host.from == i or touchAll
-    local t = Tile(mark or " ", can and ("game:" .. i) or "", nil, nil, { bg = bg, fg = (won and own) and "#111827" or C.marks[whose or 1], size = size }, false, false, true)
+    local t = Tile(mark or " ", can and ("game:" .. i) or "", nil, nil, { bg = bg, fg = (won and own) and "#111827" or C.marks[whose or 1], size = small and math.floor(size * 0.6) or size }, false, false, true)
     local r, c = math.floor((i - 1) / cols) + 1, (i - 1) % cols + 1
     t.say = (G.sweep == "columns") and ("column " .. c) or ("row " .. r .. ", " .. c)
     tiles[i] = t
@@ -514,7 +518,7 @@ function Host.Open(dev)
   if far and far.stage == "playing" then under[#under + 1] = Tile("Leave", "game:leave")
   elseif far then under = { Tile("Join up", "game:join"), Tile("Friends", "game:friends") }
   elseif not G.hidden then under[#under + 1] = Tile("Oops", "game:oops") end
-  if not G.solo then
+  if not G.solo and not G.tablet then
     under[#under + 1] = Tile(G.alone and (Host.mode == "tablet" and "Players: one" or "Players: two")
                              or (far and "Friend far away" or (Host.mode == "tablet" and "Against: the tablet" or "Against: a friend")), "game:mode")
   end
